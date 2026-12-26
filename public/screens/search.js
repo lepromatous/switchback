@@ -77,10 +77,16 @@ export const hospitalSearch = said => {
   );
 };
 
+// These sites are searched in English, so a search made in Spanish is sent as the kind of work it means.
+const inEnglish = () => {
+  const kind = app.filters.q
+    ? langIndex() && ask(app.filters.q, app.vocabulary, app.names).terms.find(x => x.group)?.group.same[0]
+    : app.filters.kind;
+  return T['k_' + kind]?.[0] ?? app.filters.q;
+};
+
 export const siteLink = (site, said) => {
-  const words = site.hospitalWords
-    ? hospitalSearch(said)
-    : app.filters.q || (app.filters.kind ? T['k_' + app.filters.kind][0] : '');
+  const words = site.hospitalWords ? hospitalSearch(said) : inEnglish();
   return site.url
     .replace('{words}', encodeURIComponent(words))
     .replace('{town}', encodeURIComponent(cityState(app.filters.town || site.town || settings.city)));
@@ -90,11 +96,14 @@ export const isHealthSearch = () =>
   HEALTH_KINDS.has(app.filters.kind) ||
   ask(app.filters.q).terms.some(x => x.group && [...x.group.same, ...x.group.close].some(k => HEALTH_KINDS.has(k)));
 
-// Hospitals that only list jobs on their own sites get one line at the top of a health search.
+// Hospitals this site can't list get a row of links at the top of a health search.
 export const hospitalLine = said => {
   const l = SITES.filter(x => x.health);
   return l.length
-    ? /* HTML */ `<p class="also1">${esc(t('look'))} ${l.map(x => outLink(x.name, siteLink(x, said))).join(', ')}</p>`
+    ? /* HTML */ `<div class="also1">
+        <p>${esc(t('look'))}</p>
+        <p class="links">${l.map(x => outLink(x.short ?? x.name, siteLink(x, said))).join('')}</p>
+      </div>`
     : '';
 };
 
@@ -108,11 +117,7 @@ export const otherSites = open => {
   const e = encodeURIComponent;
   const about = kindsInMind();
   const sites = SITES.filter(x =>
-    isHealthSearch()
-      ? x.health || (!x.kinds && !x.health)
-      : x.kinds
-        ? x.kinds.some(k => about.has(k))
-        : !x.health || !about.size,
+    isHealthSearch() ? !x.kinds && !x.health : x.kinds ? x.kinds.some(k => about.has(k)) : !x.health || !about.size,
   );
   const l = [
     ['Google', `https://www.google.com/search?q=${e(`${what} jobs near ${where}`.trim())}`],

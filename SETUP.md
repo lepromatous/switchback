@@ -104,7 +104,7 @@ Federal court jobs and jobs done from home are already on. Twenty employers make
 Open `public/community/help.js`. It has three lists, each with an example:
 
 - **`CENTERS`**: places that help people find work in person, for free. Every state has them. [Find yours here](https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx), and call to check the hours.
-- **`SITES`**: big employers and job boards the site can't read. They appear when a search needs to go further. Start with your state's job board, the hospitals and the state courts.
+- **`SITES`**: big employers and job boards the site can't read. They appear when a search needs to go further. Start with your state's job board, the hospitals and the state courts. The National Labor Exchange is already there: it covers the whole country, and `exchange('NAME')` links straight to one employer's jobs, already searched.
 - **`MORE`**: anything else worth a link.
 
 Then open `public/community/settings.js` and look at `law`. Two answers change what the site tells people:

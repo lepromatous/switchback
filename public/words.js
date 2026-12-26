@@ -60,7 +60,7 @@ export const T = {
   ],
   clear: ['Clear filters', 'Quitar filtros'],
   more: ['Show more', 'Ver más'],
-  look: ['These hospitals list jobs only on their own sites:', 'Estos hospitales publican solo en sus propios sitios:'],
+  look: ['More hospital jobs, already searched:', 'Más trabajos en hospitales, ya buscados:'],
   beyond: ['Look on other sites', 'Buscar en otros sitios'],
   beyond2: [
     'We can’t collect from these. Each link opens the same search there.',

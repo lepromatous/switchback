@@ -97,7 +97,7 @@ ${list.map((j, i) => `${i + 1}. ${code(j.id)}\n   ${flat(j.title)}, ${flat(j.emp
       ? `
 
 WHEN THOSE ARE DONE, LOOK FOR MORE
-These employers list their jobs only on their own sites:
+Jobs at these employers:
 ${look.map(x => `- ${flat(x.name)}: ${flat(x.url)}`).join('\n')}
 Search each one for open jobs near ${flat(near)} that fit MY WORK HISTORY. Show me the best 5 in all, with the employer, title, pay, link and why each one fits. Apply only to the ones I say yes to, and follow every rule above. If a site won't let you in, give me its link and I'll look myself.`
       : ''

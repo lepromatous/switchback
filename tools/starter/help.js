@@ -15,14 +15,21 @@ export const CENTERS = [
   // },
 ];
 
+// The National Labor Exchange is the free national job board run with every state's job agency. Its terms don't let
+// this site copy its listings, but a link can open it already searched. Give the name in an employer's address there
+// (https://usnlx.com/companies/NAME/jobs/), or nothing to search every employer.
+const exchange = employer =>
+  `https://usnlx.com/${employer ? `companies/${employer}/` : ''}jobs/?q={words}&location={town}&r=25`;
+
 // Big employers and job boards the site can't collect from, shown when a search needs to go further.
 // {words} becomes what the person searched for and {town} becomes their town.
 //   kinds: show it only for these kinds of work (the names after "k_" in words.js)
 //   health: true puts it at the top of a search for hospital or clinic jobs
 //   hospitalWords: true swaps everyday words for the ones hospitals use ("janitor" becomes "environmental services")
 export const SITES = [
+  { name: 'National Labor Exchange', es: 'Bolsa nacional de trabajo', url: exchange() },
   // { name: 'Your state’s job board', es: 'Bolsa de trabajo estatal', url: 'https://example.gov/jobs?q={words}' },
-  // { name: 'Your big hospital', url: 'https://example.org/careers', health: true },
+  // { name: 'Your big hospital', url: exchange('your-big-hospital'), health: true, hospitalWords: true },
   // { name: 'Your state courts', es: 'Tribunales estatales', url: 'https://example.gov/careers', kinds: ['legal'] },
 ];
 

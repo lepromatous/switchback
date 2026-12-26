@@ -67,37 +67,37 @@ export const CENTERS = [
   },
 ];
 
+// The National Labor Exchange is the free national job board run with every state's job agency. Its terms don't let
+// this site copy its listings, but a link can open it already searched. Give the name in an employer's address there
+// (https://usnlx.com/companies/NAME/jobs/), or nothing to search every employer.
+const exchange = employer =>
+  `https://usnlx.com/${employer ? `companies/${employer}/` : ''}jobs/?q={words}&location={town}&r=25`;
+
 // Big employers and job boards the site can't collect from, shown when a search needs to go further.
 // {words} becomes what the person searched for and {town} becomes their town.
 //   kinds: show it only for these kinds of work (the names after "k_" in words.js)
 //   health: true puts it at the top of a search for hospital or clinic jobs
 //             and lets people ask their AI app to look there too
+//   short: a shorter name for that row of links
 //   hospitalWords: true swaps everyday words for the ones hospitals use ("janitor" becomes "environmental services")
 export const SITES = [
+  { name: 'National Labor Exchange', es: 'Bolsa nacional de trabajo', url: exchange() },
   {
     name: 'Colorado state job board',
     es: 'Bolsa de trabajo estatal',
     url: 'https://jobs.connectingcolorado.gov/careerhub/explore/jobs?query={words}',
   },
+  { name: 'UCHealth', url: exchange('uchealth'), health: true, hospitalWords: true },
+  { name: 'HCA HealthONE', url: exchange('hca-healthcare'), health: true, hospitalWords: true },
   {
-    name: 'UCHealth',
-    url: 'https://careers.uchealth.org/jobs/search?q={words}&location={town}',
-    town: 'Aurora',
+    name: 'Children’s Hospital Colorado',
+    short: 'Children’s',
+    url: exchange('childrens-hospital-colorado'),
     health: true,
     hospitalWords: true,
   },
-  { name: 'HCA HealthONE', url: 'https://careers.hcahealthcare.com/jobs/search?location=Denver%2C+CO', health: true },
-  { name: 'CommonSpirit', url: 'https://www.commonspirit.careers/', health: true },
-  {
-    name: 'Kaiser Permanente',
-    url: 'https://www.kaiserpermanentejobs.org/location/denver-colorado-united-states-jobs/641/6252001-5417618-5419384/4',
-    health: true,
-  },
-  {
-    name: 'Children’s Hospital Colorado',
-    url: 'https://www.childrenscolorado.org/careers/job-search/',
-    health: true,
-  },
+  { name: 'CommonSpirit', url: exchange('commonspirit-health'), health: true, hospitalWords: true },
+  { name: 'Kaiser Permanente', short: 'Kaiser', url: exchange('kaiser-permanente'), health: true, hospitalWords: true },
   { name: 'Quest Diagnostics', url: 'https://careers.questdiagnostics.com/', kinds: ['care', 'science'] },
   {
     name: 'UnitedHealth Group and Optum',
