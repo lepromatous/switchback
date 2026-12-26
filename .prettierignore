@@ -1,0 +1,10 @@
+public/data
+public/pdf
+public/index.html
+public/style.css
+public/community/employers.json
+examples/denver/employers.json
+history
+*.md
+*.jsonc
+*.yml

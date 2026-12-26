@@ -1,0 +1,43 @@
+# Collects jobs and saves them. Cloudflare puts each save online.
+name: Collect jobs
+on:
+  workflow_dispatch: {}            # the "Run workflow" button
+  # The lines below are off in the shareable copy. `npm run setup` turns them on.
+  #- schedule:
+  #-   - cron: "17 2,5,8,11,14,17,20,23 * * *"   # every three hours; each one carries on where the last stopped
+  #- push:                            # and when the collector itself changes; saving each day's jobs doesn't start another run
+  #-   branches: [main]
+  #-   paths: ["collector/**", "public/community/employers.json", ".github/workflows/jobs.yml"]
+permissions:
+  contents: write
+concurrency: { group: collect, cancel-in-progress: false }
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8             # hard stop: eight runs a day can never pass the 2,000 free minutes
+    defaults:
+      run: { shell: bash }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }          # a run that waited its turn starts from the newest list, not the one from when it was asked for
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: set -o pipefail && npm test 2>&1 | tee /tmp/run.txt
+      - run: npm run check
+      - run: set -o pipefail && npm run collect 2>&1 | tee -a /tmp/run.txt
+        env:
+          USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
+          USAJOBS_KEY: ${{ secrets.USAJOBS_KEY }}
+      - name: Save the results (Cloudflare redeploys on push)
+        if: always()               # after a failure this still saves the log, and yesterday's jobs stay up
+        run: |
+          (date; tail -c 40000 /tmp/run.txt) > history/last-run.txt
+          git config user.name "job collector"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data history
+          git diff --cached --quiet && exit 0
+          git commit -m "Jobs for $(date -u +%F)"
+          for i in 1 2 3 4; do git pull --rebase -X theirs && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 3)); done; exit 1   # someone else may push at the same moment
+      - name: Check that the live site works
+        if: always()               # a failure here emails the owner, and the message says what's broken
+        run: node collector/health.mjs

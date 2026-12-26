@@ -1,0 +1,69 @@
+{
+ "jobs": [
+  {
+   "id": "75ba2a34-2a43-46b5-8452-7abb9ce221cd",
+   "title": "Talent Pool - General Interest",
+   "employmentType": "FullTime",
+   "location": "Boulder, Colorado",
+   "secondaryLocations": [],
+   "publishedAt": "2026-12-16T17:30:23.601+00:00",
+   "isListed": true,
+   "address": {
+    "postalAddress": {
+     "postalCode": "80303",
+     "addressRegion": "Colorado",
+     "addressCountry": "United States of America",
+     "addressLocality": "Boulder"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/thinkorbital/75ba2a34-2a43-46b5-8452-7abb9ce221cd",
+   "descriptionHtml": "<p>Leave your resume.</p>",
+   "compensation": {
+    "compensationTiers": []
+   }
+  },
+  {
+   "id": "7a2659c1-d42c-4fe8-9d9d-16dd833dfcd1",
+   "title": "Junior Mechanical Engineer",
+   "employmentType": "FullTime",
+   "location": "Boulder, Colorado",
+   "secondaryLocations": [],
+   "publishedAt": "2026-12-01T14:41:14.448+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "address": {
+    "postalAddress": {
+     "postalCode": "80303",
+     "addressRegion": "Colorado",
+     "addressCountry": "United States of America",
+     "addressLocality": "Boulder"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/thinkorbital/7a2659c1-d42c-4fe8-9d9d-16dd833dfcd1",
+   "descriptionHtml": "<p><strong>Position Summary:</strong></p><p>We’re looking for a Junior Mechanical Engineer to support the design, development, manufacturing, and deployment of our space and terrestrial products.</p><ul><li><p>Bachelor’s degree in Mechanical Engineering or a closely related engineering discipline</p></li></ul>",
+   "compensation": {
+    "compensationTierSummary": "$85K – $115K • Offers Equity",
+    "compensationTiers": [
+     {
+      "title": "Tier 2 - Boulder, CO",
+      "components": [
+       {
+        "compensationType": "EquityPercentage",
+        "interval": "NONE",
+        "minValue": null,
+        "maxValue": null
+       },
+       {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 85000,
+        "maxValue": 115000
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+<svg class="scene" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle class="sun" cx="955" cy="92" r="44"/>
+<path class="m1" d="M0 372C160 300 300 318 440 346S720 300 880 296s230 34 320 22V460H0Z"/>
+<path class="m2" d="M0 416c150-46 290-30 420-8s250-88 400-92 250 44 380 40V460H0Z"/>
+<path class="m3" d="M0 460V440c180-20 340-4 520 0s340-26 680-6V460Z"/>
+<path class="trail" d="M560 448c120-10 210-20 200-36s-150-14-140-32 150-12 160-28-40-20-20-34"/>
+<circle class="dot" cx="762" cy="314" r="8"/>
+</svg>

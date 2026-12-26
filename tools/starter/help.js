@@ -1,0 +1,36 @@
+// Local help and links. Anything people read is written twice: English, then Spanish.
+// See examples/denver/help.js for a finished one.
+
+// Places that help people find work in person, for free. In the United States, look yours up at
+// https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx
+// Call to check the hours. `town` must match a name in towns.js, because the site shows the center closest to each job.
+export const CENTERS = [
+  // {
+  //   name: 'Your City Job Center',
+  //   address: '100 Main St, Your City 12345',
+  //   town: 'Your City',
+  //   phone: '555-555-0100',
+  //   hours: ['Monday to Friday, 8 to 5', 'Lunes a viernes, 8 a 5'],
+  //   url: 'https://example.org',
+  // },
+];
+
+// Big employers and job boards the site can't collect from, shown when a search needs to go further.
+// {words} becomes what the person searched for and {town} becomes their town.
+//   kinds: show it only for these kinds of work (the names after "k_" in words.js)
+//   health: true puts it at the top of a search for hospital or clinic jobs
+//   hospitalWords: true swaps everyday words for the ones hospitals use ("janitor" becomes "environmental services")
+export const SITES = [
+  // { name: 'Your state’s job board', es: 'Bolsa de trabajo estatal', url: 'https://example.gov/jobs?q={words}' },
+  // { name: 'Your big hospital', url: 'https://example.org/careers', health: true },
+  // { name: 'Your state courts', es: 'Tribunales estatales', url: 'https://example.gov/careers', kinds: ['legal'] },
+];
+
+// More places to look, listed on the "Help in person" page.
+export const MORE = [
+  {
+    name: 'American Job Center finder',
+    url: 'https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx',
+    says: ['Free help in person, anywhere in the country', 'Ayuda gratis en persona, en todo el país'],
+  },
+];

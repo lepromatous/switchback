@@ -1,0 +1,14 @@
+// Tells Cloudflare how to run the site. The name must match the Worker's name in your Cloudflare dashboard.
+{
+  "name": "community-jobs",
+  "main": "./server/worker.js",              // runs only for /api/ (People and problem reports). Every other page is a plain file.
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,                       // gives you a free address ending in workers.dev
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{ "binding": "PEOPLE" }], // Cloudflare makes this database the first time the site goes up
+  "triggers": { "crons": ["41 9 * * *"] }    // once a day, deletes notes older than 30 days
+}

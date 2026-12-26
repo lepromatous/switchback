@@ -1,0 +1,19 @@
+{
+  "name": "switchback",
+  "description": "A free job site for one community, in English and Spanish",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "setup": "node tools/setup.mjs",
+    "add-employer": "node tools/add-employer.mjs",
+    "page": "node tools/page.mjs",
+    "review-key": "node tools/review-key.mjs",
+    "check": "node tools/check.mjs",
+    "collect": "node collector/run.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node --import ./test/use-denver.mjs --test test/*.test.mjs"
+  }
+}

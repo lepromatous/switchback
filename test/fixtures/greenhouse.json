@@ -1,0 +1,75 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://www.umoja-biopharma.com/careers/jobs/?gh_jid=6250860004",
+   "location": {
+    "name": "Louisville, Colorado, United States"
+   },
+   "metadata": null,
+   "id": 6250860004,
+   "updated_at": "2026-12-10T13:43:54-05:00",
+   "title": "Analyst I, Quality Control Microbiology (Contract)",
+   "first_published": "2026-11-18T11:26:19-05:00",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;strong&gt;Position Summary&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Umoja Biopharma is looking for a motivated Quality Control (QC) Analyst (Contract) to join the QC Microbiology team.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Bachelor’s degree in Biochemistry or other life science with 0+ years of experience&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Salary Range: $26.92/hr - $33.17/ hr&lt;/p&gt;"
+  },
+  {
+   "absolute_url": "https://example-board/jobs/6218323004",
+   "location": {
+    "name": "Remote; Seattle, Washington, United States"
+   },
+   "metadata": null,
+   "id": 6218323004,
+   "updated_at": "2026-12-10T13:43:54-05:00",
+   "title": "Senior Clinical &amp; Statistical Programmer",
+   "first_published": "2026-11-18T11:26:19-05:00",
+   "application_deadline": null,
+   "content": ""
+  },
+  {
+   "absolute_url": "https://example-board/jobs/4286605009",
+   "location": {
+    "name": "US"
+   },
+   "metadata": null,
+   "id": 4286605009,
+   "updated_at": "2026-12-10T13:43:54-05:00",
+   "title": "Clinical Trial Manager/ Senior Manager",
+   "first_published": "2026-11-18T11:26:19-05:00",
+   "application_deadline": null,
+   "content": ""
+  },
+  {
+   "absolute_url": "https://example-board/jobs/8229773003",
+   "location": {
+    "name": "Centennial, CO"
+   },
+   "metadata": [
+    {
+     "name": "Application Deadline",
+     "value": "2027-01-25",
+     "value_type": "date"
+    }
+   ],
+   "id": 8229773003,
+   "updated_at": "2026-12-10T13:43:54-05:00",
+   "title": "C++ Software Engineer (5905) (Centennial, CO)",
+   "first_published": "2026-11-18T11:26:19-05:00",
+   "application_deadline": null,
+   "content": ""
+  },
+  {
+   "absolute_url": "https://example-board/jobs/8196851003",
+   "location": {
+    "name": "Kirtland AFB, New Mexico"
+   },
+   "metadata": null,
+   "id": 8196851003,
+   "updated_at": "2026-12-10T13:43:54-05:00",
+   "title": "Information Assurance Engineer",
+   "first_published": "2026-11-18T11:26:19-05:00",
+   "application_deadline": null,
+   "content": ""
+  }
+ ]
+}

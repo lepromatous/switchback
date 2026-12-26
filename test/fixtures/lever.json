@@ -1,0 +1,70 @@
+[
+ {
+  "categories": {
+   "commitment": "Full-time",
+   "location": "Boulder, CO",
+   "team": "Manufacturing",
+   "allLocations": [
+    "Boulder, CO"
+   ]
+  },
+  "createdAt": 1797962572492,
+  "description": "<div>At Atom Computing, we build quantum computers using arrays of optically trapped neutral atoms.</div><div>We're looking for an Electronics Assembly Technician to assemble and test the control electronics used in our quantum computers.</div>",
+  "id": "e83986e2-a570-47c2-92f8-35896aff6ca0",
+  "lists": [
+   {
+    "text": "Experience & Education",
+    "content": "<li>AAS EET degree or equivalent practical experience in electronics assembly, repair or test.</li>"
+   }
+  ],
+  "additional": "<div>401K company matching. Compensation includes a base salary of $65,000-$90,000.</div>",
+  "salaryRange": {
+   "min": 65000,
+   "max": 90000,
+   "currency": "USD",
+   "interval": "per-year-salary"
+  },
+  "text": "Electronics Assembly Technician",
+  "country": "US",
+  "hostedUrl": "https://jobs.lever.co/atomcomputing/e83986e2-a570-47c2-92f8-35896aff6ca0"
+ },
+ {
+  "categories": {
+   "commitment": "Non-Exempt Fulltime",
+   "location": "Denver, CO - DEN1",
+   "allLocations": [
+    "Denver, CO - DEN1"
+   ]
+  },
+  "createdAt": 1797452091916,
+  "description": "<div>As a Warehouse Associate / Driver Hybrid, you will report to our warehouse helping maintain a safe work environment and process packages.</div><div>A valid driver's license and a clean driving record</div>",
+  "id": "c9423c71-ec12-42ca-9695-c6d82e620f9d",
+  "lists": [],
+  "additional": "<div>- Paid time off</div>",
+  "salaryRange": {
+   "min": 19.77,
+   "max": 19.77,
+   "currency": "USD",
+   "interval": "per-hour-wage"
+  },
+  "text": "Warehouse Associate / Driver Hybrid - 1563",
+  "country": "US",
+  "hostedUrl": "https://jobs.lever.co/fetchpackage/c9423c71-ec12-42ca-9695-c6d82e620f9d"
+ },
+ {
+  "categories": {
+   "commitment": "Part-time",
+   "location": "Portland, OR",
+   "allLocations": [
+    "Portland, OR"
+   ]
+  },
+  "createdAt": 1794512984302,
+  "description": "<p>$20/hr + commission</p>",
+  "id": "1de0f525-ea5d-4ad8-a32d-bc969ca76bbb",
+  "lists": [],
+  "text": "Field Sales Representative (Sustainability)",
+  "country": "US",
+  "hostedUrl": "https://jobs.lever.co/Ridwell/1de0f525-ea5d-4ad8-a32d-bc969ca76bbb"
+ }
+]
