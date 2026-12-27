@@ -1,3 +1,5 @@
+> **This has moved.** Switchback is now Here’s a Job: [denver.heresajob.com](https://denver.heresajob.com/). The code, and the copy to start from for your own city, are at **[lepromatous/heresajob](https://github.com/lepromatous/heresajob)**. This repository isn't updated anymore.
+
 # Switchback
 
 A free job site for one community, in English and Spanish. Set it up for your city and it:
