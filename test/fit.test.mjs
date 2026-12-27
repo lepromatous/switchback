@@ -102,3 +102,10 @@ test('no clear job titles: falls back to what the resume talks about', () =>
     names('I ran a kitchen and kitchen crew for years. I love the kitchen. Kitchen work suits me.')[0],
     'Line Cook',
   ));
+
+test('“transmission” and “admissions” aren’t missions, and a flight attendant isn’t in aerospace engineering', () => {
+  const js = ['Transmission Planning Engineer', 'Admissions Specialist', 'Mission Support Specialist', 'Flight Software Engineer'].map(x => J(x, 'engineering')); // prettier-ignore
+  const seen = title => fit(js, know({ use: 'built', work: [{ title, lines: [] }] }), D).map(x => x.j.title);
+  a.deepEqual(seen('Aerospace Engineer').slice(0, 1), ['Flight Software Engineer']);
+  a.ok(!seen('Flight Attendant').some(x => /Transmission|Admissions|Mission/.test(x)));
+});

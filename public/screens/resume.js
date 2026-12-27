@@ -120,7 +120,7 @@ export const ideasFor = i => {
           app.library.duties.push(...x.did);
           app.library.seen = null;
         }
-        if (x && app.screen === 'history' && !document.activeElement?.matches?.('main input, main textarea')) show();
+        if (x && ['history', 'upload'].includes(app.screen) && !document.activeElement?.matches?.('main input, main textarea')) show();
       });
     }
   }
@@ -580,18 +580,19 @@ const pasteFold = () =>
     ><textarea id="m-resume" data-m="resume">${esc(me().resume)}</textarea>
   </details>`;
 
-export function resumeScreen() {
+/** `uploading`: they came to see jobs that fit a resume, so uploading comes first even if they've started building one. */
+export function resumeScreen(uploading = false) {
   if (!app.library)
     loadLibrary().then(x => {
       if (!x || app.library) return;
       app.library = x;
-      if (app.screen === 'history' && !document.activeElement?.matches?.('main input, main textarea')) show();
+      if (['history', 'upload'].includes(app.screen) && !document.activeElement?.matches?.('main input, main textarea')) show();
     });
   if (app.titlesFor !== langIndex()) {
     app.titlesFor = langIndex();
     loadTitles(!!langIndex()).then(x => (app.titles = x));
   }
-  if (me().building) return builder();
+  if (me().building && !uploading) return builder();
   const built = hasBuiltResume();
   if (me().resume.trim())
     return /* HTML */ `<div class="wrap cvpage">
@@ -607,11 +608,13 @@ export function resumeScreen() {
       </div>
     </div>`;
   return /* HTML */ `<div class="wrap cvpage start">
-    <h2>${esc(t('rs_T'))}</h2>
-    <p class="lead">${esc(t('rs_lead'))} ${esc(t('rs_es'))}</p>
+    <h2>${esc(t(uploading ? 'rs_fitT' : 'rs_T'))}</h2>
+    <p class="lead">${esc(t(uploading ? 'rs_fitLead' : 'rs_lead'))} ${uploading ? '' : esc(t('rs_es'))}</p>
     <div class="two">
-      <button type="button" data-a="rsStart"><b>${esc(t('rs_new'))}</b><span>${esc(t('rs_newTip'))}</span></button>
       <button type="button" data-a="upload"><b>${esc(t('rs_up'))}</b><span>${esc(t('rs_upTip'))}</span></button>
+      <button type="button" data-a="rsStart">
+        <b>${esc(t(built || me().building ? 'rs_keep' : 'rs_new'))}</b><span>${esc(t(built || me().building ? 'rs_keepTip' : 'rs_newTip'))}</span>
+      </button>
     </div>
     <p class="small">${esc(t('rs_private'))}</p>
     ${pasteFold()}

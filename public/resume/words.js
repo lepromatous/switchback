@@ -6,8 +6,15 @@ export const RESUME_WORDS = {
     'Toque, escriba o hable. Lo convertimos en un currículum limpio que puede mandar desde su teléfono.',
   ],
   rs_es: ['', 'Usted contesta en español y las opciones que toque salen en inglés, listas para el empleador.'],
-  rs_new: ['Make a resume', 'Hacer un currículum'],
-  rs_newTip: ['About 10 minutes. No experience needed.', 'Unos 10 minutos. No necesita experiencia.'],
+  rs_new: ['Don’t have one? Build it here', '¿No tiene? Hágalo aquí'],
+  rs_newTip: ['Tap, type or talk. About 10 minutes.', 'Toque, escriba o hable. Unos 10 minutos.'],
+  rs_keep: ['Keep building the one I started', 'Seguir con el que empecé'],
+  rs_keepTip: ['Everything you entered is still here.', 'Lo que escribió sigue aquí.'],
+  rs_fitT: ['See jobs that fit your resume', 'Vea trabajos según su currículum'],
+  rs_fitLead: [
+    'Upload it and we’ll show the jobs that match your experience.',
+    'Súbalo y le mostramos los trabajos que van con su experiencia.',
+  ],
   rs_up: ['Upload one I have', 'Subir el que tengo'],
   rs_upTip: ['Word, PDF or text. We’ll fix the format.', 'Word, PDF o texto. Arreglamos el formato.'],
   rs_private: [

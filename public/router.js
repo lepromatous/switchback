@@ -49,7 +49,7 @@ export function drawFrame(v) {
       ([k, l]) =>
         /* HTML */ `<a
           href="#${k}" ${k === 'applying' ? `aria-label="${esc(t(l))}"` : ''}
-          ${v === k || (k === 'home' && ['jobs', 'job'].includes(v)) || (k === 'apply' && v === 'climb') || (k === 'applying' && ['history', 'help', 'assistant'].includes(v)) ? ' aria-current="page"' : ''}
+          ${v === k || (k === 'home' && ['jobs', 'job'].includes(v)) || (k === 'apply' && v === 'climb') || (k === 'applying' && ['history', 'upload', 'help', 'assistant'].includes(v)) ? ' aria-current="page"' : ''}
           ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}" /></svg
           >${k === 'applying' ? `<span class="full-label">${esc(t(l))}</span><span class="short-label">${esc(t('n_short'))}</span>` : esc(t(l))}${k === 'apply' && picked().length ? /* HTML */ `<b class="num1">${number(picked().length)}</b>` : ''}${k === 'people' && waitingCount() ? /* HTML */ `<b class="num1">${number(waitingCount())}</b>` : ''}</a
         >`,
@@ -68,7 +68,7 @@ export function drawFrame(v) {
   const speak = byId('qmic');
   if (speak) speak.innerHTML = mic('q');
   byId('fitlink').hidden = hasResume();
-  byId('fitlink').innerHTML = /* HTML */ `<a href="#history">${esc(t('fitLink'))}</a>`;
+  byId('fitlink').innerHTML = /* HTML */ `<a href="#upload">${esc(t('fitLink'))}</a>`;
   byId('q').placeholder = t('search');
   byId('ql').textContent = byId('qgo').textContent = t('searchGo');
   byId('foot').innerHTML = /* HTML */ `<div class="wrap">
@@ -118,7 +118,7 @@ export function show(top) {
       : 'people'
     : v.startsWith('job-')
       ? 'job'
-      : ['jobs', 'climb', 'history', 'help', 'apply', 'applying', 'assistant', 'privacy'].includes(v)
+      : ['jobs', 'climb', 'history', 'upload', 'help', 'apply', 'applying', 'assistant', 'privacy'].includes(v)
         ? v
         : 'home';
   if (v !== app.screen) {
@@ -141,6 +141,7 @@ export function show(top) {
             jobs: searchScreen,
             climb: progressScreen,
             history: resumeScreen,
+            upload: () => resumeScreen(true),
             help: helpScreen,
             apply: listScreen,
             applying: applyingScreen,

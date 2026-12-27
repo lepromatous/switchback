@@ -21,6 +21,11 @@ const keep = () => {
 };
 const EMPTY = { work: emptyJob, schools: emptySchool, cards: emptyCard, more: emptyMore };
 const focus = id => byId(id)?.focus();
+/** Shows the builder, from wherever they started. */
+const openBuilder = () => {
+  if (location.hash === '#history') showFromTop();
+  else location.hash = 'history';
+};
 
 const files = () => {
   const blocks = outline(me());
@@ -70,7 +75,7 @@ export const resumeActions = {
     Object.assign(me(), { building: true, step: me().step || 'you' });
     app.editJob = null;
     save();
-    showFromTop();
+    openBuilder();
     return 1;
   },
   async rsImport() {
@@ -90,7 +95,7 @@ export const resumeActions = {
     app.editJob = null;
     app.ideas = {};
     keep();
-    showFromTop();
+    openBuilder();
     return 1;
   },
   rsStep(d) {
