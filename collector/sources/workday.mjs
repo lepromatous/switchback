@@ -5,6 +5,19 @@ import { get, sleep, localDay, addDays, robotsAllows, daysBetween } from '../lib
 import { read, kind, shifts, hours, entry } from '../rules.mjs';
 import { shape, tidy, nearby } from '../job.mjs';
 
+// Only use the matching job, employer and recruitment site. No employer form is opened.
+export function applicationLink(raw, employer, id) {
+  const u = URL.parse(raw);
+  if (!u || u.origin !== 'https://' + employer.host || u.username || u.password ||
+      typeof id !== 'string' || !/^[A-Z0-9-]{3,28}$/.test(id)) return;
+  u.pathname = u.pathname.replace(/\/apply\/?$/, '').replace(/^\/[a-z]{2}-[A-Z]{2}\//, '/');
+  if (!employer.sites.some(s => u.pathname.startsWith('/' + s + '/job/'))) return;
+  const req = u.pathname.split('/').pop().split('_').pop();
+  if (req !== id && !(req.startsWith(id + '-') && /^\d+$/.test(req.slice(id.length + 1)))) return;
+  u.search = u.hash = '';
+  return u.href;
+}
+
 // "1000 Main St, Denver, CO 80202" ends at the city.
 const ZIP = new RegExp(`, ${settings.city}, (${settings.states.map(s => s.code).join('|')}) \\d{5}$`);
 export function fromWorkday(info, emp, url) {

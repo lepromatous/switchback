@@ -34,7 +34,7 @@ export const FEET = { saved: 60, contacted: 300, applied: 300, followed: 250, in
 
 export const height = () =>
   climbPlan().start +
-  (app.saved.me.work.some(w => w.role && w.tasks.length) ? 500 : 0) +
+  (app.saved.me.work.some(w => w.title && w.lines.length) ? 500 : 0) +
   Object.values(app.saved.jobs).reduce(
     (a, x) => a + Object.keys(FEET).reduce((b, f) => b + (x[f] ? FEET[f] : 0), 0),
     0,

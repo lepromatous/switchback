@@ -96,3 +96,9 @@ export const csvCell = s => {
 };
 
 export const toggle = (a, x) => (a.includes(x) ? a.filter(y => y !== x) : [...a, x]);
+
+/** Makes a box as tall as the words in it. */
+export const grow = box => {
+  box.style.height = 'auto';
+  box.style.height = box.scrollHeight + 3 + 'px';
+};

@@ -5,7 +5,7 @@ import { byId, chosenHelper, esc, fold, langIndex, number, section, slug, t, web
 import { HELPERS } from '../helpers.js';
 import { cityState } from '../places.js';
 import { showFromTop } from '../router.js';
-import { builtResumeText, hasBuiltResume, hasResume, myResumeText, resumeFileName } from './resume.js';
+import { builtResumeText, hasBuiltResume, hasResume, myResumeText, resumeFileName, usesBuilt } from './resume.js';
 import { otherHospitals } from './search.js';
 import { app, save } from '../state.js';
 import { backupControls } from './progress.js';
@@ -60,10 +60,10 @@ export const instructionsFor = (list, last = true) =>
         : [],
     near: near(),
     history:
-      app.saved.me.resume.trim() && hasBuiltResume()
+      app.saved.me.resume.trim() && hasBuiltResume() && !usesBuilt()
         ? app.saved.me.resume.trim() + '\n\nMORE ABOUT MY WORK\n' + builtResumeText()
         : [
-            app.saved.me.resume.trim() &&
+            !usesBuilt() &&
               [app.saved.me.name, app.saved.me.phone, app.saved.me.email, app.saved.me.town]
                 .filter(Boolean)
                 .join(' | '),
@@ -97,7 +97,7 @@ export function listScreen(assisted = false) {
     ([id, x]) => x.saved && !x.pick && !x.applied && !x.no && app.jobs.some(j => j.id === id),
   ).length;
   const a = app.saved.me.ans;
-  const own = !!(app.saved.me.resume.trim() && app.saved.me.file);
+  const own = !!(app.saved.me.resume.trim() && app.saved.me.file && !usesBuilt());
   const H = chosenHelper();
   const addAll = saved
     ? /* HTML */ `<button class="btn line" data-a="pickall">
@@ -222,7 +222,7 @@ export function listScreen(assisted = false) {
             : ''
         }${nav()}`,
     cv: () =>
-      /* HTML */ `${head('ap_2T')}${hasResume() ? /* HTML */ `<p class="lead"><b>${esc(t('ap_have', { x: own ? app.saved.me.file : t(app.saved.me.resume.trim() ? 'ap_pasted' : 'ap_built') }))}</b></p>` : ''}
+      /* HTML */ `${head('ap_2T')}${hasResume() ? /* HTML */ `<p class="lead"><b>${esc(t('ap_have', { x: own ? app.saved.me.file : t(usesBuilt() ? 'ap_built' : 'ap_pasted') }))}</b></p>` : ''}
         <div class="row">
           <button class="btn${hasResume() ? ' line' : ''}" data-a="upload">
             ${esc(t(hasResume() ? 'cv_new' : 'ap_up'))}</button

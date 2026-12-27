@@ -648,6 +648,7 @@ label {
 input[type='text'],
 input[type='tel'],
 input[type='email'],
+input[type='url'],
 select,
 textarea {
   width: 100%;
@@ -931,18 +932,6 @@ select {
   font-size: 15px;
   color: var(--soft);
 }
-.hist {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 36px;
-  padding: 28px 0 44px;
-  align-items: start;
-}
-@media (max-width: 900px) {
-  .hist {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 fieldset {
   border: 0;
   padding: 0;
@@ -996,18 +985,43 @@ legend {
   }
 }
 .paper h2 {
-  font-size: 28px;
-  color: #111;
+  font-size: 26px;
+  color: inherit;
 }
 .paper h3 {
   font-size: 17px;
-  border-bottom: 2px solid #111;
-  margin: 16px 0 6px;
-  padding-bottom: 2px;
+  color: inherit;
+  margin: 16px 0 3px;
 }
 .paper ul {
   margin: 3px 0 10px;
   padding-inline-start: 20px;
+}
+.paper .at {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+}
+.look-classic {
+  font-family: 'Times New Roman', Times, serif;
+}
+.look-classic :is(h2, .as, h2 ~ .to:nth-of-type(-n + 2)) {
+  text-align: center;
+}
+.look-classic h3 {
+  text-transform: uppercase;
+  border-bottom: 1px solid #111;
+}
+:is(.look-modern, .look-side) :is(h2, h3) {
+  color: #12459a;
+}
+:is(.look-modern, .look-side) :is(.to, .as, .at span) {
+  color: #4a4a4a;
+}
+.look-modern h3 {
+  border-bottom: 1px solid #12459a;
 }
 .paper b {
   font-weight: 700;
@@ -1163,10 +1177,6 @@ footer p {
   }
   body {
     background: #fff;
-    padding: 0;
-  }
-  .hist {
-    display: block;
     padding: 0;
   }
   .paper {
@@ -2021,4 +2031,392 @@ footer .links {
   #bar:not([hidden]) ~ #toast {
     bottom: 156px;
   }
+}
+
+/* The resume builder, and typing by voice. Made for a thumb first. */
+.rs {
+  padding: 18px 0 40px;
+  display: grid;
+  gap: 36px;
+}
+.rs > div > h2 {
+  margin-top: 26px;
+}
+.rs h2 + p {
+  margin-top: 6px;
+}
+.rs h3 {
+  margin-top: 26px;
+}
+.rs .jobbox {
+  padding-top: 16px;
+}
+.rs .jobbox :is(h3, .fld:first-child) {
+  margin-top: 0;
+}
+.rs .jobbox .row {
+  margin-top: 12px;
+}
+.rs .jobbox > .star {
+  margin-top: 12px;
+}
+.rs .small {
+  margin-top: 8px;
+}
+.rs .paper h3,
+.rs .paper h3:not(:first-child) {
+  margin-top: 16px;
+}
+.rs .paper .small {
+  margin: 0;
+}
+.rs p + .fld,
+.rs h2 + .fld {
+  margin-top: 16px;
+}
+.rs aside {
+  display: none;
+}
+@media (min-width: 901px) {
+  .rs {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .rs aside {
+    display: block;
+    position: sticky;
+    top: 84px;
+  }
+  .rs.finish {
+    grid-template-columns: minmax(0, 760px);
+    justify-content: center;
+  }
+}
+.rs .paper {
+  position: static;
+  margin-top: 18px;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.steps button {
+  border: 0;
+  background: none;
+  padding: 6px 0;
+  min-height: 60px;
+  font-size: clamp(12.5px, 3.4vw, 15px);
+  color: var(--soft);
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.steps i {
+  font-style: normal;
+  font-weight: 900;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--link);
+}
+.steps [aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.steps [aria-current] i {
+  background: var(--gold);
+  color: #10203d;
+}
+.fld {
+  margin-top: 14px;
+}
+.fld label,
+.rs .label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.rs .label {
+  margin-top: 18px;
+}
+.box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.box > :is(input, textarea) {
+  flex: 1;
+  margin: 0;
+  min-height: 52px;
+}
+.rs .pair {
+  align-items: start;
+  margin-top: 0;
+}
+@media (max-width: 560px) {
+  .rs .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+.mic {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--link);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.mic svg {
+  width: 28px;
+  height: 28px;
+}
+.mic.on {
+  background: #c1272d;
+  color: #fff;
+}
+.btn.mic.wide {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  min-height: 60px;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: #10203d;
+}
+.btn.mic.wide.on {
+  background: #c1272d;
+  color: #fff;
+}
+#qmic {
+  display: contents;
+}
+#qmic .mic {
+  background: none;
+  color: #1449b8;
+  width: 44px;
+}
+#qmic .mic.on {
+  color: #fff;
+  background: #c1272d;
+}
+.when {
+  margin: 14px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  gap: 8px;
+}
+.when legend {
+  font-size: 17px;
+  font-weight: 700;
+}
+.when :is(select, input) {
+  min-height: 52px;
+  margin: 0;
+}
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+.tick input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.did {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.did textarea {
+  min-height: 52px;
+  resize: none;
+  overflow: hidden;
+}
+.did .gap {
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 10px 6px 4px 14px;
+}
+.did .gap p {
+  flex: 1;
+  line-height: 2.5;
+}
+.did .gap input {
+  display: inline-block;
+  width: 5.5em;
+  min-height: 40px;
+  margin: 0 3px;
+  padding: 4px 8px;
+}
+.x {
+  flex: none;
+  width: 44px;
+  height: 52px;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-size: 20px;
+  cursor: pointer;
+}
+.ideas {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.ideas .chip {
+  text-align: start;
+  justify-content: flex-start;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.ideas .chip::before {
+  content: '+';
+  font-weight: 900;
+  color: var(--link);
+  margin-inline-end: 10px;
+}
+.start .two {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 14px;
+}
+@media (min-width: 640px) {
+  .start .two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.start .two button,
+.looks button {
+  text-align: start;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  padding: 18px;
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+}
+.start .two button:first-child {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #10203d;
+}
+.start .two b {
+  font-size: 22px;
+  font-weight: 900;
+}
+.looks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.looks button {
+  padding: 12px 14px;
+}
+.looks span {
+  font-size: 15px;
+  color: var(--soft);
+}
+.looks [aria-pressed='true'] {
+  border-color: var(--link);
+  background: var(--tint);
+}
+.fix ul {
+  margin: 6px 0 0;
+  padding-inline-start: 18px;
+}
+.textlink {
+  border: 0;
+  background: none;
+  padding: 6px 0;
+  color: var(--link);
+  text-decoration: underline;
+  text-align: start;
+  cursor: pointer;
+}
+.fixit {
+  margin: 34px 0 10px;
+}
+.fixit .row,
+.rs .ends {
+  margin-top: 18px;
+}
+.rs .ends .btn {
+  flex: 1;
+  max-width: 260px;
+}
+.sees {
+  display: grid;
+  gap: 2px;
+  margin: 12px 0 0;
+}
+.sees dt {
+  font-weight: 700;
+  margin-top: 8px;
+}
+.sees dd {
+  margin: 0;
+}
+.rs textarea.tall {
+  min-height: 160px;
+}
+
+/* The Help page */
+.helps {
+  margin-top: 18px;
+  max-width: 760px;
+}
+.helps :is(h3, .row) {
+  margin-top: 20px;
+}
+.helps :is(ul, ol) {
+  margin: 8px 0 0;
+  padding-inline-start: 22px;
+}
+.helps li {
+  margin-top: 6px;
+}
+.tips {
+  margin: 0;
+}
+.tips dt {
+  font-weight: 700;
+  margin-top: 14px;
+}
+.tips dt:first-child {
+  margin-top: 4px;
+}
+.tips dd {
+  margin: 0;
+}
+.ask {
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px 16px;
+  margin-top: 14px;
+}
+.ask h3 {
+  margin: 2px 0 6px;
 }

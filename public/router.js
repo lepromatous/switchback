@@ -1,11 +1,13 @@
 // Decides which page to show from the part of the address after #, and draws the parts around it.
 import { picked } from './cards.js';
 import settings from './community/settings.js';
-import { byId, esc, formatDate, number, openFolds, t } from './format.js';
+import { byId, esc, formatDate, grow, number, openFolds, t } from './format.js';
 import { isPeopleScreen, peopleScreen } from './people/pages.js';
 import { leavePeople, peopleOpen, waitingCount } from './people/state.js';
 import { homeScreen, matches } from './screens/home.js';
-import { applyingScreen, helpScreen, privacyScreen } from './screens/info.js';
+import { mic } from './speak.js';
+import { helpScreen, privacyScreen } from './screens/info.js';
+import { applyingScreen } from './screens/applying.js';
 import { jobScreen } from './screens/job.js';
 import { QUESTIONS, listBar, listScreen } from './screens/my-list.js';
 import { progressScreen } from './screens/progress.js';
@@ -63,6 +65,8 @@ export function drawFrame(v) {
   byId('h2').textContent = got ? t('ho_2') : app.jobs.length ? t('he_1', { n: number(app.jobs.length) }) : '';
   byId('trust').textContent = t('trust');
   byId('trust').hidden = !!got;
+  const speak = byId('qmic');
+  if (speak) speak.innerHTML = mic('q');
   byId('fitlink').hidden = hasResume();
   byId('fitlink').innerHTML = /* HTML */ `<a href="#history">${esc(t('fitLink'))}</a>`;
   byId('q').placeholder = t('search');
@@ -141,6 +145,7 @@ export function show(top) {
             assistant: () => listScreen(true),
             privacy: privacyScreen,
           }[view]();
+  mainArea.querySelectorAll?.('.did textarea, #r-sum').forEach(grow);
   const head = v === 'home' ? '' : mainArea.querySelector('h1, h2')?.textContent;
   document.title = head ? `${head} | ${settings.name}` : t('title');
   if (top) {

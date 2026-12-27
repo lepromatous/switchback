@@ -6,6 +6,7 @@ import { picked } from './cards.js';
 import { dateJobs } from './filters.js';
 import { plain, wordsIn } from './find.js';
 import { byId, esc, openFolds, section, t, toast } from './format.js';
+import { HELP_WORDS } from './help-words.js';
 import { HELPERS } from './helpers.js';
 import { peopleActions } from './people/actions.js';
 import { keepForm } from './people/forms.js';
@@ -13,12 +14,15 @@ import { isPeopleScreen } from './people/pages.js';
 import { loadPeople, openPrivateLink, peopleAreOld } from './people/state.js';
 import { PEOPLE_WORDS } from './people/words.js';
 import { TOWNS as PLACES } from './places.js';
+import { chosen, readBack, resumeActions, typed } from './resume/actions.js';
+import { RESUME_WORDS } from './resume/words.js';
 import { drawFrame, mainArea, show } from './router.js';
+import settings from './community/settings.js';
 import { readContacts } from './screens/job.js';
 import { instructionsFor, nextQuestion } from './screens/my-list.js';
-import { hasResume, readUploadedResume, resumePage } from './screens/resume.js';
-import { app, dayOf, emptyFilters, emptySaved, filtersHere, save, setFilters } from './state.js';
-import { HAVE, ROLES, T, WHEN } from './words.js';
+import { hasResume, readUploadedResume } from './screens/resume.js';
+import { app, dayOf, emptyFilters, emptySaved, filtersHere, readOld, save, setFilters } from './state.js';
+import { T, WHEN } from './words.js';
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
@@ -42,8 +46,27 @@ document.addEventListener('click', e => {
     ?.focus({ preventScroll: true });
 });
 
+// Tapping a button while typing first counts as leaving the box. Drawing the page then would take the button away before
+// the tap lands, so the drawing waits for it.
+let pressed = false;
+let waiting = null;
+const drawNow = tapped => {
+  pressed = false;
+  const draw = waiting;
+  waiting = null;
+  draw?.(tapped);
+};
+const afterTap = draw => {
+  if (!pressed) return draw(false);
+  waiting = draw;
+  setTimeout(() => waiting === draw && drawNow(true), 500); // the finger slid off the button
+};
+addEventListener('mousedown', () => (pressed = true), true);
+addEventListener('click', () => setTimeout(() => drawNow(true)), true);
+
 document.addEventListener('input', e => {
   const d = e.target.dataset;
+  if (typed(e.target)) return;
   if (d.m) {
     app.saved.me[d.m] = e.target.value;
     if (d.m === 'resume' && !e.target.value.trim()) {
@@ -51,10 +74,8 @@ document.addEventListener('input', e => {
       app.resumeFile = null;
     }
   } else if (d.ans) app.saved.me.ans[d.ans] = e.target.value;
-  else if (d.w && d.k !== 'role') app.saved.me.work[d.w][d.k] = e.target.value;
   else return;
   save();
-  if (byId('paper')) byId('paper').innerHTML = resumePage();
   const qn = document.querySelector('[data-a="qnext"]');
   if (qn && d.ans) qn.textContent = t(e.target.value.trim() ? 'ap_next' : 'ap_skipq');
   if (byId('packet') && hasResume())
@@ -75,15 +96,13 @@ document.addEventListener('change', async e => {
     }
     show();
     byId(id)?.focus({ preventScroll: true });
-  } else if (d.k === 'role') {
-    const w = app.saved.me.work[d.w];
-    w.role = e.target.value;
-    w.tasks = [];
-    save();
-    const y = scrollY;
-    show();
-    scrollTo(0, y);
-    byId(id)?.focus({ preventScroll: true });
+  } else if (chosen(e.target)) {
+    afterTap(tapped => {
+      const y = scrollY;
+      show();
+      scrollTo(0, y);
+      if (!tapped) byId(id)?.focus({ preventScroll: true });
+    });
   } else if (id === 'look') {
     app.saved.me.look = e.target.checked;
     save();
@@ -98,7 +117,7 @@ document.addEventListener('change', async e => {
     readUploadedResume(e.target.files[0]);
     e.target.value = ''; // so choosing the same file again still counts
   } else if (id === 'm-resume') {
-    app.saved.me.not = [];
+    Object.assign(app.saved.me, { not: [], use: 'file' });
     save();
     const y = scrollY;
     show();
@@ -122,19 +141,8 @@ document.addEventListener('change', async e => {
         ...x,
         kinds: (x.kinds ?? []).filter(k => T['k_' + k]),
         me: {
-          ...f.me,
-          ...x.me,
-          have: (x.me.have ?? []).filter(k => HAVE[k]),
+          ...readOld(x.me, f.me),
           when: (x.me.when ?? []).filter(k => WHEN[k]),
-          work: x.me.work.map(w => ({
-            role: ROLES[w.role] ? w.role : '',
-            title: String(w.title ?? ''),
-            place: String(w.place ?? ''),
-            from: String(w.from ?? ''),
-            to: String(w.to ?? ''),
-            own: String(w.own ?? ''),
-            tasks: (w.tasks ?? []).filter(Number.isInteger),
-          })),
         },
       };
       save();
@@ -221,11 +229,22 @@ document.addEventListener(
     const k = x.dataset?.acc;
     if (x.classList?.contains('mycv')) app.resumeOpen = x.open;
     if (k && x.isConnected) openFolds[x.open ? 'add' : 'delete'](k);
+    if (k === 'rssee' && x.open && !app.readBack) readBack().then(() => show());
   },
   true,
 );
 
 document.addEventListener('submit', e => {
+  if (e.target.id === 'addskill') {
+    e.preventDefault();
+    const words = byId('newskill').value.split(/[,;]/).map(x => x.replace(/\s+/g, ' ').trim().slice(0, 60)).filter(Boolean); // prettier-ignore
+    for (const x of words) if (!app.saved.me.skills.includes(x)) resumeActions.rsSkill({ k: x });
+    const y = scrollY;
+    show();
+    scrollTo(0, y);
+    byId('newskill')?.focus({ preventScroll: true });
+    return;
+  }
   if (e.target.id !== 'addtitle') return;
   e.preventDefault();
   const x = byId('newtitle').value.replace(/\s+/g, ' ').trim().slice(0, 60);
@@ -260,7 +279,8 @@ document.addEventListener('drop', e => {
 });
 
 // ---- Start
-Object.assign(T, fillAll(PEOPLE_WORDS));
-Object.assign(actions, peopleActions);
+Object.assign(T, fillAll(PEOPLE_WORDS), fillAll(RESUME_WORDS), HELP_WORDS);
+if (!settings.law?.noAgeQuestions) T.rs_yearTip = T.rs_yearTip_ok;
+Object.assign(actions, peopleActions, resumeActions);
 if (!openPrivateLink()) loadPeople();
 loadJobs();

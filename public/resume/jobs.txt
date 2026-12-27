@@ -1,0 +1,1297 @@
+// The jobs the resume builder knows, with things people in each one do. Anyone can add to this file.
+//   #      a field of work, in English | in Spanish
+//   ==     a job, in English | in Spanish
+//   titles: what to print on the resume, when the job's name isn't a title someone would hold
+//   also:  other names people use for it, in either language
+//   -      something the person may have done. Verbs go in {braces} so the page can write "Clean" or "Cleaned".
+//          ___ is a blank for a number. The builder asks the person to fill it in or take the line out.
+//   skills: and cards: are offered as skills, and as licenses or certificates
+// Keep each line plain and true of most people in the job. People only tap what they really did.
+
+# Cleaning and buildings | Limpieza y edificios
+== Custodian | Conserje
+also: janitor, cleaner, building services, night cleaner, limpieza, intendente, afanador
+- {Clean} and {disinfect} restrooms, offices and shared areas | Limpiar y desinfectar baños, oficinas y áreas comunes
+- {Sweep}, {mop}, {vacuum} and {polish} floors | Barrer, trapear, aspirar y pulir pisos
+- {Clean} a building of about ___ square feet each shift | Limpiar un edificio de unos ___ pies cuadrados por turno
+- {Handle} cleaning chemicals safely and {follow} label directions | Manejar químicos con cuidado y seguir las etiquetas
+- {Empty} trash and {sort} recycling and compost | Sacar basura y separar reciclaje y composta
+- {Restock} supplies and {report} repairs that were needed | Surtir suministros y avisar de reparaciones
+- {Lock} up and {set} alarms at the end of the shift | Cerrar y poner alarmas al final del turno
+- {Clear} snow and {spread} ice melt at entrances | Quitar nieve y echar sal en las entradas
+skills: Floor care; Carpet cleaning; Cleaning chemicals; Restroom sanitation; Time management; Building security
+cards: Bloodborne pathogens training; OSHA 10
+== Hotel housekeeper | Recamarera de hotel
+also: room attendant, housekeeping, maid, guest room attendant, camarista, mucama
+- {Clean} about ___ guest rooms each shift | Limpiar unas ___ habitaciones por turno
+- {Change} linens, {make} beds and {restock} towels | Cambiar sábanas, tender camas y surtir toallas
+- {Report} damage and {turn} in lost items | Avisar de daños y entregar objetos perdidos
+- {Meet} brand standards on room inspections | Cumplir las normas del hotel en las inspecciones
+- {Answer} guest requests politely and quickly | Atender pedidos de huéspedes con cortesía y rapidez
+- {Train} new room attendants | Capacitar a nuevas recamareras
+skills: Room cleaning; Laundry; Guest service; Attention to detail; Time management
+== House cleaner | Limpieza de casas
+also: residential cleaner, maid service, domestic worker, limpiadora de casas
+- {Clean} about ___ homes each week | Limpiar unas ___ casas por semana
+- {Clean} kitchens, bathrooms, floors and windows | Limpiar cocinas, baños, pisos y ventanas
+- {Schedule} visits and {keep} long-term clients | Programar visitas y conservar clientes por años
+- {Follow} each client's instructions and {protect} their belongings | Seguir las instrucciones de cada cliente y cuidar sus cosas
+- {Do} move-out and deep cleaning | Hacer limpieza profunda y de mudanza
+- {Give} price quotes and {collect} payments | Dar precios y cobrar
+skills: Deep cleaning; Client relationships; Scheduling; Dependability; Time management
+== Laundry attendant | Lavandería
+also: laundry worker, dry cleaner, presser, lavandera, planchadora
+- {Sort}, {wash}, {dry} and {fold} linens and clothes | Separar, lavar, secar y doblar ropa
+- {Run} commercial washers, dryers and presses | Manejar lavadoras, secadoras y planchas industriales
+- {Process} about ___ pounds of laundry a day | Procesar unas ___ libras de ropa al día
+- {Treat} stains and {check} items for damage | Tratar manchas y revisar daños
+- {Track} orders and {return} them to the right customer | Llevar control de pedidos y entregarlos al cliente correcto
+skills: Commercial laundry equipment; Stain treatment; Attention to detail
+
+# Food and restaurants | Cocina y restaurantes
+== Line cook | Cocinero de línea
+also: cook, grill cook, fry cook, short order cook, chef de partie, cocinero, cocinera
+- {Cook} about ___ orders a shift on a busy line | Cocinar unos ___ pedidos por turno en una línea ocupada
+- {Work} the grill, sauté, fry and pantry stations | Trabajar parrilla, sartén, freidora y ensaladas
+- {Follow} recipes and plating standards | Seguir recetas y normas de presentación
+- {Check} food temperatures and {follow} health code | Revisar temperaturas y seguir las normas de salud
+- {Label}, {date} and {rotate} food to cut waste | Etiquetar, fechar y rotar alimentos para evitar desperdicio
+- {Break} down and {clean} the station at close | Desmontar y limpiar la estación al cerrar
+- {Train} new cooks | Capacitar a cocineros nuevos
+skills: Food preparation; Knife skills; Grilling; Food safety; Working under pressure; Inventory rotation
+cards: Food handler card; ServSafe Manager
+== Prep cook | Ayudante de cocina
+also: kitchen helper, kitchen prep, food prep, preparador de alimentos
+- {Wash}, {cut} and {portion} ingredients for each service | Lavar, cortar y porcionar ingredientes
+- {Prepare} sauces, soups and salads in large batches | Preparar salsas, sopas y ensaladas en cantidad
+- {Follow} prep lists and {finish} before opening | Seguir la lista de preparación y terminar antes de abrir
+- {Store} and {label} food at safe temperatures | Guardar y etiquetar comida a temperatura segura
+- {Receive} deliveries and {check} them against the order | Recibir entregas y revisarlas con el pedido
+skills: Food preparation; Knife skills; Food safety; Batch cooking
+cards: Food handler card
+== Dishwasher | Lavaplatos
+also: steward, kitchen porter, dish pit, utility worker
+- {Wash} dishes, pots and equipment for about ___ guests a night | Lavar platos, ollas y equipo para unos ___ clientes por noche
+- {Run} and {clean} a commercial dish machine | Manejar y limpiar la máquina lavaplatos
+- {Keep} the kitchen floor clean, dry and safe | Mantener el piso limpio, seco y seguro
+- {Put} away deliveries and {take} out trash | Guardar entregas y sacar basura
+- {Help} with food prep when the kitchen was busy | Ayudar a preparar comida cuando había mucho trabajo
+skills: Commercial dish machines; Sanitation; Teamwork; Heavy lifting
+cards: Food handler card
+== Server | Mesero o mesera
+also: waiter, waitress, food server, banquet server, camarero, mesera
+- {Serve} about ___ guests a shift | Atender a unos ___ clientes por turno
+- {Take} orders, {answer} menu questions and {check} for allergies | Tomar pedidos, explicar el menú y preguntar por alergias
+- {Suggest} specials, drinks and desserts to raise sales | Sugerir especiales, bebidas y postres para vender más
+- {Handle} cash and card payments accurately | Manejar pagos en efectivo y con tarjeta
+- {Work} with the kitchen to fix problems quickly | Resolver problemas rápido con la cocina
+- {Train} new servers | Capacitar a meseros nuevos
+skills: Customer service; Point-of-sale systems; Cash handling; Upselling; Multitasking
+cards: Food handler card; Responsible alcohol service (TIPS)
+== Bartender | Cantinero o cantinera
+also: barkeep, mixologist, barback, bar back
+- {Make} cocktails and {pour} beer and wine to recipe | Preparar cocteles y servir cerveza y vino según receta
+- {Check} identification and {stop} service when it was unsafe | Revisar identificaciones y dejar de servir cuando no era seguro
+- {Balance} a cash drawer of about $___ a night | Cuadrar una caja de unos $___ por noche
+- {Count} stock and {order} supplies | Contar existencias y pedir suministros
+- {Look} after regular guests at a busy bar | Atender a clientes frecuentes en una barra ocupada
+skills: Mixology; Cash handling; Point-of-sale systems; Inventory; Customer service
+cards: Responsible alcohol service (TIPS); Food handler card
+== Barista | Barista
+also: coffee shop, cafe worker, cafetería
+- {Prepare} espresso drinks and food to standard | Preparar café y comida según las normas
+- {Serve} about ___ customers an hour at peak | Atender a unos ___ clientes por hora en horas pico
+- {Open} and {close} the shop, including the cash count | Abrir y cerrar la tienda, con conteo de caja
+- {Clean} and {adjust} espresso machines and grinders | Limpiar y ajustar máquinas de café
+- {Keep} pastry and milk stock fresh | Mantener frescos el pan y la leche
+skills: Espresso equipment; Customer service; Cash handling; Food safety
+cards: Food handler card
+== Fast food crew member | Empleado de comida rápida
+also: team member, crew, quick service, drive-thru, counter worker, comida rápida
+- {Take} orders at the counter and drive-through | Tomar pedidos en mostrador y ventanilla
+- {Prepare} food quickly to company standards | Preparar comida rápido según las normas
+- {Handle} cash and {balance} the register | Manejar dinero y cuadrar la caja
+- {Keep} drive-through times under ___ minutes | Mantener la ventanilla en menos de ___ minutos
+- {Clean} equipment and dining areas | Limpiar equipo y comedor
+- {Lead} a shift of ___ people | Dirigir un turno de ___ personas
+skills: Cash handling; Food safety; Customer service; Teamwork; Working under pressure
+cards: Food handler card
+== Restaurant manager | Gerente de restaurante
+also: assistant manager, kitchen manager, general manager, sous chef, executive chef, chef, food service manager
+- {Manage} a team of ___ in the kitchen and dining room | Dirigir un equipo de ___ en cocina y comedor
+- {Hire}, {train} and {schedule} staff | Contratar, capacitar y programar personal
+- {Control} food and labor costs against a budget | Controlar costos de comida y personal según presupuesto
+- {Order} stock and {work} with suppliers | Pedir mercancía y tratar con proveedores
+- {Keep} the restaurant ready for health inspections | Mantener el restaurante listo para inspecciones de salud
+- {Resolve} guest complaints and {bring} people back | Resolver quejas y lograr que los clientes regresen
+- {Plan} menus and {price} dishes | Planear menús y poner precios
+skills: Staff scheduling; Food cost control; Hiring and training; Inventory; Food safety; Budgeting
+cards: ServSafe Manager
+== Baker | Panadero o panadera
+also: pastry chef, pastry cook, cake decorator, panadería, repostera
+- {Mix}, {shape} and {bake} breads and pastries | Mezclar, formar y hornear panes y postres
+- {Produce} about ___ items each morning | Producir unas ___ piezas cada mañana
+- {Decorate} cakes to customer orders | Decorar pasteles según pedido
+- {Scale} recipes and {track} ingredients | Ajustar recetas y llevar control de ingredientes
+- {Clean} and {maintain} ovens and mixers | Limpiar y cuidar hornos y batidoras
+skills: Baking; Cake decorating; Recipe scaling; Food safety; Early shifts
+cards: Food handler card
+== School food worker | Cocina escolar
+also: cafeteria worker, lunch, nutrition services, lunch lady, cafetería escolar
+- {Prepare} and {serve} about ___ school meals a day | Preparar y servir unas ___ comidas escolares al día
+- {Follow} nutrition and allergy rules | Seguir normas de nutrición y alergias
+- {Record} meal counts and temperatures | Registrar comidas y temperaturas
+- {Clean} the kitchen and serving line | Limpiar la cocina y la línea de servicio
+- {Treat} every student with patience and respect | Tratar a cada alumno con paciencia y respeto
+skills: Food safety; Allergy awareness; Record keeping; Working with children
+cards: Food handler card
+== Host | Anfitrión o anfitriona
+also: hostess, greeter, maitre d
+- {Greet} and {seat} about ___ guests a shift | Recibir y sentar a unos ___ clientes por turno
+- {Manage} reservations and wait times | Manejar reservaciones y tiempos de espera
+- {Answer} phones and {take} to-go orders | Contestar teléfonos y tomar pedidos para llevar
+- {Keep} the front of the restaurant clean and calm | Mantener la entrada limpia y tranquila
+skills: Reservation systems; Customer service; Phone manners; Multitasking
+
+# Stores and customer service | Tiendas y atención al cliente
+== Cashier | Cajero o cajera
+also: checker, register, checkout, front end
+- {Ring} up about ___ customers a shift | Cobrar a unos ___ clientes por turno
+- {Handle} cash, cards and coupons and {balance} the drawer | Manejar efectivo, tarjetas y cupones y cuadrar la caja
+- {Process} returns and {solve} price problems | Hacer devoluciones y resolver problemas de precio
+- {Check} identification for age-restricted items | Revisar identificación en productos con límite de edad
+- {Help} at self-checkout | Ayudar en las cajas de autoservicio
+skills: Cash handling; Point-of-sale systems; Customer service; Accuracy
+== Retail sales associate | Vendedor de tienda
+also: sales clerk, store associate, shop assistant, retail, dependiente, vendedora
+- {Help} customers choose products and {close} sales | Ayudar a clientes a elegir y cerrar ventas
+- {Meet} a sales goal of $___ a month | Cumplir una meta de $___ en ventas al mes
+- {Stock} shelves and {build} displays | Surtir estantes y armar exhibidores
+- {Ring} up sales and {handle} returns | Cobrar ventas y hacer devoluciones
+- {Count} inventory and {track} missing items | Contar inventario y registrar faltantes
+- {Open} and {close} the store | Abrir y cerrar la tienda
+skills: Customer service; Point-of-sale systems; Merchandising; Cash handling; Product knowledge
+== Stocker | Surtidor de mercancía
+also: stock clerk, night stocker, grocery clerk, overnight, merchandiser, acomodador
+- {Unload} deliveries and {stock} about ___ cases a shift | Descargar entregas y surtir unas ___ cajas por turno
+- {Rotate} products by date and {pull} expired items | Rotar productos por fecha y retirar los vencidos
+- {Set} up displays from store plans | Armar exhibidores según el plano de la tienda
+- {Use} pallet jacks and box cutters safely | Usar patín hidráulico y cortadores con cuidado
+- {Help} customers find items | Ayudar a clientes a encontrar productos
+skills: Stocking; Pallet jack; Inventory; Heavy lifting; Handheld scanners
+== Store manager | Gerente de tienda
+also: retail manager, assistant store manager, shift lead, key holder, department manager, supervisor de tienda
+- {Lead} a team of ___ and {set} weekly schedules | Dirigir un equipo de ___ y hacer horarios
+- {Run} a store with sales of $___ a year | Dirigir una tienda con ventas de $___ al año
+- {Hire}, {train} and {coach} employees | Contratar, capacitar y orientar empleados
+- {Track} sales, stock and losses and {act} on them | Revisar ventas, existencias y pérdidas y tomar medidas
+- {Handle} difficult customer problems | Resolver problemas difíciles con clientes
+- {Plan} displays and promotions | Planear exhibidores y promociones
+skills: Team leadership; Staff scheduling; Inventory management; Sales reporting; Hiring and training; Loss prevention
+== Customer service representative | Representante de atención al cliente
+also: call center, contact center, customer support, customer care, help line, servicio al cliente
+- {Answer} about ___ calls, chats or emails a day | Contestar unas ___ llamadas, chats o correos al día
+- {Solve} billing, order and account problems | Resolver problemas de cobros, pedidos y cuentas
+- {Record} each contact in the customer database | Registrar cada contacto en la base de datos
+- {Calm} upset customers and {find} a fair solution | Calmar a clientes molestos y hallar una solución justa
+- {Meet} goals for quality and response time | Cumplir metas de calidad y tiempo de respuesta
+- {Help} customers in English and Spanish | Ayudar a clientes en inglés y español
+skills: Phone support; Zendesk; Salesforce; Conflict resolution; Typing; Data entry
+== Hotel front desk agent | Recepcionista de hotel
+also: guest service agent, front desk, night auditor, concierge, recepción de hotel
+- {Check} guests in and out of a ___-room hotel | Registrar entradas y salidas en un hotel de ___ habitaciones
+- {Take} reservations and {handle} payments | Tomar reservaciones y manejar pagos
+- {Solve} guest problems on the spot | Resolver problemas de huéspedes en el momento
+- {Balance} the day's receipts overnight | Cuadrar los recibos del día por la noche
+- {Recommend} local places and {arrange} rides | Recomendar lugares y pedir transporte
+skills: Hotel booking systems (Opera); Guest service; Cash handling; Phone manners; Problem solving
+== Bank teller | Cajero de banco
+also: personal banker, member service, credit union, universal banker
+- {Process} deposits, withdrawals and loan payments accurately | Procesar depósitos, retiros y pagos con exactitud
+- {Balance} a cash drawer every day | Cuadrar la caja todos los días
+- {Spot} and {report} possible fraud | Detectar y reportar posible fraude
+- {Open} accounts and {explain} products | Abrir cuentas y explicar productos
+- {Serve} about ___ customers a day | Atender a unos ___ clientes al día
+skills: Cash handling; Banking regulations; Fraud prevention; Customer service; Accuracy
+cards: Notary public
+
+# Warehouse and factory | Almacén y fábrica
+== Warehouse associate | Trabajador de almacén
+also: picker, packer, order selector, material handler, fulfillment, almacenista, bodega
+- {Pick} and {pack} about ___ orders a shift | Preparar y empacar unos ___ pedidos por turno
+- {Load} and {unload} trucks by hand and with a pallet jack | Cargar y descargar camiones a mano y con patín
+- {Scan} items and {keep} stock counts right | Escanear productos y mantener conteos correctos
+- {Lift} up to ___ pounds safely | Levantar hasta ___ libras con seguridad
+- {Follow} safety rules and {report} hazards | Seguir reglas de seguridad y avisar de peligros
+- {Train} new associates | Capacitar a trabajadores nuevos
+skills: Order picking; Handheld scanners; Pallet jack; Inventory; Shipping and receiving; Heavy lifting
+cards: Forklift certification; OSHA 10
+== Forklift operator | Operador de montacargas
+also: lift driver, reach truck, cherry picker, montacarguista
+- {Move} about ___ pallets a shift with no accidents | Mover unas ___ tarimas por turno sin accidentes
+- {Drive} sit-down, stand-up and reach lifts | Manejar montacargas de asiento, de pie y de alcance
+- {Load} trailers and {secure} freight | Cargar remolques y asegurar la carga
+- {Inspect} the lift before each shift | Revisar el montacargas antes de cada turno
+- {Put} stock away and {update} locations in the system | Guardar mercancía y actualizar ubicaciones en el sistema
+skills: Sit-down forklift; Reach truck; Handheld scanners; Inventory systems; Warehouse safety
+cards: Forklift certification; OSHA 10
+== Shipping and receiving clerk | Envíos y recibos
+also: shipping clerk, receiving clerk, inventory clerk, logistics clerk, inventario
+- {Receive} freight and {check} it against purchase orders | Recibir carga y revisarla con las órdenes de compra
+- {Prepare} labels, packing lists and bills of lading | Preparar etiquetas, listas de empaque y guías
+- {Schedule} pickups with carriers | Programar recolecciones con transportistas
+- {Ship} about ___ packages a day | Enviar unos ___ paquetes al día
+- {Find} and {fix} inventory errors | Encontrar y corregir errores de inventario
+skills: Bills of lading; Inventory systems; Microsoft Excel; UPS and FedEx shipping software; Data entry
+cards: Forklift certification
+== Production worker | Trabajador de producción
+also: assembler, assembly, manufacturing associate, line worker, factory worker, packager, ensamblador, operario, fábrica
+- {Assemble} about ___ units a shift to specification | Ensamblar unas ___ piezas por turno según especificación
+- {Read} work instructions and drawings | Leer instrucciones de trabajo y planos
+- {Check} parts for defects and {record} results | Revisar defectos y registrar resultados
+- {Set} up and {clean} machines between runs | Preparar y limpiar máquinas entre corridas
+- {Follow} lockout and protective equipment rules | Seguir reglas de bloqueo y equipo de protección
+- {Suggest} changes that saved time or material | Proponer cambios que ahorraron tiempo o material
+skills: Assembly; Hand and power tools; Quality checks; Blueprint reading; Lean manufacturing
+cards: OSHA 10
+== Machine operator | Operador de máquinas
+also: press operator, extruder, packaging operator, equipment operator factory, operador de maquinaria
+- {Set} up, {run} and {adjust} production machines | Preparar, manejar y ajustar máquinas de producción
+- {Hit} a target of about ___ parts an hour | Cumplir una meta de unas ___ piezas por hora
+- {Measure} parts and {correct} problems early | Medir piezas y corregir problemas a tiempo
+- {Clear} jams and {do} basic maintenance | Quitar atascos y dar mantenimiento básico
+- {Log} output, scrap and downtime | Registrar producción, desperdicio y paros
+skills: Machine setup; Preventive maintenance; Calipers and micrometers; Quality checks; Production records
+cards: OSHA 10; Forklift certification
+== CNC machinist | Maquinista CNC
+also: machinist, cnc operator, mill, lathe, tornero
+- {Set} up and {run} CNC mills and lathes | Preparar y manejar fresadoras y tornos CNC
+- {Hold} tolerances of ___ inch | Mantener tolerancias de ___ pulgada
+- {Read} blueprints and {edit} G-code | Leer planos y editar código G
+- {Inspect} first parts with precision instruments | Inspeccionar primeras piezas con instrumentos de precisión
+- {Choose} tooling, speeds and feeds | Elegir herramientas, velocidades y avances
+- {Keep} machines clean and {track} tool wear | Mantener máquinas limpias y vigilar el desgaste
+skills: CNC programming; G-code; Mastercam; Blueprint reading; GD&T; Precision measurement
+cards: NIMS certification
+== Quality inspector | Inspector de calidad
+also: quality control, qc inspector, quality technician, control de calidad
+- {Inspect} incoming, in-process and finished parts | Inspeccionar piezas al llegar, en proceso y terminadas
+- {Use} calipers, gauges and test equipment | Usar calibradores, medidores y equipo de prueba
+- {Write} up defects and {follow} them to a fix | Documentar defectos y darles seguimiento
+- {Keep} records ready for audits | Mantener registros listos para auditorías
+- {Cut} defects by ___ percent | Reducir defectos en ___ por ciento
+skills: ISO 9001; Precision measurement; Root cause analysis; Blueprint reading; Microsoft Excel
+cards: Certified Quality Inspector (ASQ)
+== Warehouse supervisor | Supervisor de almacén
+also: warehouse manager, warehouse lead, operations supervisor, production supervisor, logistics manager, jefe de almacén
+- {Lead} ___ people across receiving, picking and shipping | Dirigir a ___ personas en recibo, preparación y envío
+- {Plan} daily work and {move} people where they were needed | Planear el trabajo diario y mover gente donde hacía falta
+- {Track} safety, accuracy and output | Medir seguridad, exactitud y producción
+- {Run} safety talks and {look} into incidents | Dar pláticas de seguridad e investigar incidentes
+- {Hire}, {train} and {coach} staff | Contratar, capacitar y orientar personal
+- {Improve} the layout to cut walking and errors | Mejorar la distribución para reducir recorridos y errores
+skills: Team leadership; Warehouse management systems; Lean manufacturing; Staff scheduling; Safety programs; Microsoft Excel
+cards: OSHA 30; Forklift certification
+
+# Driving and delivery | Manejo y entregas
+== Delivery driver | Repartidor
+also: courier, driver, route driver, package delivery, rideshare driver, chofer, mensajero, repartidora
+- {Make} about ___ deliveries a day on time | Hacer unas ___ entregas al día a tiempo
+- {Plan} routes and {adjust} for traffic and weather | Planear rutas y ajustar por tráfico y clima
+- {Inspect} the vehicle before each trip | Revisar el vehículo antes de cada viaje
+- {Load} and {secure} packages | Cargar y asegurar paquetes
+- {Get} signatures and {keep} delivery records | Recabar firmas y llevar registros de entregas
+- {Drive} ___ years with a clean record | Manejar ___ años con historial limpio
+skills: Safe driving; Route planning; Customer service; Heavy lifting; GPS navigation
+cards: Driver's license
+== Truck driver | Conductor de camión
+also: cdl driver, semi driver, tractor-trailer, over the road, hauler, trailero, camionero
+- {Drive} a tractor-trailer about ___ miles a week | Manejar un tráiler unas ___ millas por semana
+- {Do} pre-trip and post-trip inspections | Hacer inspecciones antes y después de cada viaje
+- {Log} hours and {follow} federal safety rules | Registrar horas y seguir normas federales
+- {Secure} flatbed, dry van or refrigerated loads | Asegurar cargas de plataforma, caja seca o refrigerada
+- {Drive} mountain passes in winter weather | Manejar puertos de montaña en invierno
+- {Deliver} on time with no preventable accidents | Entregar a tiempo sin accidentes evitables
+skills: Electronic logs; Load securement; Winter and mountain driving; Pre-trip inspection; Backing and docking
+cards: Commercial driver's license, Class A; Hazmat endorsement; Tanker endorsement; Medical examiner's certificate
+== Bus driver | Conductor de autobús
+also: transit operator, school bus, shuttle driver, light rail, chofer de autobús
+- {Drive} a bus route with about ___ riders a day | Manejar una ruta con unos ___ pasajeros al día
+- {Help} riders who use wheelchairs or need extra time | Ayudar a pasajeros en silla de ruedas o que necesitan más tiempo
+- {Keep} students safe on and off the bus | Cuidar a los alumnos al subir y bajar
+- {Inspect} the bus and {report} problems | Revisar el autobús y avisar de fallas
+- {Stay} calm in traffic, storms and conflicts | Mantener la calma en tráfico, tormentas y conflictos
+skills: Passenger safety; Defensive driving; Wheelchair securement; Customer service
+cards: Commercial driver's license, Class B; Passenger endorsement; School bus endorsement; CPR and first aid
+== Dispatcher | Despachador
+also: dispatch, transportation coordinator, logistics coordinator, 911 dispatcher, despachadora
+- {Assign} and {track} about ___ drivers a day | Asignar y seguir a unos ___ choferes al día
+- {Change} routes when traffic, weather or plans changed | Cambiar rutas por tráfico, clima o cambios
+- {Answer} calls and {keep} customers informed | Contestar llamadas y mantener informados a los clientes
+- {Record} loads, hours and incidents | Registrar cargas, horas e incidentes
+- {Settle} problems between drivers and customers | Resolver problemas entre choferes y clientes
+skills: Dispatch software; Multi-line phones; Route planning; Problem solving; Data entry
+
+# Construction and trades | Construcción y oficios
+== Construction laborer | Peón de construcción
+also: laborer, general laborer, construction worker, helper, albañil, ayudante de construcción, obrero
+- {Prepare} sites, {move} materials and {clean} up | Preparar obras, mover materiales y limpiar
+- {Use} hand tools, power tools and small equipment | Usar herramientas manuales, eléctricas y equipo pequeño
+- {Dig}, {grade} and {backfill} trenches | Excavar, nivelar y rellenar zanjas
+- {Set} up scaffolding, barriers and traffic control | Montar andamios, barreras y control de tráfico
+- {Help} carpenters, masons and electricians | Ayudar a carpinteros, albañiles y electricistas
+- {Follow} site safety rules on projects up to $___ | Seguir reglas de seguridad en proyectos de hasta $___
+skills: Hand and power tools; Demolition; Concrete work; Heavy lifting; Jobsite safety; Reading measurements
+cards: OSHA 10; Flagger certification
+== Carpenter | Carpintero
+also: framer, finish carpenter, cabinet maker, drywall, trim, drywaller, tablarroca
+- {Frame} walls, floors and roofs from plans | Armar paredes, pisos y techos según planos
+- {Install} doors, windows, cabinets and trim | Instalar puertas, ventanas, gabinetes y molduras
+- {Hang} and {finish} drywall | Instalar y terminar tablarroca
+- {Measure} and {cut} materials with little waste | Medir y cortar materiales con poco desperdicio
+- {Build} about ___ homes or units a year | Construir unas ___ casas o unidades al año
+- {Lead} a crew of ___ | Dirigir una cuadrilla de ___
+skills: Framing; Finish carpentry; Blueprint reading; Power tools; Drywall; Estimating
+cards: OSHA 10; OSHA 30
+== Electrician | Electricista
+also: apprentice electrician, journeyman electrician, wireman, electrical apprentice
+- {Run} conduit and {pull} wire in homes and businesses | Instalar tubería y cable en casas y negocios
+- {Install} panels, lighting, outlets and controls | Instalar tableros, luces, contactos y controles
+- {Find} and {fix} electrical faults | Encontrar y reparar fallas eléctricas
+- {Read} blueprints and {work} to code | Leer planos y trabajar según el código
+- {Train} ___ apprentices | Capacitar a ___ aprendices
+- {Wire} solar panels, batteries or car chargers | Conectar paneles solares, baterías o cargadores de autos
+skills: National Electrical Code; Conduit bending; Troubleshooting; Blueprint reading; Motor controls
+cards: Journeyman electrician license; Master electrician license; OSHA 10
+== Plumber | Plomero
+also: pipefitter, plumbing apprentice, drain technician, fontanero
+- {Install} and {repair} water, gas and drain lines | Instalar y reparar líneas de agua, gas y drenaje
+- {Install} water heaters, fixtures and pumps | Instalar calentadores, muebles de baño y bombas
+- {Find} leaks and {clear} blocked drains | Encontrar fugas y destapar drenajes
+- {Finish} about ___ service calls a day | Atender unas ___ visitas al día
+- {Explain} choices and prices to customers | Explicar opciones y precios a clientes
+- {Pass} inspections and {work} to code | Pasar inspecciones y trabajar según el código
+skills: Pipe fitting; Soldering and brazing; Drain cleaning; Plumbing code; Customer service
+cards: Journeyman plumber license; Master plumber license; Backflow certification
+== Heating and cooling technician | Técnico de calefacción y aire
+also: hvac, hvac technician, refrigeration, furnace, air conditioning, técnico hvac
+- {Install}, {service} and {repair} furnaces, air conditioners and heat pumps | Instalar, dar servicio y reparar calefactores, aires y bombas de calor
+- {Diagnose} electrical and refrigerant problems | Diagnosticar problemas eléctricos y de refrigerante
+- {Complete} about ___ service calls a day | Atender unas ___ visitas al día
+- {Do} seasonal maintenance for homes and businesses | Dar mantenimiento de temporada a casas y negocios
+- {Explain} repairs and costs clearly to customers | Explicar reparaciones y costos con claridad
+skills: Refrigerant handling; Electrical troubleshooting; Heat pumps; Ductwork; Boilers; Customer service
+cards: EPA Section 608 certification; NATE certification
+== Painter | Pintor
+also: house painter, commercial painter, pintora
+- {Prepare}, {prime} and {paint} inside and outside surfaces | Preparar, dar base y pintar interiores y exteriores
+- {Use} brushes, rollers and sprayers | Usar brochas, rodillos y pistolas
+- {Patch} walls and {repair} trim | Resanar paredes y reparar molduras
+- {Protect} floors and furniture and {clean} up daily | Proteger pisos y muebles y limpiar a diario
+- {Estimate} time, paint and price for ___ jobs a month | Calcular tiempo, pintura y precio de ___ trabajos al mes
+skills: Surface preparation; Spray painting; Drywall repair; Estimating; Ladder safety
+== Roofer | Techador
+also: roofing, siding installer, techero
+- {Remove} old roofing and {install} shingles, metal or flat roofs | Quitar techos viejos e instalar tejas, metal o techos planos
+- {Finish} about ___ roofs a month with a crew of ___ | Terminar unos ___ techos al mes con una cuadrilla de ___
+- {Seal} flashing, vents and skylights | Sellar uniones, ventilas y tragaluces
+- {Use} fall protection on every job | Usar protección contra caídas en cada trabajo
+- {Inspect} hail damage and {write} estimates | Inspeccionar daños de granizo y escribir presupuestos
+skills: Shingle and metal roofing; Fall protection; Ladder safety; Hail damage inspection
+cards: OSHA 10
+== Welder | Soldador
+also: fabricator, welding, metal fabricator, soldadora
+- {Weld} steel, stainless and aluminum with MIG, TIG and stick | Soldar acero, inoxidable y aluminio con MIG, TIG y electrodo
+- {Read} blueprints and weld symbols | Leer planos y símbolos de soldadura
+- {Cut}, {fit} and {grind} parts | Cortar, ajustar y esmerilar piezas
+- {Pass} weld inspections on ___ percent of work the first time | Pasar inspección a la primera en ___ por ciento del trabajo
+- {Maintain} equipment and {follow} hot-work rules | Cuidar el equipo y seguir reglas de trabajo en caliente
+skills: MIG welding; TIG welding; Stick welding; Plasma cutting; Blueprint reading; Metal fabrication
+cards: AWS welding certification
+== Heavy equipment operator | Operador de maquinaria pesada
+also: excavator operator, backhoe, loader, crane operator, maquinaria pesada
+- {Operate} excavators, loaders, dozers and backhoes | Operar excavadoras, cargadores, bulldozers y retroexcavadoras
+- {Grade} roads, lots and foundations to plan | Nivelar caminos, lotes y cimientos según plano
+- {Work} around utilities without damage | Trabajar cerca de servicios sin dañarlos
+- {Inspect} and {grease} machines daily | Revisar y engrasar máquinas a diario
+- {Log} ___ hours on heavy equipment | Acumular ___ horas en maquinaria pesada
+skills: Excavator; Skid steer; Grading; Trenching; GPS grade control; Equipment inspection
+cards: OSHA 10; Commercial driver's license, Class A; Crane operator certification
+== Landscaper | Jardinero
+also: groundskeeper, gardener, lawn care, irrigation, grounds, jardinería, jardinera
+- {Mow}, {edge} and {trim} about ___ properties a week | Cortar, bordear y podar unas ___ propiedades por semana
+- {Plant} trees, shrubs and flowers | Plantar árboles, arbustos y flores
+- {Install} and {repair} sprinkler systems | Instalar y reparar sistemas de riego
+- {Build} patios, paths and retaining walls | Construir patios, caminos y muros
+- {Plow} and {shovel} snow in winter | Quitar nieve en invierno
+- {Lead} a crew of ___ | Dirigir una cuadrilla de ___
+skills: Irrigation repair; Mowers and trimmers; Plant care; Snow removal; Hardscaping; Crew leadership
+cards: Pesticide applicator license; Driver's license
+== Construction superintendent | Supervisor de obra
+also: foreman, site supervisor, construction manager, project superintendent, crew leader, capataz, maestro de obras, mayordomo
+- {Run} job sites worth up to $___ | Dirigir obras de hasta $___
+- {Direct} crews and subcontractors each day | Dirigir cuadrillas y subcontratistas cada día
+- {Keep} work on schedule and within budget | Mantener la obra a tiempo y dentro del presupuesto
+- {Lead} safety meetings and {pass} inspections | Dar juntas de seguridad y pasar inspecciones
+- {Order} materials and {check} quality | Pedir materiales y revisar calidad
+- {Read} plans and {solve} conflicts before they cost time | Leer planos y resolver conflictos antes de perder tiempo
+skills: Scheduling; Procore; Blueprint reading; Subcontractor management; Estimating; Jobsite safety
+cards: OSHA 30; CPR and first aid
+
+# Repair and maintenance | Reparación y mantenimiento
+== Building maintenance technician | Técnico de mantenimiento
+also: maintenance worker, apartment maintenance, facilities technician, handyman, building engineer, mantenimiento
+- {Complete} about ___ work orders a week | Terminar unas ___ órdenes de trabajo por semana
+- {Repair} plumbing, electrical, heating and appliances | Reparar plomería, electricidad, calefacción y aparatos
+- {Turn} vacant apartments: {paint}, {patch} and {replace} fixtures | Preparar apartamentos: pintar, resanar y cambiar accesorios
+- {Answer} emergency calls after hours | Atender emergencias fuera de horario
+- {Do} preventive maintenance and {keep} records | Dar mantenimiento preventivo y llevar registros
+- {Work} with contractors and {check} their work | Tratar con contratistas y revisar su trabajo
+skills: Plumbing repair; Electrical repair; Heating and cooling basics; Drywall repair; Appliance repair; Work order systems
+cards: EPA Section 608 certification; Certified Apartment Maintenance Technician
+== Auto mechanic | Mecánico automotriz
+also: automotive technician, car mechanic, lube technician, tire technician, mecánico, body shop
+- {Diagnose} and {repair} engines, brakes, steering and electrical systems | Diagnosticar y reparar motores, frenos, dirección y sistema eléctrico
+- {Service} about ___ vehicles a week | Dar servicio a unos ___ vehículos por semana
+- {Use} scan tools and repair manuals | Usar escáner y manuales
+- {Do} inspections and {explain} what was urgent | Hacer inspecciones y explicar lo urgente
+- {Write} estimates and {order} parts | Escribir presupuestos y pedir refacciones
+skills: Engine diagnostics; Brakes and suspension; Electrical diagnosis; Scan tools; Hybrid and electric vehicles
+cards: ASE certification; Driver's license
+== Diesel mechanic | Mecánico diésel
+also: diesel technician, heavy equipment mechanic, fleet mechanic, truck mechanic
+- {Repair} diesel engines, transmissions and hydraulics | Reparar motores diésel, transmisiones e hidráulica
+- {Do} federal safety inspections on a fleet of ___ | Hacer inspecciones federales a una flota de ___
+- {Diagnose} faults with computer software | Diagnosticar fallas con software
+- {Make} road calls and {get} trucks moving again | Hacer auxilio en carretera
+- {Track} maintenance and parts | Llevar control de mantenimiento y refacciones
+skills: Diesel engines; Hydraulics; Air brakes; Electronic diagnostics; Preventive maintenance
+cards: ASE certification; Commercial driver's license, Class A
+== Field service technician | Técnico de campo
+also: appliance repair, cable technician, telecom technician, installer, solar installer, elevator, copier
+- {Install}, {test} and {repair} equipment at customer sites | Instalar, probar y reparar equipo con clientes
+- {Complete} about ___ visits a day | Hacer unas ___ visitas al día
+- {Find} the cause of problems and {fix} them the first time | Hallar la causa y arreglar a la primera
+- {Teach} customers how to use their equipment | Enseñar a clientes a usar su equipo
+- {Keep} the truck stocked and {record} each job | Mantener el camión surtido y registrar cada trabajo
+skills: Troubleshooting; Electrical testing; Customer service; Wiring diagrams; Route planning
+cards: Driver's license; OSHA 10
+== Aircraft mechanic | Mecánico de aviación
+also: airframe and powerplant, a&p mechanic, avionics, aviation maintenance
+- {Inspect} and {repair} airframes, engines and systems | Inspeccionar y reparar fuselajes, motores y sistemas
+- {Follow} maintenance manuals and federal aviation rules | Seguir manuales y normas federales de aviación
+- {Sign} off work and {keep} complete logbooks | Firmar trabajos y llevar bitácoras completas
+- {Troubleshoot} hydraulic, electrical and avionics faults | Resolver fallas hidráulicas, eléctricas y de aviónica
+- {Support} a fleet of ___ aircraft | Dar mantenimiento a una flota de ___ aviones
+skills: Airframe repair; Turbine engines; Avionics; Technical manuals; Safety wiring
+cards: FAA Airframe and Powerplant certificate; Inspection Authorization
+
+# Caring for people | Cuidado de personas
+== Caregiver | Cuidador o cuidadora
+also: home health aide, personal care aide, home care, companion, elder care, in-home, cuidadora, cuidado de ancianos
+- {Help} ___ clients with bathing, dressing, meals and moving safely | Ayudar a ___ personas a bañarse, vestirse, comer y moverse
+- {Give} medication reminders and {note} changes in health | Recordar medicinas y anotar cambios de salud
+- {Drive} clients to appointments and errands | Llevar a citas y mandados
+- {Cook}, {clean} and {do} laundry | Cocinar, limpiar y lavar ropa
+- {Keep} families informed | Mantener informadas a las familias
+- {Care} for people with dementia patiently and safely | Cuidar a personas con demencia con paciencia
+skills: Personal care; Safe transfers; Dementia care; Meal preparation; Record keeping; Compassion
+cards: CPR and first aid; Certified nurse aide; Qualified medication administration
+== Certified nurse aide | Asistente de enfermería certificado
+also: cna, nursing assistant, patient care technician, pct, nurse aide, auxiliar de enfermería
+- {Care} for about ___ residents or patients a shift | Atender a unos ___ residentes o pacientes por turno
+- {Take} vital signs and {report} changes to the nurse | Tomar signos vitales y avisar cambios a la enfermera
+- {Help} with bathing, eating, walking and toileting | Ayudar a bañar, comer, caminar e ir al baño
+- {Use} lifts and gait belts to prevent falls | Usar grúas y cinturones para evitar caídas
+- {Chart} care in the electronic record | Registrar cuidados en el expediente electrónico
+- {Follow} infection control rules | Seguir reglas de control de infecciones
+skills: Vital signs; Patient transfers; Infection control; Electronic charting (Epic); Fall prevention; Compassion
+cards: Certified nurse aide; Basic Life Support (BLS)
+== Direct support professional | Apoyo a personas con discapacidad
+also: dsp, disability support, group home, residential counselor, host home provider
+- {Support} ___ adults with disabilities at home and in the community | Apoyar a ___ adultos con discapacidad en casa y comunidad
+- {Teach} daily living and job skills | Enseñar habilidades de la vida diaria y del trabajo
+- {Follow} behavior and care plans and {write} daily notes | Seguir planes de cuidado y escribir notas diarias
+- {Give} medication as trained | Dar medicinas según capacitación
+- {Stay} calm and {keep} people safe in a crisis | Mantener la calma y la seguridad en una crisis
+skills: Behavior support plans; Daily notes; De-escalation; Personal care; Community outings
+cards: Qualified medication administration; CPR and first aid; Driver's license
+== Child care worker | Cuidado de niños
+also: daycare, babysitter, nanny, preschool assistant, after school, niñera, guardería
+- {Care} for ___ children from ages ___ to ___ | Cuidar a ___ niños de ___ a ___ años
+- {Plan} play, reading, art and outdoor time | Planear juegos, lectura, arte y tiempo al aire libre
+- {Prepare} meals and {follow} allergy plans | Preparar comidas y seguir planes de alergias
+- {Keep} children safe and {settle} conflicts gently | Cuidar la seguridad y resolver conflictos con calma
+- {Tell} parents about each child's day | Informar a los padres sobre el día de cada niño
+- {Help} with homework and rides to school | Ayudar con tareas y traslados a la escuela
+skills: Child safety; Activity planning; Early learning; Communication with parents; Patience
+cards: CPR and first aid; Early childhood credential; Driver's license
+
+# Health care | Salud
+== Medical assistant | Asistente médico
+also: clinical assistant, ma, clinic assistant, asistente médica
+- {Room} about ___ patients a day and {take} vital signs | Pasar a unos ___ pacientes al día y tomar signos vitales
+- {Draw} blood, {give} vaccines and {run} basic tests | Sacar sangre, poner vacunas y hacer pruebas básicas
+- {Update} histories and medicines in the electronic record | Actualizar historial y medicinas en el expediente
+- {Schedule} visits, referrals and prior authorizations | Programar citas, referencias y autorizaciones
+- {Interpret} for Spanish-speaking patients | Interpretar para pacientes que hablan español
+- {Set} up and {clean} exam rooms and instruments | Preparar y limpiar consultorios e instrumentos
+skills: Vital signs; Phlebotomy; Injections; Electronic charting (Epic); Prior authorizations; Patient education
+cards: Certified Medical Assistant; Basic Life Support (BLS)
+== Registered nurse | Enfermero registrado o enfermera registrada
+also: rn, staff nurse, icu nurse, emergency nurse, clinic nurse, charge nurse, travel nurse, enfermera, enfermero
+- {Care} for ___ patients a shift on a ___-bed unit | Atender a ___ pacientes por turno en una unidad de ___ camas
+- {Assess} patients, {plan} care and {act} on changes early | Valorar pacientes, planear cuidados y actuar a tiempo
+- {Give} medicines, infusions and treatments safely | Dar medicinas, infusiones y tratamientos con seguridad
+- {Teach} patients and families before discharge | Orientar a pacientes y familias antes del alta
+- {Lead} the shift as charge nurse | Dirigir el turno como enfermera encargada
+- {Train} ___ new nurses as a preceptor | Capacitar a ___ enfermeras nuevas
+- {Work} with physicians, therapists and case managers on care plans | Coordinar planes con médicos, terapeutas y gestores
+skills: Patient assessment; Medication administration; IV therapy; Electronic charting (Epic); Care planning; Patient education; Telemetry
+cards: Registered nurse license; Basic Life Support (BLS); Advanced Cardiac Life Support (ACLS); Pediatric Advanced Life Support (PALS)
+== Licensed practical nurse | Enfermería práctica licenciada
+also: lpn, lvn, practical nurse, vocational nurse
+- {Give} medicines and treatments to about ___ residents | Dar medicinas y tratamientos a unos ___ residentes
+- {Check} vital signs, wounds and blood sugar | Revisar signos vitales, heridas y azúcar
+- {Guide} nurse aides during the shift | Orientar a asistentes de enfermería en el turno
+- {Call} physicians and families about changes | Avisar cambios a médicos y familias
+- {Chart} care completely and on time | Registrar cuidados completos y a tiempo
+skills: Medication administration; Wound care; Electronic charting; Long-term care; Team supervision
+cards: Practical nurse license; Basic Life Support (BLS); IV certification
+== Nurse manager | Gerente de enfermería
+also: director of nursing, clinical manager, nursing supervisor, unit manager, assistant nurse manager
+- {Lead} ___ nurses and aides on a ___-bed unit | Dirigir a ___ enfermeras y asistentes en una unidad de ___ camas
+- {Manage} a budget of $___ | Manejar un presupuesto de $___
+- {Raise} patient safety and satisfaction scores | Mejorar indicadores de seguridad y satisfacción
+- {Hire}, {coach} and {keep} staff | Contratar, orientar y conservar personal
+- {Prepare} the unit for surveys and accreditation | Preparar la unidad para inspecciones y acreditación
+- {Build} schedules that met staffing standards | Hacer horarios que cumplían las normas
+skills: Nursing leadership; Quality improvement; Staffing and scheduling; Budgeting; Joint Commission standards
+cards: Registered nurse license; Basic Life Support (BLS); Nurse Executive certification
+== Nurse practitioner or physician assistant | Enfermero especialista o asociado médico
+titles: Nurse Practitioner; Physician Assistant
+also: nurse practitioner, physician assistant, np, pa-c, aprn, advanced practice provider, physician associate, crna, midwife
+- {See} about ___ patients a day | Atender a unos ___ pacientes al día
+- {Examine}, {diagnose} and {treat} acute and long-term conditions | Examinar, diagnosticar y tratar enfermedades agudas y crónicas
+- {Order} and {interpret} labs and imaging | Pedir e interpretar análisis e imágenes
+- {Prescribe} and {adjust} medicines | Recetar y ajustar medicinas
+- {Coordinate} care with physicians and specialists | Coordinar atención con médicos y especialistas
+- {Teach} students or new clinicians | Enseñar a estudiantes o profesionales nuevos
+skills: Diagnosis and treatment; Chronic disease management; Electronic charting (Epic); Patient education; Procedures
+cards: Advanced practice nurse license; Physician assistant license; DEA registration; Basic Life Support (BLS)
+== Physician | Médico o médica
+also: doctor, md, do, hospitalist, surgeon, resident physician, medical director, psychiatrist, pediatrician, doctora
+- {Care} for a panel of ___ patients | Atender a un grupo de ___ pacientes
+- {Diagnose} and {treat} patients in clinic and hospital | Diagnosticar y tratar pacientes en consulta y hospital
+- {Lead} a care team of ___ | Dirigir un equipo clínico de ___
+- {Teach} and {supervise} residents and students | Enseñar y supervisar a residentes y estudiantes
+- {Improve} a care process and {measure} the results | Mejorar un proceso clínico y medir resultados
+- {Serve} on quality, safety or peer review committees | Participar en comités de calidad, seguridad o revisión
+- {Publish} or {present} clinical research | Publicar o presentar investigación clínica
+skills: Clinical leadership; Quality improvement; Electronic charting (Epic); Teaching; Evidence-based practice
+cards: Medical license; Board certification; DEA registration; Advanced Cardiac Life Support (ACLS)
+== Phlebotomist | Flebotomista
+also: phlebotomy technician, blood draw, lab assistant
+- {Draw} blood from about ___ patients a day | Sacar sangre a unos ___ pacientes al día
+- {Check} identity and {label} every sample correctly | Confirmar identidad y etiquetar cada muestra
+- {Calm} nervous patients and children | Tranquilizar a pacientes nerviosos y niños
+- {Process} and {ship} samples on time | Procesar y enviar muestras a tiempo
+- {Follow} infection control and safety rules | Seguir reglas de infecciones y seguridad
+skills: Venipuncture; Capillary draws; Specimen processing; Infection control; Patient service
+cards: Certified Phlebotomy Technician; Basic Life Support (BLS)
+== Pharmacy technician | Técnico de farmacia
+also: pharmacy tech, pharmacy clerk, farmacia
+- {Fill} about ___ prescriptions a day under a pharmacist | Surtir unas ___ recetas al día con un farmacéutico
+- {Enter} prescriptions and {bill} insurance | Capturar recetas y cobrar a seguros
+- {Solve} rejected claims with insurers | Resolver rechazos con aseguradoras
+- {Count} controlled medicines and {track} stock | Contar medicinas controladas y llevar inventario
+- {Mix} sterile or non-sterile compounds | Preparar mezclas estériles o no estériles
+skills: Prescription processing; Insurance billing; Inventory; Sterile compounding; Customer service
+cards: Certified Pharmacy Technician (CPhT); State pharmacy technician license
+== Pharmacist | Farmacéutico o farmacéutica
+also: clinical pharmacist, pharmd, staff pharmacist
+- {Check} and {dispense} about ___ prescriptions a day | Verificar y surtir unas ___ recetas al día
+- {Counsel} patients on safe use and interactions | Orientar a pacientes sobre uso seguro e interacciones
+- {Give} vaccines | Poner vacunas
+- {Advise} physicians and nurses on drug therapy | Asesorar a médicos y enfermeras sobre medicinas
+- {Supervise} ___ technicians and interns | Supervisar a ___ técnicos y pasantes
+skills: Medication therapy management; Immunizations; Drug interactions; Clinical guidelines; Team supervision
+cards: Pharmacist license; Immunization certification; Board Certified Pharmacotherapy Specialist
+== Dental assistant | Asistente dental
+titles: Dental Assistant; Dental Hygienist
+also: dental, dental hygienist, hygienist, orthodontic assistant, higienista dental
+- {Assist} the dentist with about ___ patients a day | Ayudar al dentista con unos ___ pacientes al día
+- {Take} dental x-rays | Tomar radiografías dentales
+- {Sterilize} instruments and {set} up rooms | Esterilizar instrumentos y preparar cuartos
+- {Teach} patients about home care | Enseñar cuidado dental a pacientes
+- {Clean} teeth and {chart} gum health | Limpiar dientes y registrar la salud de encías
+skills: Dental x-rays; Sterilization; Four-handed dentistry; Dentrix; Patient education
+cards: Dental radiography certificate; Dental hygienist license; Basic Life Support (BLS)
+== Paramedic or EMT | Paramédico
+titles: Paramedic; Emergency Medical Technician
+also: emt, emergency medical technician, paramedic, ambulance, paramédica
+- {Answer} about ___ emergency calls a shift | Atender unas ___ emergencias por turno
+- {Assess} and {treat} patients on scene and in transport | Valorar y tratar pacientes en el lugar y en traslado
+- {Drive} and {check} the ambulance | Manejar y revisar la ambulancia
+- {Give} clear reports to hospital staff | Dar reportes claros al hospital
+- {Write} complete patient care reports | Escribir reportes completos
+skills: Trauma care; Cardiac monitoring; Airway management; Emergency driving; Patient care reports
+cards: EMT certification; Paramedic certification; Basic Life Support (BLS); Advanced Cardiac Life Support (ACLS)
+== Radiologic technologist | Técnico en radiología
+also: x-ray technician, ct technologist, mri technologist, sonographer, ultrasound, imaging, rayos x
+- {Perform} about ___ exams a day | Hacer unos ___ estudios al día
+- {Position} patients and {limit} radiation exposure | Colocar pacientes y limitar la radiación
+- {Check} image quality before sending studies to the radiologist | Revisar la calidad antes de enviar al radiólogo
+- {Explain} exams and {screen} for safety risks | Explicar estudios y revisar riesgos
+- {Keep} equipment calibrated and records complete | Mantener equipo calibrado y registros completos
+skills: Radiography; CT; MRI; Ultrasound; Radiation safety; Patient positioning; Image archive systems (PACS)
+cards: ARRT certification; ARDMS certification; Basic Life Support (BLS)
+== Respiratory therapist | Terapeuta respiratorio
+also: rrt, respiratory care, terapia respiratoria
+- {Treat} about ___ patients a shift in intensive and general care | Tratar a unos ___ pacientes por turno en cuidados intensivos y generales
+- {Set} up and {adjust} ventilators | Preparar y ajustar ventiladores
+- {Draw} and {read} arterial blood gases | Tomar e interpretar gases arteriales
+- {Respond} to emergencies and rapid calls | Responder a emergencias
+- {Teach} patients to use inhalers and oxygen | Enseñar a usar inhaladores y oxígeno
+skills: Mechanical ventilation; Arterial blood gases; Airway management; Critical care; Patient education
+cards: Registered Respiratory Therapist; Respiratory therapist license; Advanced Cardiac Life Support (ACLS)
+== Surgical technologist | Técnico quirúrgico
+also: scrub tech, surgical tech, sterile processing technician, operating room technician, instrumentista
+- {Set} up rooms and instruments for about ___ surgeries a week | Preparar salas e instrumentos para unas ___ cirugías por semana
+- {Pass} instruments and {keep} the field sterile | Pasar instrumentos y mantener el campo estéril
+- {Count} sponges, needles and instruments | Contar gasas, agujas e instrumentos
+- {Clean}, {pack} and {sterilize} instrument trays | Limpiar, empacar y esterilizar charolas
+- {Work} in orthopedic, general and other surgeries | Trabajar en cirugías ortopédicas, generales y otras
+skills: Sterile technique; Surgical instruments; Sterile processing; Operating room setup; Teamwork
+cards: Certified Surgical Technologist; Sterile processing certification; Basic Life Support (BLS)
+== Physical or occupational therapist | Terapeuta físico u ocupacional
+titles: Physical Therapist; Occupational Therapist; Speech-Language Pathologist
+also: physical therapist, occupational therapist, speech therapist, pta, cota, slp, dpt, rehab, fisioterapeuta
+- {Treat} about ___ patients a day | Tratar a unos ___ pacientes al día
+- {Evaluate} patients and {write} treatment plans | Evaluar pacientes y escribir planes
+- {Guide} exercise, mobility and daily living practice | Guiar ejercicio, movilidad y vida diaria
+- {Track} progress and {adjust} goals | Medir avances y ajustar metas
+- {Teach} families and caregivers | Enseñar a familias y cuidadores
+- {Supervise} assistants and students | Supervisar asistentes y estudiantes
+skills: Patient evaluation; Treatment planning; Manual therapy; Documentation; Pediatric care; Geriatric care
+cards: Physical therapist license; Occupational therapist license; Speech-language pathologist license; Basic Life Support (BLS)
+== Patient access representative | Registro de pacientes
+also: patient registration, medical receptionist, patient service representative, admissions, scheduler, unit clerk, recepcionista médica
+- {Register} about ___ patients a day | Registrar a unos ___ pacientes al día
+- {Check} insurance and {collect} copays | Verificar seguros y cobrar copagos
+- {Schedule} visits and {answer} phones | Programar citas y contestar teléfonos
+- {Protect} private health information | Proteger información médica privada
+- {Direct} patients kindly when they were worried or in pain | Orientar con amabilidad a pacientes preocupados o con dolor
+skills: Insurance verification; Electronic records (Epic); Scheduling; Privacy rules (HIPAA); Customer service
+== Medical biller or coder | Facturación médica
+titles: Medical Biller; Medical Coder
+also: medical billing, medical coding, coder, revenue cycle, claims, facturación, codificador
+- {Code} about ___ charts a day | Codificar unos ___ expedientes al día
+- {Submit} claims and {follow} up on denials | Enviar reclamos y dar seguimiento a rechazos
+- {Find} billing errors and {recover} payments | Hallar errores y recuperar pagos
+- {Answer} patient questions about bills | Responder preguntas de pacientes sobre cobros
+- {Keep} up with coding and payer rules | Mantenerse al día con las reglas
+skills: ICD-10; CPT coding; Claims processing; Denial management; Electronic records (Epic); Microsoft Excel
+cards: Certified Professional Coder (CPC)
+== Behavioral health technician | Técnico de salud mental
+also: mental health technician, psychiatric technician, addiction counselor, peer support, salud mental, registered behavior technician, aba
+- {Support} about ___ clients a shift in treatment | Apoyar a unos ___ pacientes por turno en tratamiento
+- {Lead} groups and daily activities | Dirigir grupos y actividades diarias
+- {Watch} for safety risks and {calm} tense situations | Vigilar riesgos y calmar situaciones tensas
+- {Write} notes on behavior and progress | Escribir notas de conducta y avance
+- {Connect} people with housing, food and other help | Conectar a personas con vivienda, comida y otra ayuda
+skills: De-escalation; Group facilitation; Crisis intervention; Documentation; Trauma-informed care
+cards: Certified Addiction Technician; Registered Behavior Technician; Basic Life Support (BLS)
+== Veterinary technician | Técnico veterinario
+also: vet tech, veterinary assistant, animal care, kennel, shelter, dog groomer, groomer, veterinaria
+- {Care} for about ___ animals a day | Atender a unos ___ animales al día
+- {Hold} and {calm} animals during exams | Sujetar y calmar animales en consultas
+- {Take} x-rays, {draw} samples and {run} lab tests | Tomar radiografías, muestras y análisis
+- {Watch} animals under anesthesia | Vigilar animales con anestesia
+- {Clean} kennels and {track} feeding and medicine | Limpiar jaulas y registrar comida y medicinas
+- {Teach} owners about care at home | Enseñar a dueños el cuidado en casa
+skills: Animal handling; Anesthesia monitoring; Laboratory tests; Dental cleaning; Client education
+cards: Certified Veterinary Technician
+
+# Schools and learning | Escuelas y enseñanza
+== Teacher | Maestro o maestra
+also: elementary teacher, high school teacher, special education teacher, middle school, educator, profesora, docente, profesor
+- {Teach} ___ students in grade ___ | Enseñar a ___ alumnos de grado ___
+- {Plan} lessons that met state standards | Planear clases según las normas estatales
+- {Adapt} lessons for students with disabilities or learning English | Adaptar clases para alumnos con discapacidad o que aprenden inglés
+- {Track} progress and {raise} reading or math results by ___ percent | Medir avances y mejorar lectura o matemáticas en ___ por ciento
+- {Meet} with families and {keep} them informed | Reunirse con familias y mantenerlas informadas
+- {Mentor} new teachers or {lead} a grade team | Guiar a maestros nuevos o dirigir un equipo
+- {Coach} a team or {run} a club | Entrenar un equipo o dirigir un club
+skills: Lesson planning; Classroom management; Individualized education programs; Google Classroom; Data-driven instruction; Family communication
+cards: Teaching license; Culturally and linguistically diverse endorsement; CPR and first aid
+== Paraprofessional | Asistente de maestro
+also: teacher aide, para, teaching assistant, instructional aide, substitute teacher, special education aide, ayudante de maestro
+- {Support} ___ students one on one and in small groups | Apoyar a ___ alumnos de forma individual y en grupos
+- {Follow} behavior and learning plans | Seguir planes de conducta y aprendizaje
+- {Help} students with personal care and moving safely | Ayudar a alumnos con cuidado personal y movilidad
+- {Prepare} materials and {watch} lunch and recess | Preparar materiales y cuidar almuerzo y recreo
+- {Translate} for students and families | Traducir para alumnos y familias
+- {Lead} the class when the teacher was out | Dirigir la clase cuando faltaba el maestro
+skills: Small group instruction; Behavior support plans; Patience; Google Classroom; Bilingual support
+cards: Paraprofessional certificate; Substitute teacher authorization; CPR and first aid
+== Preschool teacher | Maestra de preescolar
+also: early childhood teacher, lead teacher, toddler teacher, infant teacher, head start, educadora
+- {Lead} a class of ___ children ages ___ to ___ | Dirigir un grupo de ___ niños de ___ a ___ años
+- {Plan} play-based learning each week | Planear aprendizaje con juego cada semana
+- {Watch} and {record} each child's development | Observar y registrar el desarrollo de cada niño
+- {Follow} licensing, health and safety rules | Seguir normas de licencia, salud y seguridad
+- {Talk} with parents every day | Hablar con los padres todos los días
+skills: Early childhood development; Lesson planning; Licensing rules; Classroom management; Family communication
+cards: Early childhood teacher qualification; CPR and first aid; Medication administration training
+== Professor or instructor | Profesor universitario
+titles: Professor; Instructor
+also: professor, assistant professor, associate professor, adjunct, lecturer, faculty, postdoctoral fellow, academic dean
+- {Teach} ___ courses a year to about ___ students | Dar ___ cursos al año a unos ___ alumnos
+- {Design} new courses and {update} old ones | Diseñar cursos nuevos y actualizar otros
+- {Advise} ___ graduate students to completion | Asesorar a ___ estudiantes de posgrado hasta terminar
+- {Win} $___ in grants | Obtener $___ en fondos
+- {Publish} ___ peer-reviewed papers | Publicar ___ artículos arbitrados
+- {Serve} on department, university or journal committees | Participar en comités de la universidad o revistas
+skills: Curriculum design; Grant writing; Research design; Mentoring; Statistical analysis; Canvas
+== Tutor or coach | Tutor o entrenador
+titles: Tutor; Coach
+also: tutor, sports coach, instructor, swim instructor, music teacher, entrenadora
+- {Work} with about ___ students a week | Trabajar con unos ___ alumnos por semana
+- {Find} where each student was stuck and {plan} around it | Ver dónde se atoraba cada alumno y planear según eso
+- {Raise} grades, scores or performance | Mejorar calificaciones o desempeño
+- {Report} progress to parents | Informar avances a los padres
+- {Teach} safely and {follow} program rules | Enseñar con seguridad y seguir las reglas
+skills: One-on-one teaching; Encouragement; Scheduling; Subject knowledge
+cards: CPR and first aid; Lifeguard certification
+== Library assistant | Asistente de biblioteca
+also: librarian, library technician, archivist, bibliotecaria
+- {Help} about ___ visitors a day find information | Ayudar a unos ___ visitantes al día a encontrar información
+- {Check} materials in and out and {shelve} returns | Prestar, recibir y acomodar materiales
+- {Teach} people to use computers and databases | Enseñar a usar computadoras y bases de datos
+- {Run} story times, classes or events | Dirigir cuentos, clases o eventos
+- {Catalog} and {repair} materials | Catalogar y reparar materiales
+skills: Library catalogs; Research help; Program planning; Computer help; Customer service
+
+# Community and social services | Servicios comunitarios
+== Case manager | Trabajador de casos
+also: social worker, caseworker, care coordinator, patient navigator, family advocate, trabajadora social, lcsw
+- {Manage} a caseload of about ___ people or families | Atender a unas ___ personas o familias
+- {Assess} needs and {write} service plans | Evaluar necesidades y escribir planes
+- {Connect} people with housing, benefits, health care and work | Conectar con vivienda, beneficios, salud y trabajo
+- {Visit} homes and {check} on safety | Visitar hogares y revisar la seguridad
+- {Keep} complete, private records | Llevar registros completos y privados
+- {Speak} up for clients with agencies and courts | Defender a clientes ante agencias y tribunales
+skills: Case management; Crisis intervention; Public benefits; Documentation; Motivational interviewing; Trauma-informed care
+cards: Licensed Social Worker; Licensed Clinical Social Worker; Driver's license
+== Counselor or therapist | Consejero o terapeuta
+titles: Counselor; Therapist
+also: therapist, mental health counselor, school counselor, psychologist, lpc, lmft, psicóloga, consejera
+- {See} about ___ clients a week | Atender a unos ___ pacientes por semana
+- {Assess} clients and {write} treatment plans | Evaluar y escribir planes de tratamiento
+- {Provide} individual, family and group therapy | Dar terapia individual, familiar y de grupo
+- {Respond} to crises and {plan} for safety | Atender crisis y planear la seguridad
+- {Work} with schools, doctors and families | Coordinar con escuelas, médicos y familias
+skills: Cognitive behavioral therapy; Treatment planning; Crisis intervention; Group therapy; Documentation
+cards: Licensed Professional Counselor; Licensed Clinical Social Worker; Licensed Psychologist
+== Community health worker | Promotor de salud
+also: health navigator, outreach worker, promotora, community outreach, health educator
+- {Reach} about ___ people a month at homes, churches and events | Llegar a unas ___ personas al mes en casas, iglesias y eventos
+- {Teach} classes on health in English and Spanish | Dar clases de salud en inglés y español
+- {Help} people sign up for coverage and food programs | Ayudar a inscribirse en seguro y programas de comida
+- {Go} with clients to appointments and {interpret} | Acompañar a citas e interpretar
+- {Record} visits and results | Registrar visitas y resultados
+skills: Outreach; Health education; Public benefits; Interpreting; Community partnerships
+cards: Community health worker certificate; Driver's license
+== Program coordinator | Coordinador de programas
+also: nonprofit program manager, program manager, volunteer coordinator, grants manager, event coordinator, coordinadora
+- {Run} a program that served ___ people a year | Dirigir un programa para ___ personas al año
+- {Plan} events and {manage} ___ volunteers | Planear eventos y dirigir a ___ voluntarios
+- {Track} a budget of $___ | Llevar un presupuesto de $___
+- {Write} grant reports and {share} results | Escribir informes de fondos y compartir resultados
+- {Build} partnerships with schools, agencies and businesses | Crear alianzas con escuelas, agencias y negocios
+skills: Program management; Grant writing; Event planning; Volunteer management; Budgeting; Microsoft Office
+
+# Office and business | Oficina y negocios
+== Administrative assistant | Asistente administrativo
+also: office assistant, secretary, office clerk, clerical, data entry clerk, file clerk, secretaria, capturista
+- {Support} ___ people with calendars, travel and meetings | Apoyar a ___ personas con agendas, viajes y reuniones
+- {Write} and {proofread} letters, reports and emails | Escribir y revisar cartas, informes y correos
+- {Enter} data accurately and {keep} files in order | Capturar datos con exactitud y ordenar archivos
+- {Order} supplies and {process} invoices | Pedir suministros y procesar facturas
+- {Greet} visitors and {answer} phones | Recibir visitas y contestar teléfonos
+- {Set} up a new filing or tracking system | Crear un nuevo sistema de archivo o control
+skills: Microsoft Office; Google Workspace; Calendar management; Data entry; Typing; Filing
+cards: Notary public
+== Receptionist | Recepcionista
+also: front desk, front office, office receptionist, recepción
+- {Greet} about ___ visitors a day | Recibir a unos ___ visitantes al día
+- {Answer} and {route} calls on a multi-line phone | Contestar y pasar llamadas de varias líneas
+- {Schedule} appointments and {send} reminders | Programar citas y enviar recordatorios
+- {Sort} mail and {track} deliveries | Repartir correo y controlar entregas
+- {Take} payments and {give} receipts | Recibir pagos y dar recibos
+skills: Multi-line phones; Scheduling; Microsoft Office; Customer service; Data entry
+== Executive assistant | Asistente ejecutivo
+also: ea, chief of staff, personal assistant, executive administrator
+- {Support} ___ executives in a company of ___ | Apoyar a ___ directivos en una empresa de ___
+- {Manage} complex calendars and travel across time zones | Manejar agendas y viajes en varios husos horarios
+- {Prepare} board materials, slides and notes | Preparar materiales de consejo, diapositivas y minutas
+- {Handle} private information carefully | Manejar información privada con cuidado
+- {Plan} meetings and events for up to ___ people | Planear reuniones y eventos de hasta ___ personas
+- {Track} expenses and {keep} projects moving | Controlar gastos y dar seguimiento a proyectos
+skills: Calendar management; Travel planning; Microsoft Office; Discretion; Expense reports; Event planning
+== Office manager | Gerente de oficina
+also: practice manager, clinic manager, property manager, operations coordinator, administrador
+- {Run} daily operations for an office of ___ | Dirigir la operación diaria de una oficina de ___
+- {Handle} payroll, bills and vendor contracts | Manejar nómina, pagos y contratos
+- {Hire} and {train} front office staff | Contratar y capacitar personal
+- {Cut} supply or service costs by ___ percent | Reducir costos en ___ por ciento
+- {Write} procedures that made work easier to hand over | Escribir procedimientos que facilitaron el trabajo
+skills: Office operations; QuickBooks; Payroll; Vendor management; Team leadership; Microsoft Office
+== Human resources specialist | Especialista en recursos humanos
+also: hr generalist, recruiter, talent acquisition, hr manager, hr coordinator, people operations, recursos humanos, reclutadora
+- {Fill} about ___ jobs a year | Cubrir unas ___ vacantes al año
+- {Screen}, {interview} and {onboard} new employees | Revisar, entrevistar e incorporar empleados
+- {Manage} benefits, leave and records for ___ employees | Manejar beneficios, permisos y expedientes de ___ empleados
+- {Advise} managers on policy and employment law | Asesorar a gerentes en políticas y leyes laborales
+- {Look} into complaints fairly and in private | Investigar quejas con justicia y en privado
+- {Improve} time to hire or turnover by ___ percent | Mejorar tiempo de contratación o rotación en ___ por ciento
+skills: Recruiting; Workday; Employee relations; Benefits administration; Employment law; Onboarding
+cards: SHRM Certified Professional; Professional in Human Resources (PHR)
+== Project manager | Gerente de proyectos
+also: program manager business, pmo, scrum master, project coordinator, implementation manager
+- {Lead} projects worth up to $___ from plan to finish | Dirigir proyectos de hasta $___ de principio a fin
+- {Coordinate} a team of ___ across departments | Coordinar un equipo de ___ entre departamentos
+- {Set} scope, schedule, budget and risks | Definir alcance, tiempos, presupuesto y riesgos
+- {Report} progress to leaders in plain terms | Informar avances a directivos con claridad
+- {Deliver} on time and within budget | Entregar a tiempo y dentro del presupuesto
+- {Fix} a process that saved ___ hours a week | Corregir un proceso y ahorrar ___ horas por semana
+skills: Project planning; Microsoft Project; Jira; Agile and Scrum; Risk management; Budgeting; Stakeholder communication
+cards: Project Management Professional (PMP); Certified ScrumMaster
+== Operations manager | Gerente de operaciones
+also: general manager, director of operations, business manager, supervisor, branch manager, director, gerente general
+- {Manage} ___ people and a budget of $___ | Dirigir a ___ personas y un presupuesto de $___
+- {Set} goals and {track} results every week | Fijar metas y medir resultados cada semana
+- {Cut} costs or delays by ___ percent | Reducir costos o retrasos en ___ por ciento
+- {Hire}, {coach} and {promote} team leaders | Contratar, orientar y ascender líderes
+- {Improve} how work moved between teams | Mejorar el flujo de trabajo entre equipos
+- {Settle} problems with customers and suppliers | Resolver problemas con clientes y proveedores
+skills: Operations management; Process improvement; Budgeting; Team leadership; Data analysis; Vendor management
+cards: Lean Six Sigma Green Belt; Lean Six Sigma Black Belt
+
+# Money and insurance | Finanzas y seguros
+== Bookkeeper | Tenedor de libros
+also: accounting clerk, accounts payable, accounts receivable, payroll clerk, contadora, auxiliar contable
+- {Keep} the books for ___ businesses | Llevar los libros de ___ negocios
+- {Process} about ___ invoices a month | Procesar unas ___ facturas al mes
+- {Reconcile} bank and credit card accounts | Conciliar cuentas de banco y tarjetas
+- {Run} payroll for ___ employees | Hacer la nómina de ___ empleados
+- {Prepare} monthly reports and tax records | Preparar informes mensuales y registros de impuestos
+- {Collect} overdue payments politely | Cobrar pagos atrasados con cortesía
+skills: QuickBooks; Accounts payable and receivable; Bank reconciliation; Payroll; Microsoft Excel
+cards: Certified Bookkeeper
+== Accountant | Contador o contadora
+also: staff accountant, senior accountant, auditor, controller, tax preparer, cpa
+- {Prepare} financial statements and {close} the books each month | Preparar estados financieros y cerrar cada mes
+- {Review} accounts and {fix} errors | Revisar cuentas y corregir errores
+- {Prepare} about ___ tax returns a season | Preparar unas ___ declaraciones por temporada
+- {Work} with auditors and {pass} audits | Tratar con auditores y pasar auditorías
+- {Shorten} the monthly close by ___ days | Acortar el cierre mensual en ___ días
+- {Explain} results to managers and owners | Explicar resultados a gerentes y dueños
+skills: General ledger; Accounting standards (GAAP); Microsoft Excel; NetSuite; Tax preparation; Audit support
+cards: Certified Public Accountant (CPA)
+== Financial analyst | Analista financiero
+also: budget analyst, investment analyst, finance manager, business analyst, analista
+- {Build} models and forecasts for a budget of $___ | Crear modelos y pronósticos para un presupuesto de $___
+- {Compare} results with plan and {explain} the gaps | Comparar resultados con el plan y explicar diferencias
+- {Create} dashboards that leaders used to decide | Crear tableros que los directivos usaron para decidir
+- {Find} savings of $___ | Encontrar ahorros de $___
+- {Present} findings to managers | Presentar resultados a gerentes
+skills: Financial modeling; Microsoft Excel; SQL; Power BI; Tableau; Forecasting
+cards: Chartered Financial Analyst (CFA)
+== Insurance or loan representative | Seguros o préstamos
+titles: Insurance Agent; Claims Adjuster; Loan Officer
+also: insurance agent, claims adjuster, loan officer, mortgage, underwriter, loan processor, agente de seguros
+- {Handle} about ___ claims, policies or loans a month | Atender unos ___ reclamos, pólizas o préstamos al mes
+- {Explain} coverage, terms and costs clearly | Explicar cobertura, términos y costos con claridad
+- {Review} documents and {decide} within guidelines | Revisar documentos y decidir según las normas
+- {Look} into damage and {settle} claims fairly | Investigar daños y resolver reclamos con justicia
+- {Meet} sales or quality goals | Cumplir metas de ventas o calidad
+skills: Claims handling; Underwriting; Compliance; Customer service; Sales
+cards: Insurance producer license; Mortgage loan originator license
+
+# Law, safety and government | Leyes, seguridad y gobierno
+== Paralegal | Asistente legal
+also: legal assistant, legal secretary, litigation paralegal, immigration paralegal, asistente jurídico
+- {Draft} and {file} pleadings, contracts and forms | Redactar y presentar escritos, contratos y formularios
+- {Research} law and {check} citations | Investigar leyes y revisar citas
+- {Manage} about ___ cases and their deadlines | Manejar unos ___ casos y sus plazos
+- {Organize} evidence and {prepare} trial notebooks | Organizar pruebas y preparar juicios
+- {Interview} clients and {translate} documents | Entrevistar clientes y traducir documentos
+skills: Legal research; Westlaw; LexisNexis; E-filing; Case management; Document review
+cards: Certified Paralegal; Notary public
+== Attorney | Abogado o abogada
+also: lawyer, associate attorney, counsel, public defender, prosecutor, licenciado en derecho
+- {Represent} about ___ clients a year | Representar a unos ___ clientes al año
+- {Research}, {write} and {argue} motions | Investigar, redactar y argumentar mociones
+- {Try} ___ cases to verdict | Llevar ___ casos a juicio
+- {Negotiate} settlements and contracts | Negociar acuerdos y contratos
+- {Advise} clients on risk and choices | Asesorar a clientes sobre riesgos y opciones
+- {Supervise} paralegals and junior attorneys | Supervisar asistentes y abogados nuevos
+skills: Litigation; Legal writing; Contract negotiation; Westlaw; Client counseling; Discovery
+cards: State bar license
+== Court or government clerk | Empleado de gobierno
+titles: Court Clerk; Eligibility Specialist; Mail Carrier
+also: court clerk, city clerk, permit technician, eligibility specialist, postal worker, mail carrier, county, civil service, cartero
+- {Process} about ___ applications, filings or permits a week | Procesar unas ___ solicitudes, trámites o permisos por semana
+- {Explain} rules and forms to the public | Explicar reglas y formularios al público
+- {Decide} eligibility under program rules | Determinar elegibilidad según las reglas
+- {Keep} accurate public records | Llevar registros públicos exactos
+- {Serve} people at the counter and by phone | Atender en ventanilla y por teléfono
+skills: Public records; Data entry; Customer service; Policy knowledge; Bilingual service
+cards: Notary public
+== Security officer | Guardia de seguridad
+also: security guard, loss prevention, patrol officer private, bouncer, seguridad, vigilante
+- {Patrol} a site of ___ buildings | Vigilar un sitio de ___ edificios
+- {Check} identification and {control} entry | Revisar identificación y controlar la entrada
+- {Watch} cameras and alarms | Vigilar cámaras y alarmas
+- {Calm} conflicts without force | Calmar conflictos sin usar la fuerza
+- {Write} clear incident reports | Escribir reportes claros
+- {Respond} to medical and fire emergencies | Atender emergencias médicas e incendios
+skills: Access control; Camera systems; De-escalation; Report writing; First aid
+cards: Security guard license; CPR and first aid; Driver's license
+== Police or corrections officer | Policía u oficial de prisiones
+titles: Police Officer; Corrections Officer
+also: police officer, deputy sheriff, corrections officer, detention officer, probation officer, detective, policía
+- {Answer} about ___ calls a shift | Atender unas ___ llamadas por turno
+- {Investigate} incidents and {write} reports | Investigar incidentes y escribir reportes
+- {Keep} order and safety for ___ people in custody | Mantener orden y seguridad de ___ personas detenidas
+- {Calm} tense situations and {solve} problems with residents | Calmar situaciones tensas y resolver problemas con la gente
+- {Testify} in court | Declarar en la corte
+- {Train} new officers | Capacitar a oficiales nuevos
+skills: De-escalation; Report writing; Investigation; Crisis intervention; Emergency driving
+cards: Peace officer certification (POST); CPR and first aid; Driver's license
+== Firefighter | Bombero o bombera
+also: fire, wildland firefighter, fire captain, hotshot
+- {Fight} structure, vehicle and wildland fires | Combatir incendios de edificios, vehículos y forestales
+- {Answer} about ___ calls a year | Atender unas ___ llamadas al año
+- {Give} emergency medical care | Dar atención médica de emergencia
+- {Inspect} buildings and {teach} fire safety | Inspeccionar edificios y enseñar prevención
+- {Check} and {maintain} engines and gear | Revisar y mantener camiones y equipo
+skills: Fire suppression; Emergency medical care; Hazardous materials; Rescue; Teamwork under stress
+cards: Firefighter I and II; EMT certification; Wildland firefighter qualification (Red Card)
+== Military service member | Servicio militar
+also: army, navy, air force, marine, veteran, national guard, soldier, sergeant, space force, militar, veterano
+- {Lead} a team of ___ in training and operations | Dirigir un equipo de ___ en entrenamiento y operaciones
+- {Maintain} equipment worth $___ | Mantener equipo con valor de $___
+- {Train} ___ people on safety and technical tasks | Capacitar a ___ personas en seguridad y tareas técnicas
+- {Plan} logistics, supplies and transport | Planear logística, suministros y transporte
+- {Work} well under pressure and tight deadlines | Trabajar bien bajo presión y con plazos cortos
+- {Hold} a security clearance | Contar con autorización de seguridad
+skills: Team leadership; Logistics; Equipment maintenance; Training others; Safety; Planning
+cards: Security clearance; Driver's license
+
+# Technology and data | Tecnología y datos
+== Software engineer | Ingeniero de software
+also: software developer, programmer, web developer, full stack, front end, backend, mobile developer, machine learning engineer, ai engineer, programadora, desarrollador
+- {Build} and {ship} features used by ___ people | Crear y publicar funciones usadas por ___ personas
+- {Design} services, databases and interfaces between systems | Diseñar servicios, bases de datos e interfaces
+- {Cut} load time, errors or cost by ___ percent | Reducir tiempo de carga, errores o costo en ___ por ciento
+- {Write} automated tests and {review} code | Escribir pruebas automáticas y revisar código
+- {Fix} production problems and {prevent} repeats | Resolver fallas en producción y evitar que se repitan
+- {Mentor} ___ engineers | Guiar a ___ ingenieros
+- {Work} with design and product teams to set priorities | Definir prioridades con diseño y producto
+skills: Python; JavaScript; TypeScript; React; Java; SQL; Git; Amazon Web Services (AWS); Docker; Automated testing; APIs
+cards: AWS Certified Developer
+== Data analyst | Analista de datos
+also: business intelligence analyst, reporting analyst, analytics, bi analyst, analista de datos
+- {Turn} raw data into reports used by ___ teams | Convertir datos en informes usados por ___ equipos
+- {Write} SQL to pull and {clean} data from several systems | Escribir SQL para obtener y limpiar datos de varios sistemas
+- {Build} dashboards that replaced manual reports | Crear tableros que reemplazaron informes manuales
+- {Find} a trend that saved or earned $___ | Hallar una tendencia que ahorró o generó $___
+- {Explain} results to people who don't work with data | Explicar resultados a quienes no trabajan con datos
+skills: SQL; Microsoft Excel; Tableau; Power BI; Python; Data cleaning; Statistics; Data visualization
+== Data scientist | Científico de datos
+also: statistician, biostatistician, machine learning, quantitative analyst, research scientist data, estadística
+- {Build} models that predicted ___ | Crear modelos para predecir ___
+- {Design} studies and experiments and {analyze} results | Diseñar estudios y experimentos y analizar resultados
+- {Check} models for error and bias before use | Revisar errores y sesgos de los modelos antes de usarlos
+- {Put} models into production with engineers | Poner modelos en producción con ingenieros
+- {Improve} accuracy, cost or speed by ___ percent | Mejorar exactitud, costo o rapidez en ___ por ciento
+- {Write} up methods and {present} them to leaders | Documentar métodos y presentarlos a directivos
+skills: Python; R; SQL; Machine learning; Statistics; Experiment design; Causal inference; SAS; Data visualization
+== IT support specialist | Soporte técnico
+also: help desk, desktop support, technical support, computer technician, it technician, service desk, informática, soporte de computadoras
+- {Solve} about ___ tickets a week | Resolver unas ___ solicitudes por semana
+- {Set} up computers, phones and accounts for ___ people | Preparar computadoras, teléfonos y cuentas para ___ personas
+- {Fix} network, printer and software problems | Resolver problemas de red, impresoras y programas
+- {Explain} fixes in plain words | Explicar soluciones con palabras sencillas
+- {Write} guides that cut repeat questions | Escribir guías que redujeron preguntas repetidas
+- {Track} equipment and licenses | Llevar control de equipo y licencias
+skills: Windows; macOS; Active Directory; Microsoft 365; ServiceNow; Networking basics; Troubleshooting
+cards: CompTIA A+; CompTIA Network+
+== Systems or network administrator | Administrador de sistemas o redes
+titles: Systems Administrator; Network Engineer; Cloud Engineer
+also: sysadmin, network engineer, cloud engineer, devops engineer, site reliability engineer, infrastructure, database administrator
+- {Run} ___ servers, networks or cloud accounts | Administrar ___ servidores, redes o cuentas en la nube
+- {Keep} systems up ___ percent of the time | Mantener sistemas activos ___ por ciento del tiempo
+- {Automate} setup, backups and updates | Automatizar instalación, respaldos y actualizaciones
+- {Plan} and {finish} moves to the cloud | Planear y terminar migraciones a la nube
+- {Find} the cause of outages and {prevent} repeats | Hallar la causa de fallas y evitar que se repitan
+- {Cut} hosting costs by ___ percent | Reducir costos de alojamiento en ___ por ciento
+skills: Linux; Windows Server; Amazon Web Services (AWS); Microsoft Azure; Terraform; Kubernetes; Networking; PowerShell; Monitoring
+cards: AWS Certified Solutions Architect; Cisco CCNA; CompTIA Security+
+== Cybersecurity analyst | Analista de ciberseguridad
+also: information security, security analyst, security engineer, soc analyst, penetration tester
+- {Watch} for and {investigate} about ___ alerts a day | Vigilar e investigar unas ___ alertas al día
+- {Contain} incidents and {write} up lessons | Contener incidentes y documentar lecciones
+- {Test} systems and {track} weaknesses until fixed | Probar sistemas y seguir debilidades hasta corregirlas
+- {Prepare} for audits under security standards | Preparar auditorías según normas de seguridad
+- {Train} employees to spot scams | Capacitar a empleados para detectar estafas
+skills: SIEM tools; Splunk; Incident response; Vulnerability management; NIST framework; Networking; Python
+cards: CompTIA Security+; CISSP; Security clearance
+== Product manager | Gerente de producto
+also: product owner, technical product manager, product lead
+- {Own} a product used by ___ customers | Dirigir un producto usado por ___ clientes
+- {Interview} users and {turn} needs into plans | Entrevistar usuarios y convertir necesidades en planes
+- {Set} priorities with engineering, design and sales | Fijar prioridades con ingeniería, diseño y ventas
+- {Launch} features that raised use or sales by ___ percent | Lanzar funciones que subieron uso o ventas en ___ por ciento
+- {Measure} results and {stop} what didn't work | Medir resultados y detener lo que no funcionaba
+skills: Product strategy; User research; Roadmaps; Jira; Data analysis; Agile and Scrum; Stakeholder communication
+cards: Certified Scrum Product Owner
+== User experience designer | Diseñador de experiencia
+also: ux designer, ui designer, product designer, ux researcher, interaction designer
+- {Design} screens and flows for ___ | Diseñar pantallas y flujos para ___
+- {Test} designs with ___ users and {fix} what confused them | Probar diseños con ___ usuarios y corregir lo confuso
+- {Build} prototypes and a shared design system | Crear prototipos y un sistema de diseño
+- {Make} products usable for people with disabilities | Hacer productos accesibles para personas con discapacidad
+- {Work} with engineers from idea to launch | Trabajar con ingenieros de la idea al lanzamiento
+skills: Figma; Prototyping; User research; Accessibility; Design systems; Usability testing
+
+# Science and engineering | Ciencia e ingeniería
+== Laboratory technician | Técnico de laboratorio
+also: lab tech, medical laboratory scientist, clinical laboratory, lab assistant science, laboratorista, histotechnician
+- {Run} about ___ tests a day and {check} quality controls | Hacer unas ___ pruebas al día y revisar controles
+- {Prepare} samples, reagents and media | Preparar muestras, reactivos y medios
+- {Calibrate} and {maintain} instruments | Calibrar y mantener instrumentos
+- {Record} results accurately and {flag} problems | Registrar resultados con exactitud y avisar problemas
+- {Follow} safety and hazardous waste rules | Seguir reglas de seguridad y desechos peligrosos
+skills: Sample preparation; Quality control; Laboratory information systems; Pipetting; Microscopy; Laboratory safety
+cards: Medical Laboratory Scientist (ASCP)
+== Research associate | Asociado de investigación
+also: scientist, research assistant, biologist, chemist, biotech, molecular biology, investigadora
+- {Plan} and {run} experiments in ___ | Planear y realizar experimentos en ___
+- {Grow} and {maintain} cell lines | Cultivar y mantener líneas celulares
+- {Analyze} data and {present} results to the team | Analizar datos y presentar resultados
+- {Develop} or {improve} an assay or method | Desarrollar o mejorar un ensayo o método
+- {Keep} complete notebooks and protocols | Llevar cuadernos y protocolos completos
+- {Contribute} to ___ papers, posters or patents | Contribuir a ___ artículos, carteles o patentes
+skills: Cell culture; PCR; ELISA; Flow cytometry; Next-generation sequencing; GraphPad Prism; Data analysis; Protein purification
+== Clinical research coordinator | Coordinador de investigación clínica
+also: crc, clinical research associate, clinical trial manager, cra, study coordinator, ensayos clínicos
+- {Coordinate} ___ studies with ___ participants | Coordinar ___ estudios con ___ participantes
+- {Screen}, {consent} and {follow} participants | Evaluar, obtener consentimiento y dar seguimiento
+- {Enter} and {clean} study data on time | Capturar y depurar datos a tiempo
+- {Prepare} ethics board and regulatory documents | Preparar documentos éticos y regulatorios
+- {Host} monitoring visits and audits | Recibir visitas de monitoreo y auditorías
+- {Report} side effects by the deadline | Reportar efectos adversos a tiempo
+skills: Good Clinical Practice; Informed consent; REDCap; Electronic data capture; Regulatory documents; Recruitment
+cards: Certified Clinical Research Coordinator; Good Clinical Practice training
+== Epidemiologist | Epidemiólogo o epidemióloga
+also: public health analyst, public health, real-world evidence, health outcomes, infection preventionist, health data, salud pública
+- {Design} and {lead} studies of ___ people | Diseñar y dirigir estudios de ___ personas
+- {Analyze} surveillance, claims or medical record data | Analizar datos de vigilancia, reclamos o expedientes
+- {Investigate} outbreaks and {advise} on control | Investigar brotes y asesorar sobre control
+- {Write} papers, reports and regulatory documents | Escribir artículos, informes y documentos regulatorios
+- {Brief} leaders and the public in plain terms | Informar a directivos y al público con claridad
+- {Supervise} ___ analysts | Supervisar a ___ analistas
+skills: Study design; R; SAS; SQL; Biostatistics; Disease surveillance; Real-world data; Scientific writing
+cards: Certified in Public Health; Certified in Infection Control (CIC)
+== Regulatory or quality specialist | Especialista regulatorio o de calidad
+titles: Regulatory Affairs Specialist; Quality Assurance Specialist
+also: regulatory affairs, quality assurance, compliance specialist, gmp, validation, medical writer, asuntos regulatorios
+- {Prepare} submissions to the ___ | Preparar solicitudes para ___
+- {Write} and {review} procedures, reports and labels | Escribir y revisar procedimientos, informes y etiquetas
+- {Lead} investigations and corrective actions | Dirigir investigaciones y acciones correctivas
+- {Support} ___ inspections or audits | Apoyar ___ inspecciones o auditorías
+- {Train} staff on quality rules | Capacitar al personal en normas de calidad
+skills: Good Manufacturing Practice; FDA regulations; Technical writing; Corrective and preventive action; Document control; Audits
+cards: Regulatory Affairs Certification (RAC); Certified Quality Auditor (ASQ)
+== Biomanufacturing technician | Técnico de biomanufactura
+also: manufacturing associate biotech, bioprocess, cleanroom, pharmaceutical manufacturing, process technician
+- {Make} ___ batches under Good Manufacturing Practice | Fabricar ___ lotes según buenas prácticas
+- {Work} in a cleanroom with sterile technique | Trabajar en cuarto limpio con técnica estéril
+- {Run} bioreactors, columns or filling lines | Manejar biorreactores, columnas o líneas de llenado
+- {Fill} out batch records with no errors | Llenar registros de lote sin errores
+- {Report} and {help} fix process problems | Reportar y ayudar a resolver fallas del proceso
+skills: Good Manufacturing Practice; Aseptic technique; Batch records; Bioreactors; Cleanroom work; Chromatography
+== Engineer | Ingeniero o ingeniera
+also: mechanical engineer, civil engineer, electrical engineer, aerospace engineer, structural engineer, manufacturing engineer, chemical engineer, ingeniería
+- {Design} and {test} ___ to specification | Diseñar y probar ___ según especificación
+- {Lead} projects worth up to $___ | Dirigir proyectos de hasta $___
+- {Prepare} drawings, models and calculations | Preparar planos, modelos y cálculos
+- {Improve} cost, weight, strength or output by ___ percent | Mejorar costo, peso, resistencia o producción en ___ por ciento
+- {Work} with suppliers, inspectors and crews | Trabajar con proveedores, inspectores y cuadrillas
+- {Review} designs for safety and code | Revisar diseños según seguridad y código
+skills: AutoCAD; SolidWorks; MATLAB; Finite element analysis; Project planning; Technical writing; Building codes
+cards: Professional Engineer (PE) license; Engineer in Training (EIT); Security clearance
+== Environmental scientist | Científico ambiental
+also: geologist, water operator, water treatment, conservation, hydrologist, sustainability, natural resources, park ranger
+- {Collect} air, water or soil samples at ___ sites | Tomar muestras de aire, agua o suelo en ___ sitios
+- {Analyze} results and {write} reports for agencies | Analizar resultados y escribir informes
+- {Check} that work met environmental rules | Revisar que se cumplieran normas ambientales
+- {Map} sites with GIS | Hacer mapas con SIG
+- {Run} a water or wastewater plant safely | Operar una planta de agua con seguridad
+- {Restore} land, trails or habitat | Restaurar terrenos, senderos o hábitat
+skills: Field sampling; ArcGIS; Environmental regulations; Technical writing; Data analysis; Water treatment
+cards: HAZWOPER 40; Water treatment operator license; Driver's license
+
+# Sales, marketing and creative | Ventas, mercadotecnia y creatividad
+== Sales representative | Representante de ventas
+also: account executive, account manager, business development, inside sales, outside sales, sales manager, car sales, medical sales, vendedor, ventas
+- {Sell} $___ a year, ___ percent of goal | Vender $___ al año, ___ por ciento de la meta
+- {Find} new customers and {open} ___ accounts | Buscar clientes nuevos y abrir ___ cuentas
+- {Keep} and {grow} accounts worth $___ | Conservar y hacer crecer cuentas de $___
+- {Learn} what customers needed and {propose} solutions | Entender lo que necesitaban los clientes y proponer soluciones
+- {Track} every lead in the sales system | Registrar cada prospecto en el sistema
+- {Negotiate} prices and contracts | Negociar precios y contratos
+skills: Salesforce; HubSpot; Prospecting; Negotiation; Account management; Presentations
+cards: Driver's license
+== Real estate agent | Agente de bienes raíces
+also: realtor, leasing agent, leasing consultant, property management, apartment leasing, bienes raíces
+- {Close} about ___ sales or leases a year | Cerrar unas ___ ventas o rentas al año
+- {Show} homes and {explain} each step | Mostrar casas y explicar cada paso
+- {Price} homes using local market data | Fijar precios con datos del mercado
+- {Write} contracts and {meet} every deadline | Escribir contratos y cumplir cada plazo
+- {Keep} a building ___ percent leased | Mantener un edificio rentado al ___ por ciento
+skills: Contract preparation; Market analysis; Negotiation; Property management software (Yardi); Customer service
+cards: Real estate broker license
+== Marketing specialist | Especialista en mercadotecnia
+also: marketing manager, digital marketing, social media manager, communications, public relations, content, seo, mercadeo, comunicaciones
+- {Run} campaigns that brought in ___ leads or $___ | Dirigir campañas que trajeron ___ prospectos o $___
+- {Write} for websites, email and social media | Escribir para sitios, correo y redes sociales
+- {Grow} an audience from ___ to ___ | Hacer crecer una audiencia de ___ a ___
+- {Manage} an ad budget of $___ | Manejar un presupuesto de anuncios de $___
+- {Test} and {measure} what worked | Probar y medir lo que funcionó
+- {Plan} events and {work} with the press | Planear eventos y tratar con la prensa
+skills: Google Analytics; Email marketing; Social media; Search engine optimization; Copywriting; Canva; HubSpot
+cards: Google Ads certification
+== Designer or artist | Diseñador o artista
+titles: Graphic Designer; Photographer; Video Editor
+also: graphic designer, illustrator, photographer, videographer, video editor, animator, interior designer, tattoo artist, fotógrafo, diseñadora gráfica
+- {Design} logos, layouts and graphics for ___ clients | Diseñar logotipos y gráficos para ___ clientes
+- {Shoot} and {edit} photos or video | Tomar y editar fotos o video
+- {Work} from a brief to final files on deadline | Trabajar de la idea al archivo final a tiempo
+- {Prepare} files for print and web | Preparar archivos para impresión y web
+- {Present} ideas and {use} feedback | Presentar ideas y usar comentarios
+skills: Adobe Photoshop; Adobe Illustrator; Adobe InDesign; Adobe Premiere Pro; Photography; Typography; Branding
+== Writer, editor or interpreter | Escritor, editor o intérprete
+titles: Writer; Editor; Interpreter
+also: writer, editor, journalist, translator, interpreter, technical writer, copywriter, traductora, intérprete, periodista
+- {Write} and {edit} about ___ pieces a month | Escribir y editar unas ___ piezas al mes
+- {Check} facts and {keep} to house style | Verificar datos y seguir el estilo
+- {Interpret} for about ___ people a week in hospitals, schools or courts | Interpretar para unas ___ personas por semana en hospitales, escuelas o cortes
+- {Translate} documents between English and ___ | Traducir documentos entre inglés y ___
+- {Meet} deadlines across several projects | Cumplir plazos en varios proyectos
+skills: Editing; Proofreading; Interpreting; Translation; Interviewing; Research; Microsoft Word
+cards: Certified Healthcare Interpreter; Court interpreter certification
+
+# Personal services, recreation and outdoors | Servicios personales, recreación y aire libre
+== Hair stylist or barber | Estilista o barbero
+titles: Hair Stylist; Barber; Nail Technician; Massage Therapist
+also: hairdresser, cosmetologist, barber, nail technician, esthetician, massage therapist, manicurista, peluquera, estilista
+- {Serve} about ___ clients a week | Atender a unos ___ clientes por semana
+- {Cut}, {color} and {style} hair | Cortar, teñir y peinar
+- {Do} manicures, facials, waxing or massage | Hacer manicura, faciales, depilación o masaje
+- {Build} a base of repeat clients | Formar una clientela fija
+- {Keep} tools and stations clean to state rules | Mantener herramientas y estación limpias según las normas
+- {Sell} products and {book} next visits | Vender productos y agendar la próxima cita
+skills: Haircutting; Hair color; Skin care; Client relationships; Sanitation; Booking software
+cards: Cosmetologist license; Barber license; Massage therapist license; Nail technician license
+== Fitness trainer | Entrenador físico
+also: personal trainer, group fitness instructor, yoga instructor, gym, lifeguard, recreation leader
+- {Train} about ___ clients a week | Entrenar a unos ___ clientes por semana
+- {Write} programs for each person's goals and limits | Escribir programas según metas y límites
+- {Lead} classes of up to ___ people | Dirigir clases de hasta ___ personas
+- {Teach} safe form and {prevent} injuries | Enseñar buena técnica y evitar lesiones
+- {Sell} memberships and training packages | Vender membresías y paquetes
+skills: Exercise programming; Group instruction; Motivation; Customer service; Scheduling
+cards: Personal trainer certification; CPR and first aid; Lifeguard certification
+== Resort or recreation worker | Trabajador de centro de esquí o recreación
+titles: Lift Operator; Ski Instructor; Tour Guide
+also: lift operator, ski instructor, ski patrol, raft guide, tour guide, outdoor guide, camp counselor, ticket agent, guía
+- {Run} lifts or rides safely for about ___ guests a day | Operar sillas o juegos con seguridad para unos ___ visitantes al día
+- {Teach} or {guide} groups of up to ___ | Enseñar o guiar grupos de hasta ___
+- {Check} equipment and {follow} safety rules | Revisar equipo y seguir reglas de seguridad
+- {Help} injured or lost guests | Ayudar a visitantes lastimados o perdidos
+- {Work} outside in snow, wind and heat | Trabajar al aire libre con nieve, viento y calor
+skills: Guest safety; Guiding; Customer service; Radio communication; Outdoor skills
+cards: CPR and first aid; Wilderness First Responder; Driver's license
+== Farm or ranch worker | Trabajador agrícola
+titles: Farmworker; Ranch Hand
+also: farmworker, ranch hand, greenhouse worker, dairy worker, harvest, field worker, campo, agricultura, ranchero, jornalero
+- {Plant}, {weed} and {harvest} crops by hand and machine | Sembrar, desyerbar y cosechar a mano y con máquina
+- {Feed} and {care} for about ___ animals | Alimentar y cuidar a unos ___ animales
+- {Drive} tractors and {move} irrigation | Manejar tractores y mover riego
+- {Repair} fences, pumps and equipment | Reparar cercas, bombas y equipo
+- {Sort} and {pack} produce to standard | Seleccionar y empacar productos según las normas
+- {Lead} a crew of ___ | Dirigir una cuadrilla de ___
+skills: Tractors; Irrigation; Livestock care; Harvesting; Equipment repair; Heavy lifting
+cards: Pesticide applicator license; Driver's license
+== Event or stage worker | Trabajador de eventos
+titles: Event Staff; Stagehand
+also: event staff, stagehand, usher, audio visual technician, caterer, catering, banquet setup, eventos
+- {Set} up and {take} down events for up to ___ guests | Montar y desmontar eventos para hasta ___ invitados
+- {Run} sound, lights or video | Manejar sonido, luces o video
+- {Check} tickets and {direct} crowds | Revisar boletos y dirigir al público
+- {Serve} food and drinks at events | Servir comida y bebidas en eventos
+- {Solve} last-minute problems calmly | Resolver problemas de último momento con calma
+skills: Event setup; Audio visual equipment; Crowd management; Customer service; Heavy lifting
+cards: Food handler card; Responsible alcohol service (TIPS)
+== Cannabis worker | Trabajador de cannabis
+titles: Budtender; Cultivation Technician
+also: budtender, trimmer, cultivation technician, grower, dispensary
+- {Help} about ___ customers a day choose products | Ayudar a unos ___ clientes al día a elegir productos
+- {Check} identification and {follow} state sales limits | Revisar identificación y límites de venta del estado
+- {Track} plants and stock in the state system | Registrar plantas y existencias en el sistema estatal
+- {Grow}, {trim} and {package} plants | Cultivar, recortar y empacar plantas
+- {Balance} the register each shift | Cuadrar la caja en cada turno
+skills: State compliance; Inventory tracking (Metrc); Customer service; Cash handling; Plant care
+cards: State marijuana employee license
+
+# My own business, home, school or volunteering | Negocio propio, hogar, estudios o voluntariado
+== Business owner | Dueño de negocio
+also: self-employed, owner, freelancer, independent contractor, gig worker, entrepreneur, founder, food truck, negocio propio, por mi cuenta
+- {Start} and {run} a business that served ___ customers | Empezar y dirigir un negocio con ___ clientes
+- {Bring} in about $___ a year | Generar unos $___ al año
+- {Handle} pricing, invoices, taxes and supplies | Manejar precios, facturas, impuestos y suministros
+- {Hire} and {supervise} ___ people | Contratar y supervisar a ___ personas
+- {Win} customers by referral and good reviews | Ganar clientes por recomendación y buenas reseñas
+- {Finish} work on time and {fix} problems fairly | Terminar a tiempo y resolver problemas con justicia
+skills: Customer service; Budgeting; Scheduling; Marketing; Negotiation; Bookkeeping
+== Family caregiver or home manager | Cuidado del hogar y la familia
+titles: Family Caregiver; Home Manager
+also: stay at home parent, homemaker, housewife, family caregiver, stay-at-home mom, ama de casa, mamá, hogar
+- {Care} for ___ children or a family member who was ill | Cuidar a ___ niños o a un familiar enfermo
+- {Manage} the household budget, bills and shopping | Administrar presupuesto, cuentas y compras
+- {Schedule} school, medical and other appointments | Programar citas escolares, médicas y otras
+- {Cook} and {clean} for a family of ___ | Cocinar y limpiar para una familia de ___
+- {Speak} for the family with schools, doctors and agencies | Representar a la familia ante escuelas, médicos y agencias
+skills: Time management; Budgeting; Organization; Patience; Problem solving
+== Volunteer | Voluntario o voluntaria
+also: church volunteer, school volunteer, community volunteer, food bank, iglesia, voluntariado
+- {Volunteer} about ___ hours a month | Ayudar como voluntario unas ___ horas al mes
+- {Serve} food, {sort} donations or {help} at events | Servir comida, separar donaciones o ayudar en eventos
+- {Organize} an event for ___ people | Organizar un evento para ___ personas
+- {Raise} $___ for the cause | Recaudar $___ para la causa
+- {Lead} a group of ___ volunteers | Dirigir un grupo de ___ voluntarios
+skills: Teamwork; Organization; Community outreach; Event planning; Dependability
+== Student or intern | Estudiante o practicante
+titles: Intern; Student Worker
+also: intern, internship, student worker, work study, apprentice, first job, summer job, estudiante, prácticas, primer trabajo
+- {Finish} a project on ___ and {present} the results | Terminar un proyecto sobre ___ y presentar resultados
+- {Work} ___ hours a week while in school | Trabajar ___ horas por semana mientras estudiaba
+- {Learn} new tasks quickly and {ask} good questions | Aprender tareas nuevas rápido y hacer buenas preguntas
+- {Help} a team with research, records or customers | Ayudar a un equipo con investigación, registros o clientes
+- {Lead} a team, club or class activity | Dirigir un equipo, club o actividad
+skills: Teamwork; Fast learner; Microsoft Office; Google Workspace; Dependability; Research

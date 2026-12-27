@@ -41,3 +41,7 @@ export const MORE = [
     says: ['Free help in person, anywhere in the country', 'Ayuda gratis en persona, en todo el país'],
   },
 ];
+
+// What employers in your state can't ask, for the Help page: [English, Spanish] pairs. Leave it empty until you've
+// checked with your state's labor department. `url` is where people can read the rules or report a problem.
+export const RIGHTS = { url: '', list: [] };

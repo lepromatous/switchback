@@ -175,6 +175,23 @@ export const otherSites = open => {
   </details>`;
 };
 
+// An unavailable feed can have no jobs here at all, so match against the source list.
+export function employerLinks(query) {
+  const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const q = normalize(query);
+  if (!q) return '';
+  const links = [];
+  for (const source of app.status.sources ?? []) {
+    if (!source.careers?.length) continue;
+    const name = normalize(source.name.split(' (')[0]);
+    if (!(' ' + q + ' ').includes(' ' + name + ' ') && !(q.length >= 3 && name.startsWith(q + ' '))) continue;
+    for (const [i, url] of source.careers.entries())
+      if (/^https:\/\/[a-z0-9.-]+\.myworkdayjobs\.com\//i.test(url))
+        links.push(outLink(source.name + (source.careers.length > 1 ? ' (' + (i + 1) + ')' : ''), url));
+  }
+  return links.length ? `<p class="note">${esc(t('partialJobs'))} ${links.join(' · ')}</p>` : '';
+}
+
 const resultsList = f => {
   const cut = f.top.length;
   const hits = [...f.top, ...f.also];
@@ -183,7 +200,7 @@ const resultsList = f => {
   const narrowed = inUse(app.filters);
   const said = app.filters.q.trim();
   const count = howMany(cut, app.filters, f.also.length ? t('mention', { n: number(f.also.length) }) : '');
-  return /* HTML */ `${helpersForSearch(said)}
+  return /* HTML */ `${helpersForSearch(said)}${employerLinks(said)}
     <p class="lead" role="status">
       ${f.fixed ? esc(t('fixed', { q: f.fixed })) + ' ' : ''}${esc(near ? t('closest', { q: f.fixed ?? said }) : count)}
     </p>

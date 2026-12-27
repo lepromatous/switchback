@@ -1,35 +1,7 @@
 // Help in person, and privacy.
 import { CENTERS, MORE } from '../community/help.js';
-import { copyBox, esc, fold, langIndex, section, t, webLink } from '../format.js';
+import { esc, langIndex, section, t, webLink } from '../format.js';
 import { stateOf } from '../places.js';
-
-export function applyingScreen() {
-  const guide = (title, tip, href, label) => /* HTML */ `<div class="place">
-    <h3>${esc(t(title))}</h3>
-    <p>${esc(t(tip))}</p>
-    ${href ? `<p><a href="#${href}">${esc(t(label))}</a></p>` : ''}
-  </div>`;
-  return section(/* HTML */ `
-    <h2>${esc(t('n_applying'))}</h2>
-    <p class="lead">${esc(t('helpIntro'))}</p>
-    <div class="places">
-      ${guide('buildT', 'buildTip', 'history', 'n_hist')}
-      ${guide('tailorT', 'tailorTip', 'apply', 'n_apply')}
-      ${guide('interviewT', 'interviewTip')}
-      ${guide('followTipT', 'followTip', 'climb', 'pr_go')}
-    </div>
-    <div class="row"><a class="btn line" href="#help">${esc(t('humanHelp'))}</a></div>
-    ${fold('assistant', t('aiOption'), /* HTML */ `
-      <p>${esc(t('aiIntro'))} <a href="#privacy">${esc(t('pv_T'))}</a></p>
-      <h3>${esc(t('coachT'))}</h3>
-      <p>${esc(t('coachTip'))}</p>
-      ${copyBox('coach', t('coach'))}
-      <h3>${esc(t('optForms'))}</h3>
-      <p>${esc(t('formIntro'))}</p>
-      <div class="row"><a class="btn line" href="#assistant">${esc(t('startAI'))}</a></div>
-    `)}
-  `);
-}
 
 export function helpScreen() {
   return (
@@ -85,6 +57,7 @@ export const privacyScreen = () =>
     /* HTML */ `<h2>${esc(t('pv_T'))}</h2>
       <ul class="list">
         ${[1, 2, 3, 4, 5, 6].map(i => /* HTML */ `<li>${esc(t('pv_' + i))}</li>`).join('')}
+        <li>${esc(t('sp_private'))}</li>
       </ul>`,
   ) +
   section(

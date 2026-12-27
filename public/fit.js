@@ -1,24 +1,10 @@
-// Jobs that fit one person, worked out on their own device from their resume, the work they tapped, or the kinds they chose.
+// Jobs that fit one person, worked out on their own device from their resume, the past jobs they typed, or the kinds they chose.
 // Every match can say why. With nothing to go on it returns nothing, because a list for nobody in particular helps nobody.
 import { GROUPS, plain, rate, tagsOf } from './find.js';
 import { gap, hourly, miles, real } from './score.js';
 import { TOWNS as PLACES } from './places.js';
 import settings from './community/settings.js';
 
-// What each kind of work on the "build a resume" page is called in the search engine.
-const ROLE = {
-  cleaning: ['janitor'],
-  food: ['cook', 'server', 'food'],
-  care: ['caregiver', 'cna'],
-  warehouse: ['warehouse', 'forklift'],
-  construction: ['construction'],
-  repair: ['maintenance', 'mechanic'],
-  driving: ['driver'],
-  store: ['retail', 'custserv', 'reception'],
-  office: ['admin', 'reception'],
-  health: ['medassist', 'cna'],
-  home: ['childcare', 'janitor'],
-};
 const LOOSE = new Set(['manager', 'government', 'spanish', 'hospital', 'environment', 'energy', 'trades', 'arts']); // too broad to say what someone does
 const ours = [settings.city, ...Object.keys(PLACES), ...settings.states.map(x => x.name)].join('|').toLowerCase();
 const WHERE = new RegExp(
@@ -45,8 +31,8 @@ const PERSON =
   /\b(\p{L}*(er|or|ist|ian|yst|eer|ier|ant|ent|man|woman|person|ero|era|ora|ista|ante|ente)|mecanic[oa]|medic[oa]|nurse|chef|cook|clerk|aide|tech|guard|crew|hand|rep|lead|leader|chief|head|associate|executive|representative|mechanic|medic|paramedic|apprentice|trainee|intern|staff|host|hostess|waitress|steward|cashier|maid|porter|custodian|professor|faculty|fellow|specialist|operative|supervisor|rn|lpn|cna|md|emt|chofer|maestr[oa]|enfermer[oa]|limpieza)s?\b/iu;
 const NOT =
   /\b(center|centre|supply|supplier|water|power|summer|winter|department|management|government|entertainment|equipment|development|investment|restaurante?|chief \w+ office|september|october|november|december)\b/giu;
-const isPerson = x => PERSON.test(plain(x).replace(NOT, ' '));
-const groupsOf = x => {
+export const isPerson = x => PERSON.test(plain(x).replace(NOT, ' '));
+export const groupsOf = x => {
   const p = plain(x);
   const g = Object.values(GROUPS)
     .filter(g => !LOOSE.has(g.id) && (g.re.test(p) || g.say.some(y => y.length > 3 && ` ${p} `.includes(` ${y} `))))
@@ -178,7 +164,8 @@ const LEAD =
 const TOP = /\b(director|chief|head of|vice president|vp|president)\b/i;
 
 export function know(me = {}, kinds = []) {
-  const text = me.resume ?? '';
+  const built = me.use === 'built' || !me.resume;
+  const text = built ? '' : me.resume;
   const off = new Set((me.not ?? []).map(plain));
   const read = titles(text);
   const kept = [
@@ -186,36 +173,40 @@ export function know(me = {}, kinds = []) {
     ...(read.length ? read : talk(text)),
   ].filter(x => !off.has(plain(x.said)));
   const from = kept;
-  const roles = (me.work ?? []).filter(w => w.role && ROLE[w.role]);
-  const all = text + '\n' + (me.work ?? []).map(w => `${w.title} ${w.own}`).join('\n') + '\n' + (me.school ?? '');
+  const jobs = (me.work ?? []).filter(w => w.title?.trim());
+  // Titles, schools and licenses say what someone is. "Worked with physicians" doesn't make them one.
+  const claims = [
+    text,
+    ...jobs.map(w => w.title),
+    ...(me.schools ?? []).map(x => `${x.what} ${x.where}`),
+    ...(me.cards ?? []).map(x => x.name),
+  ].join('\n');
+  const all = [claims, ...jobs.flatMap(w => w.lines ?? []), ...(me.skills ?? []), me.sum ?? ''].join('\n');
   const work = [
-    ...from.map((x, i) => ({ said: x.said, groups: x.groups, w: x.w ?? Math.max(0.45, 1 - i * 0.15) })),
-    ...roles.flatMap((r, i) => {
-      const x = r.title && titles(`${r.title}, 2020`)[0];
-      return [
-        { said: r.title || null, role: r.role, groups: x ? x.groups : ROLE[r.role], w: Math.max(0.45, 1 - i * 0.15) },
-      ];
-    }),
+    ...from.map((x, i) => ({ said: x.said, groups: x.groups, line: x.line, w: x.w ?? Math.max(0.45, 1 - i * 0.15) })),
+    ...jobs
+      .map((w, i) => ({ said: w.title.trim(), groups: groupsOf(w.title), w: Math.max(0.45, 1 - i * 0.15) }))
+      .filter(x => !off.has(plain(x.said))),
   ];
   return {
     work,
     kinds,
     tags: new Set(tagsOf(all)),
     any: !!(work.length || kinds.length),
-    held: k => (me.have ?? []).includes(k) || !!HELD[k]?.test(all),
-    degree: /\b(bachelor|master|doctor|ph\.?\s?d|m\.?p\.?h|m\.?b\.?a|m\.?d|b\.?[as]\.?|m\.?[as])\b/i.test(all),
-    leads: LEAD.test(from.map(x => x.line ?? x.said).join(' ')),
-    top: TOP.test(from.map(x => x.line ?? x.said).join(' ')),
+    held: k => (me.have ?? []).includes(k) || !!HELD[k]?.test(claims),
+    degree: /\b(bachelor|master|doctor|ph\.?\s?d|m\.?p\.?h|m\.?b\.?a|m\.?d|b\.?[as]\.?|m\.?[as])\b/i.test(claims),
+    leads: LEAD.test(work.map(x => x.line ?? x.said).join(' ')),
+    top: TOP.test(work.map(x => x.line ?? x.said).join(' ')),
     said: new Set(
-      from
+      work
         .slice(0, 5)
         .flatMap(x => plain(x.said).split(/[^a-z0-9]+/))
         .filter(w => w.length > 3 && !LEAD.test(w)),
     ),
-    text: all,
+    text: claims,
   };
 }
-// Returns [{ j, why: { said } | { role } | { kind } }], best first.
+// Returns [{ j, why: { said } | { kind } }], best first.
 export function fit(jobs, k, today, { town = '', inKind = (j, x) => j.cat === x, done = () => false } = {}) {
   if (!k.any) return [];
   const here = PLACES[town];
@@ -255,7 +246,7 @@ export function fit(jobs, k, today, { town = '', inKind = (j, x) => j.cat === x,
       const v = x.w * (r >= 3 ? 10 : r === 2 ? 5 : 0);
       if (v > s) {
         s = v;
-        why = x.said ? { said: x.said } : { role: x.role };
+        why = { said: x.said };
       }
     }
     const kind = k.kinds.find(x => inKind(j, x));

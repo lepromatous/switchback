@@ -28,7 +28,7 @@ export function worth(j, me, today, picked = []) {
   else if (left !== null && left <= 2) out.push(['hurry']);
   for (const l of j.lic ?? [])
     if (['rn', 'lpn', 'cna', 'cdl', 'md', 'teach'].includes(l) && !(me.have ?? []).includes(l)) out.push(['lic', l]);
-  if (['bach', 'adv'].includes(j.edu) && !flat(me.school) && !flat(me.resume)) out.push(['edu', j.edu]);
+  if (['bach', 'adv'].includes(j.edu) && !me.schools?.length && !flat(me.resume)) out.push(['edu', j.edu]);
   const same = picked.filter(x => x.emp === j.emp).length;
   if (same > 3) out.push(['same', same]);
   if (!j.full) out.push(['unread']);
@@ -280,7 +280,7 @@ export const tidy = s =>
     .replace(/ +$/gm, '')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
-const xml = s =>
+export const xml = s =>
   s
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '')
     .replace(/&/g, '&amp;')

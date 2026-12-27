@@ -2,7 +2,7 @@
 import { jobCards, kindNames, whereSwitch } from '../cards.js';
 import { inKind, inUse, narrow, order } from '../filters.js';
 import { fit, know } from '../fit.js';
-import { esc, formatDate, langIndex, number, section, t } from '../format.js';
+import { esc, formatDate, number, section, t } from '../format.js';
 import { remote } from '../places.js';
 import settings from '../community/settings.js';
 import { gap } from '../score.js';
@@ -10,7 +10,6 @@ import { filterBox, howMany, sortNow, toolRow } from './filter-tools.js';
 import { hasResume, resumeCard } from './resume.js';
 import { HEALTH_KINDS, hospitalLine } from './search.js';
 import { app } from '../state.js';
-import { ROLES } from '../words.js';
 
 export const matches = () => {
   if (app.matchCache) return app.matchCache;
@@ -30,7 +29,7 @@ export const matches = () => {
 
 export const matchedFrom = () => {
   const { k } = matches();
-  const said = k.work.map(x => x.said || (x.role && ROLES[x.role].t[langIndex()])).filter(Boolean);
+  const said = k.work.map(x => x.said);
   return said.length ? t('fi_from', { x: [...new Set(said)].slice(0, 4).join(', ') }) : t('cv_none');
 };
 

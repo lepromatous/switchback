@@ -4,6 +4,8 @@ A free job site for one community, in English and Spanish. Set it up for your ci
 
 - gathers jobs from local employers every three hours, from custodians to surgeons to lawyers
 - reads a person's resume on their own phone and shows the jobs that fit
+- builds a resume a step at a time, by tapping, typing or talking, with ideas for more than 130 jobs, and makes Word and PDF files hiring software can read
+- helps with each stage after that: online forms, interviews, following up and pay
 - writes the instructions an AI app needs to fill out ten applications at once
 - lets neighbors offer ten minutes to someone applying where they work
 - warns about postings that look stale, repeated or like a scam

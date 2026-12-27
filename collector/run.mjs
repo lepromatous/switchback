@@ -1,7 +1,7 @@
 // The collector: read every employer's list, remove repeats, remember when each posting was first seen, write plain files.
 // `npm run collect` runs it by hand. GitHub runs it every three hours (.github/workflows/jobs.yml).
 import { readFile, writeFile, appendFile, mkdir } from 'node:fs/promises';
-import { localDay, daysBetween, sleep } from './lib.mjs';
+import { localDay, sleep } from './lib.mjs';
 import { kind } from './rules.mjs';
 import { shape } from './job.mjs';
 import { merge, remember } from './history.mjs';
@@ -14,7 +14,8 @@ import { oracle } from './sources/oracle.mjs';
 import { bamboohr } from './sources/bamboohr.mjs';
 import { hospitalJobs } from './sources/hospitals.mjs';
 import { published } from './sources/published.mjs';
-import { courts } from './sources/courts.mjs';
+import { alternateFeeds, retained, supplement } from './alternates.mjs';
+import { coloradoCourts, courts } from './sources/courts.mjs';
 import { usajobs } from './sources/usajobs.mjs';
 import { himalayas, jobicy, trim, onlyNew } from './sources/remote.mjs';
 
@@ -53,16 +54,19 @@ const oldBy = src => before.filter(job => job.src === src);
  */
 async function step(src, name, read, { again = false, once = false, quiet = false, keepName = false } = {}) {
   const was = last(src);
+  const backup = alternates.get(src);
   if ((once && was?.attempted === today) || (!again && was?.day === today && !was.problem && !was.left)) {
     collected.push(...oldBy(src));
-    if (!was.problem) good.add(src);
+    if (!was.problem && !was.backup) good.add(src);
     report.push(was);
     return;
   }
   try {
     const jobs = await read();
     if (jobs === null) return; // there's no list at that address
-    if (!jobs.length && oldBy(src).length > 5) throw new Error('came back empty');
+    if (!jobs.length && (backup || oldBy(src).length > 5)) throw new Error('came back empty');
+    // A full direct listing supersedes any temporary last-seen markers.
+    for (const j of jobs) delete j.lastConfirmed;
     collected.push(...jobs);
     good.add(src);
     report.push({
@@ -74,7 +78,18 @@ async function step(src, name, read, { again = false, once = false, quiet = fals
     });
   } catch (error) {
     const day = was?.day ?? null;
-    const keep = day && daysBetween(day, today) <= (error.later ? 14 : 3) ? oldBy(src) : [];
+    if (backup) {
+      const feeds = await backup;
+      const { jobs, confirmed } = supplement(oldBy(src), day, today, feeds.map(f => f.jobs));
+      if (confirmed) {
+        const via = feeds.map(f => f.name).join(' + ');
+        collected.push(...jobs);
+        report.push({ src, name, jobs: jobs.length, day: today, backup: via, confirmed });
+        console.log(`${name} via ${via}: ${confirmed} confirmed, ${jobs.length - confirmed} retained`);
+        return;
+      }
+    }
+    const keep = retained(oldBy(src), day, today, error.later || was?.backup ? 14 : 3);
     collected.push(...keep);
     if (!quiet || keep.length)
       report.push({
@@ -82,7 +97,7 @@ async function step(src, name, read, { again = false, once = false, quiet = fals
         name,
         jobs: keep.length,
         day,
-        attempted: once ? today : undefined,
+        attempted: once || backup ? today : undefined,
         problem: String(error.message ?? error),
       });
     console.warn(`! ${name}: ${error.message}`);
@@ -99,19 +114,24 @@ async function each(list, prefix, read, options = () => ({}), pause = 1100) {
 }
 
 const named = { keepName: true };
+const alternates = new Map();
+const hospitals = each(employers.waypoint, 'wp', e => hospitalJobs(e, { stop }), () => ({ once: true }));
+const workday = (employers.workday ?? []).filter(e => {
+  const was = last(e.id);
+  if (!was?.backup || was.day !== today) return true;
+  collected.push(...oldBy(e.id));
+  report.push(was);
+  return false;
+});
+for (const [id, result] of alternateFeeds(workday, { hospitals, last, oldBy, today, stop }))
+  alternates.set(id, result);
 const daily = [
   each(employers.governmentjobs, 'gov', governmentjobs, e => ({ quiet: !e.confirmed }), 0),
   each(employers.greenhouse, 'gh', greenhouse),
   each(employers.lever, 'lv', lever),
   each(employers.ashby, 'ab', ashby),
   each(employers.bamboohr, 'bb', (e, old) => bamboohr(e, old, { stop })),
-  // Both systems share Waypoint's request limit, so read them in sequence once per local day.
-  each(
-    employers.waypoint,
-    'wp',
-    e => hospitalJobs(e, { stop }),
-    () => ({ once: true }),
-  ),
+  hospitals,
   // Each of these is a different company's website, so they can be read side by side.
   ...(employers.published ?? []).map(e =>
     each(
@@ -129,7 +149,7 @@ const daily = [
     0,
   ),
   allWorkday({
-    employers: employers.workday ?? [],
+    employers: workday,
     lastRead: src => (last(src)?.problem ? '' : (last(src)?.day ?? '')),
     step: (src, name, read) => step(src, name, read, { again: true }),
     oldBy,
@@ -138,15 +158,27 @@ const daily = [
     today,
   }),
 ];
-if (employers.federalCourts)
+if (employers.federalCourts) {
+  const was = last('courts');
+  if (employers.federalCourts.colorado && (was?.problem || was?.backup) && was?.day !== today && was?.attempted !== today)
+    alternates.set('courts', coloradoCourts(oldBy('courts')).then(
+      jobs => [{ name: 'Colorado courts', jobs }],
+      error => { console.warn('Colorado courts', error.message); return []; },
+    ));
   daily.push(step('courts', 'Federal courts', () => courts(oldBy('courts'), { stop }), named));
+}
 if (env.REMOTE !== 'off')
   daily.push(
     step('rb-himalayas', 'Himalayas (remote jobs)', () => himalayas(oldBy('rb-himalayas'), today, { stop }), named),
     step('rb-jobicy', 'Jobicy (remote jobs)', () => jobicy(oldBy('rb-jobicy'), today, { stop }), named),
   );
 // Different hiring systems side by side; within one, a request at a time.
-await Promise.all(daily);
+await Promise.all([...daily, ...alternates.values()]);
+// When a direct import is down or partial, give visitors the original employer board as well.
+for (const e of employers.workday ?? []) {
+  const entry = report.find(s => s.src === e.id);
+  if (entry?.problem || entry?.backup) entry.careers = e.sites.map(site => 'https://' + e.host + '/' + site);
+}
 if (employers.usajobs && env.USAJOBS_KEY && env.USAJOBS_EMAIL)
   await step('usajobs', 'Federal jobs, from USAJOBS', () => usajobs(employers.usajobs, env), { ...named, again: true });
 if (local.length)

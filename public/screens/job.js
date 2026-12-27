@@ -23,7 +23,7 @@ import { matches } from './home.js';
 import { bestPastJob, myHistory, tasksDone } from './resume.js';
 import { app } from '../state.js';
 import { peopleSearch, ties } from '../ties.js';
-import { ROLES, WHEN } from '../words.js';
+import { WHEN } from '../words.js';
 
 export const myName = () => app.saved.me.name.trim() || '[your name]';
 
@@ -33,7 +33,7 @@ export const phoneScript = j =>
 export const applicationNote = j => {
   const w = bestPastJob(j);
   const d = tasksDone(w);
-  return `Hello,\n\nI’d like to work for ${j.emp} as ${/^[aeiou]/i.test(j.title) ? 'an' : 'a'} ${j.title}.${w ? ` I worked as ${w.title || lowerFirst(ROLES[w.role].t[0])}${w.place ? ' at ' + w.place : ''}${d.length ? ', where I ' + d.slice(0, 2).map(lowerFirst).join(' and ') : ''}.` : ''}${
+  return `Hello,\n\nI’d like to work for ${j.emp} as ${/^[aeiou]/i.test(j.title) ? 'an' : 'a'} ${j.title}.${w ? ` I worked as ${w.title.trim()}${w.place ? ' at ' + w.place : ''}${d.length ? ', where I ' + d.slice(0, 2).map(lowerFirst).join(' and ') : ''}.` : ''}${
     app.saved.me.when.length
       ? ` I’m available ${
           app.saved.me.when
@@ -63,7 +63,7 @@ export const contactsAt = j => {
 
 // Searches for someone they already have something in common with, for the person to open in their own LinkedIn.
 export const linkedinSection = j => {
-  const x = ties({ resume: app.saved.me.resume, work: app.saved.me.work, school: app.saved.me.school });
+  const x = ties({ resume: app.saved.me.resume, work: app.saved.me.work, school: app.saved.me.schools.map(x => x.where || x.what).join('\n') });
   const e = j.emp.replace(/\s*\(.*\)/, '');
   const go = (u, w) => /* HTML */ `<a class="btn line" href="${esc(u)}" target="_blank" rel="noopener">${esc(w)}</a>`;
   const warm = [
@@ -86,8 +86,7 @@ export const linkedinNote = (j, tie) =>
 // The first words of a note to a volunteer, from what the person already told us.
 export const firstNote = (p, j) => {
   const did2 = matches()
-    .k.work.map(x => x.said || (x.role && ROLES[x.role].t[0]))
-    .filter(Boolean)
+    .k.work.map(x => x.said)
     .slice(0, 2);
   return `Hi ${p.name},\n\n${app.saved.me.name.trim() ? `I’m ${app.saved.me.name.trim()}. ` : ''}I’m applying for ${j ? `the ${j.title} job` : 'a job'} at ${p.emp}.${did2.length ? ` My past work: ${did2.join(', ')}.` : ''}\n\nCould I ask you what the work is really like, and what they look for? Ten or fifteen minutes would help me a lot.\n\nThank you.`;
 };
@@ -112,8 +111,9 @@ export function tailorPrompt(j) {
 // When an employer's list couldn't be reached for a few days, its jobs stay up with the day they were last seen.
 const oldNews = j => {
   const from = app.status.sources?.find(x => x.src === j.src);
-  return from?.problem && from.day && gap(from.day, app.today) > 1
-    ? /* HTML */ `<p class="note">${esc(t('lastSeen', { d: formatDate(from.day) }))}</p>`
+  const day = j.lastConfirmed ?? (from?.problem && from.day);
+  return day && gap(day, app.today) > 1
+    ? /* HTML */ `<p class="note">${esc(t('lastSeen', { d: formatDate(day) }))}</p>`
     : '';
 };
 

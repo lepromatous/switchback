@@ -57,7 +57,7 @@ test('matches the work and says why', () => {
 test('never offers a job that needs a license the person hasn’t shown', () => {
   a.ok(!names('', {}, ['nursing']).includes('Registered Nurse'));
   a.ok(names('Al, RN\nEXPERIENCE\nRegistered Nurse, 2019 to 2024').includes('Registered Nurse'));
-  const w = { work: [{ role: 'driving', title: '', own: '', tasks: [] }] };
+  const w = { work: [{ title: 'Delivery driver', lines: ['Worked with physicians'] }] };
   a.deepEqual(names('', w), ['Delivery Driver']);
   a.ok(names('', { ...w, have: ['cdl'] }).includes('CDL Driver'));
 });

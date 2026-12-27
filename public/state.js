@@ -1,3 +1,5 @@
+import { update } from './resume/model.js';
+
 // The app's memory: what the person typed (saved on their own device) and what's on the screen now.
 
 // only real web links, whatever a feed says
@@ -19,11 +21,21 @@ export const emptySaved = () => ({
     email: '',
     town: '',
     langs: '',
-    school: '',
-    resume: '',
-    have: [],
+    link: '',
+    head: '', // the job they want
+    sum: '',
+    work: [], // the shapes of these are in resume/model.js
+    schools: [],
+    cards: [], // licenses and certificates
+    skills: [],
+    more: [],
+    look: 'plain',
+    step: 'you', // where they are in the resume builder
+    building: false,
+    use: '', // 'built' or 'file': which resume they worked on last
+    resume: '', // the words of a file they uploaded
+    have: [], // licenses that postings ask for, found among their cards
     when: [],
-    work: [],
     ans: {},
     each: true,
     file: '',
@@ -34,6 +46,13 @@ export const emptySaved = () => ({
   asked: false, // have they answered the usual questions?
 });
 
+/** A saved copy, brought up to date. Copies from before the builder changed don't have `schools`. */
+export const readOld = (me, empty) => {
+  const x = update({ ...empty, ...me, schools: me?.schools, cards: me?.cards, skills: me?.skills });
+  delete x.school;
+  return x;
+};
+
 const readSaved = () => {
   const empty = emptySaved();
   let saved = null;
@@ -43,6 +62,7 @@ const readSaved = () => {
     // A private window: the site works, it just doesn't remember.
   }
   const all = saved ? { ...empty, ...saved, me: { ...empty.me, ...saved.me } } : empty;
+  all.me = saved ? readOld(saved.me, empty.me) : empty.me;
   all.lang ||= (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
   return all;
 };
@@ -78,6 +98,10 @@ export const app = {
   checkResult: '',
   resumeFile: null,
   resumeOpen: false,
+  library: null, // the jobs the resume builder knows, once loaded
+  editJob: null, // which past job is being edited
+  ideas: {}, // past job: the kind of work whose ideas they chose to see
+  canShare: !!globalThis.navigator?.canShare?.({ files: [new File([''], 'x.pdf', { type: 'application/pdf' })] }),
   contacts: null, // a LinkedIn list they opened, never saved
   confirmErase: 0,
 };

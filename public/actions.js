@@ -5,13 +5,14 @@ import { batches, report, toWord } from './apply.js';
 import { addToList, getJob, markStep, picked } from './cards.js';
 import { WORD_TYPE, byId, copyText, csvCell, download, esc, t, toast, toggle } from './format.js';
 import { forgetPeople } from './people/state.js';
+import { resumeActions } from './resume/actions.js';
 import { show, showFromTop } from './router.js';
 import { invented } from './score.js';
 import { matchResults } from './screens/home.js';
 import { tailorPrompt } from './screens/job.js';
 import { QUESTIONS, instructionsFor, nextQuestion } from './screens/my-list.js';
 import { FEET, logRows } from './screens/progress.js';
-import { builtResumeText, hasResume, myHistory, myResumeText, resumeFileName } from './screens/resume.js';
+import { hasResume, myHistory, myResumeText, resumeFileName, usesBuilt } from './screens/resume.js';
 import { STORE, app, emptyFilters, emptySaved, filtersHere, save, setFilters } from './state.js';
 
 // The button that was tapped is gone, so the page and the keyboard both go to the row above the results.
@@ -80,6 +81,7 @@ export const actions = {
   },
   word() {
     if (!hasResume()) toast(t('ap_need'));
+    else if (usesBuilt()) resumeActions.rsWord();
     else download(resumeFileName(), toWord(myResumeText()), WORD_TYPE);
     return 1;
   },
@@ -225,34 +227,12 @@ export const actions = {
       }`;
     return 1;
   },
-  have(d) {
-    app.saved.me.have = toggle(app.saved.me.have, d.k);
-    save();
-  },
   when(d) {
     app.saved.me.when = toggle(app.saved.me.when, d.k);
     save();
   },
-  task(d) {
-    const w = app.saved.me.work[d.i];
-    w.tasks = toggle(w.tasks, +d.k).sort((a, b) => a - b);
-    save();
-  },
-  addjob() {
-    app.saved.me.work.push({ role: '', title: '', place: '', from: '', to: '', tasks: [], own: '' });
-    save();
-  },
-  deljob(d) {
-    app.saved.me.work.splice(d.i, 1);
-    save();
-  },
-  print() {
-    window.print();
-    return 1;
-  },
-  pagecopy() {
-    copyText(builtResumeText());
-    return 1;
+  nextAsk() {
+    app.practice = (app.practice ?? 0) + 1;
   },
   logcopy() {
     copyText(

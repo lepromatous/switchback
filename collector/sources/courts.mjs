@@ -107,3 +107,29 @@ export async function courts(old, { stop = Infinity, wait = 1000, ask = get } = 
   console.log(`Federal courts: ${rows.size} listed in the country, ${jobs.length} nearby`);
   return jobs;
 }
+
+// The Colorado district, bankruptcy and probation offices also publish their announcements locally.
+// Reuse national IDs when the title matches. The district covers more than Denver, so never infer
+// a new posting's city from the address of the court's HR department.
+const DISTRICT = 'https://www.cod.uscourts.gov/HR/EmploymentOpportunities.aspx';
+export async function coloradoCourts(old, { ask = get } = {}) {
+  if (!(await mayRead(DISTRICT, ask))) throw new Error('court listing not available');
+  const page = await ask(DISTRICT);
+  const block = page.match(/id="[^"]*Label_jobs"[^>]*>([\s\S]*?)<\/span>/i)?.[1] ?? '';
+  const normal = title => title.replace(/^REVISED\s+/i, '').replace(/\s*\(Denver\)$/i, '').toLowerCase().trim();
+  const jobs = [];
+  for (const [, file, label] of block.matchAll(/<a\b[^>]*href="\?FileID=(\d+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const title = text(label).trim().replace(/^REVISED\s+/i, '');
+    const url = DISTRICT + '?FileID=' + file;
+    const prior = old.find(j => j.url === url) ??
+      old.find(j => j.emp.startsWith('Colorado ') && !j.url.startsWith(DISTRICT) && normal(j.title) === normal(title));
+    if (prior) jobs.push({ ...prior, url });
+    else {
+      // This announcement states Denver in the PDF, but not in its link text.
+      const at = file === '7601' && title === 'Case Administration Specialist' ? 'Denver' : town(title);
+      if (at) jobs.push(shape({ id: 'court-co-' + file, src: 'courts', title, url, town: at,
+        loc: at + ', CO', emp: 'Colorado federal courts', cat: 'legal', full: false }));
+    }
+  }
+  return jobs;
+}

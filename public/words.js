@@ -157,6 +157,10 @@ export const T = {
   b_tuition: ['Help paying for school', 'Ayuda para estudios'],
   b_leave: ['Paid time off', 'Días libres pagados'],
   b_forgive: ['Student loan forgiveness', 'Perdón de préstamos estudiantiles'],
+  partialJobs: [
+    'We may be missing openings. Check the employer’s job board too.',
+    'Es posible que falten vacantes. Consulte también la bolsa de empleo de la empresa.',
+  ],
   lastSeen: [
     'We last confirmed this job on {d}. It may be filled, so check it’s still open first.',
     'Confirmamos este trabajo por última vez el {d}. Puede que ya esté cubierto: revise primero si sigue abierto.',
@@ -261,50 +265,7 @@ export const T = {
     'Add your work history or paste your resume first, so there’s something to work from.',
     'Primero agregue su historial o pegue su currículum.',
   ],
-  hist2: [
-    'One page that works for most applications. It stays on this device.',
-    'Una página que sirve para la mayoría de las solicitudes. Se queda en este dispositivo.',
-  ],
-  histEs: ['', 'Usted elige en español y la página sale en inglés, lista para el empleador.'],
-  q_you: ['About you', 'Sobre usted'],
-  q_name: ['Your name', 'Su nombre'],
-  q_phone: ['Phone', 'Teléfono'],
-  q_email: ['Email', 'Correo electrónico'],
-  q_town: ['Town', 'Ciudad'],
-  q_tip: [
-    'Leave off your birth date and graduation years. {state} employers can’t ask for them on an application.',
-    'No ponga su fecha de nacimiento ni años de graduación. En {state} no pueden pedirlos en la solicitud.',
-  ],
-  q_tip_ok: [
-    'Leave off your birth date and graduation years.',
-    'No ponga su fecha de nacimiento ni años de graduación.',
-  ],
-  q_work: ['Work you’ve done', 'Trabajos que ha hecho'],
-  q_work2: [
-    'Paid, unpaid, in another country, or at home. It all counts.',
-    'Pagado, sin pago, en otro país o en casa. Todo cuenta.',
-  ],
-  q_role: ['What kind of work?', '¿Qué tipo de trabajo?'],
-  q_pick: ['Choose one', 'Elija uno'],
-  q_title: ['Job title', 'Puesto'],
-  q_place: ['Where? (business, family or city)', '¿Dónde? (negocio, familia o ciudad)'],
-  q_from: ['From', 'Desde'],
-  q_to: ['Until', 'Hasta'],
-  q_tasks: ['Tap everything you did', 'Toque todo lo que hacía'],
-  q_own: ['Anything else you did or were proud of', 'Algo más que hacía o que le dio orgullo'],
-  q_ownTip: [
-    'A number helps: how many rooms, customers, tables or deliveries?',
-    'Un número ayuda: ¿cuántos cuartos, clientes, mesas o entregas? Si puede, escríbalo en inglés.',
-  ],
-  addJob: ['Add another job', 'Agregar otro trabajo'],
-  delJob: ['Remove this job', 'Quitar este trabajo'],
-  q_have: ['What you have', 'Lo que tiene'],
-  q_langs: ['Languages you speak', 'Idiomas que habla'],
-  q_school: ['School or training (no years needed)', 'Estudios o capacitación (sin años)'],
-  q_avail: ['When you can work', 'Cuándo puede trabajar'],
-  outT: ['Your page', 'Su página'],
   outEmpty: ['Your page appears here as you fill in the form.', 'Su página aparece aquí mientras llena el formulario.'],
-  print: ['Print or save as PDF', 'Imprimir o guardar como PDF'],
   climbT: ['My progress', 'Mi progreso'],
   climb2: [
     'You gain height for what you do, not for what they decide. A “no” counts too: you showed up.',
@@ -560,37 +521,12 @@ export const T = {
     'Abra una oferta para postularse. Después de enviar su solicitud, márquela aquí para pasarla a Mi progreso.',
   ],
   listLink: ['Open posting', 'Ver oferta'],
-  helpIntro: [
-    'You can apply directly from a job posting. If you want a hand, start with any of these steps.',
-    'Puede postularse directamente desde una oferta. Si necesita ayuda, empiece por cualquiera de estos pasos.',
-  ],
-  buildT: ['Build a résumé', 'Prepare su currículum'],
-  buildTip: [
-    'Start with a blank page or use an existing résumé. Switchback reads it in this browser and can show you jobs that fit.',
-    'Empiece desde cero o use su currículum. Switchback lo lee en este navegador y puede mostrarle empleos que coincidan con su experiencia.',
-  ],
-  tailorT: ['Make it specific', 'Adapte su solicitud'],
-  tailorTip: [
-    'Pick one thing the employer needs and give a real example. Instead of “good with people,” try “I trained three new cashiers on our busiest shift” if that’s what you did.',
-    'Elija un requisito y dé un ejemplo real. En vez de “trato bien a la gente”, escriba “Capacité a tres cajeros en el turno de mayor actividad” si eso fue lo que hizo.',
-  ],
-  interviewT: ['Practice for an interview', 'Practique para la entrevista'],
-  interviewTip: [
-    'Think of a time something went wrong at work. What happened, what did you do, and what changed? Practice telling that story out loud in a minute.',
-    'Recuerde una ocasión en que algo salió mal en el trabajo. ¿Qué pasó, qué hizo y qué cambió? Practique contar esa historia en voz alta en un minuto.',
-  ],
-  followTipT: ['Follow up', 'Haga seguimiento'],
-  followTip: [
-    'Check the hiring timeline. If the date has passed, send a short note naming the role, thanking the person and asking about next steps.',
-    'Revise los plazos de contratación. Si ya pasó la fecha, envíe una nota breve con el nombre del puesto, un agradecimiento y una pregunta sobre los próximos pasos.',
-  ],
   humanHelp: ['Find free help in person', 'Buscar ayuda gratuita en persona'],
   aiOption: ['Optional AI help', 'Ayuda opcional con IA'],
   aiIntro: [
     'Switchback doesn’t send your information to an AI service. If you choose to paste text or upload a file to another app, that service gets what you share.',
     'Switchback no envía sus datos a servicios de IA. Si decide pegar texto o subir un archivo a otra aplicación, ese servicio recibirá lo que comparta.',
   ],
-  coachT: ['Practice in your own words', 'Practique con sus propias palabras'],
   coachTip: [
     'Copy this prompt into a chat app if you like. It contains no personal information.',
     'Si quiere, copie estas instrucciones en una aplicación de chat. No contienen datos personales.',
@@ -600,15 +536,10 @@ export const T = {
     'Ayúdame a practicar para una entrevista. Pregúntame qué puesto busco y luego hazme una pregunta a la vez. Espera mi respuesta. Pídeme un ejemplo real y dime dónde podría expresarme con más claridad. Respeta mis palabras y no inventes experiencia.',
   ],
   optForms: ['Get help with forms', 'Reciba ayuda con los formularios'],
-  formIntro: [
-    'An external AI app can help fill out applications for jobs on your list. Review each answer before submitting. You can always apply on your own from My list.',
-    'Una aplicación externa de IA puede ayudarle a llenar solicitudes para los empleos de su lista. Revise cada respuesta antes de enviarla. Siempre puede postularse por su cuenta desde Mi lista.',
-  ],
   chooseJobs: [
     'Add a job to My list first. Then return to Help applying and choose the optional AI tools.',
     'Primero agregue un empleo a Mi lista. Luego vuelva a Ayuda para postularse y elija la opción de IA.',
   ],
-  startAI: ['Use AI for forms', 'Usar IA para los formularios'],
   he_T: ['Find work near you.', 'Encuentre trabajo cerca de usted.'],
   he_1: ['Explore {n} local and remote jobs.', 'Explore {n} empleos locales y a distancia.'],
   he_fit: ['See jobs that fit me', 'Ver trabajos para mí'],
@@ -649,8 +580,6 @@ export const T = {
   cv_new: ['Upload a different one', 'Subir otro'],
   cv_text: ['See the words we read, or fix them', 'Ver o corregir las palabras que leímos'],
   cv_paste: ['Can’t upload? Type or paste it instead', '¿No puede subirlo? Escríbalo o péguelo'],
-  cv_build: ['No resume? Build one here', '¿No tiene currículum? Hágalo aquí'],
-  cv_build2: ['Build a simpler one-page resume', 'Hacer un currículum más sencillo de una página'],
   re_T: ['Remote jobs', 'Trabajos remotos'],
 
   re_warn: [
@@ -717,153 +646,6 @@ export const T = {
   retry: ['Try again', 'Intentar de nuevo'],
   lang: ['Español', 'English'],
 };
-// Everyday duties. People tap them in either language; the page for the employer comes out in English.
-export const ROLES = {
-  cleaning: {
-    t: ['Cleaner or custodian', 'Limpieza'],
-    d: [
-      ['Cleaned floors, restrooms and kitchens', 'Limpié pisos, baños y cocinas'],
-      ['Swept, mopped, vacuumed and buffed floors', 'Barrí, trapeé, aspiré y pulí pisos'],
-      ['Used cleaning chemicals safely', 'Usé químicos de limpieza con cuidado'],
-      ['Emptied trash and sorted recycling', 'Saqué basura y separé reciclaje'],
-      ['Changed beds and handled laundry', 'Cambié camas y lavé ropa'],
-      ['Kept supplies stocked and reported repairs', 'Mantuve los suministros y avisé de reparaciones'],
-    ],
-  },
-  food: {
-    t: ['Kitchen or restaurant worker', 'Cocina o restaurante'],
-    d: [
-      ['Prepared ingredients and cooked to order', 'Preparé ingredientes y cociné pedidos'],
-      ['Followed food safety rules and temperatures', 'Seguí reglas de higiene y temperatura'],
-      ['Washed dishes and cleaned kitchen equipment', 'Lavé platos y limpié equipo de cocina'],
-      ['Served customers and handled orders', 'Atendí clientes y tomé pedidos'],
-      ['Worked fast during busy meal times', 'Trabajé rápido en horas ocupadas'],
-      ['Opened or closed the kitchen', 'Abrí o cerré la cocina'],
-    ],
-  },
-  care: {
-    t: ['Caregiver', 'Cuidador o cuidadora'],
-    d: [
-      ['Helped with bathing, dressing and meals', 'Ayudé a bañar, vestir y comer'],
-      ['Gave medication reminders and kept notes', 'Recordé medicinas y llevé notas'],
-      ['Helped people move and transfer safely', 'Ayudé a moverse con seguridad'],
-      ['Drove to appointments and errands', 'Llevé a citas y mandados'],
-      ['Cared for children, older adults or family members', 'Cuidé niños, adultos mayores o familiares'],
-      ['Stayed calm in emergencies', 'Mantuve la calma en emergencias'],
-    ],
-  },
-  warehouse: {
-    t: ['Warehouse worker', 'Trabajador de almacén'],
-    d: [
-      ['Picked, packed and shipped orders', 'Preparé, empaqué y envié pedidos'],
-      ['Loaded and unloaded trucks', 'Cargué y descargué camiones'],
-      ['Drove a forklift or pallet jack', 'Manejé montacargas o patín'],
-      ['Counted and tracked inventory', 'Conté y registré inventario'],
-      ['Lifted heavy items safely', 'Levanté cargas pesadas con seguridad'],
-      ['Followed safety rules', 'Seguí reglas de seguridad'],
-    ],
-  },
-  construction: {
-    t: ['Construction worker', 'Trabajador de construcción'],
-    d: [
-      ['Prepared and cleaned work sites', 'Preparé y limpié obras'],
-      ['Used hand and power tools', 'Usé herramientas manuales y eléctricas'],
-      ['Framed walls and hung drywall', 'Armé paredes e instalé tablarroca'],
-      ['Poured and finished concrete', 'Colé y terminé concreto'],
-      ['Painted inside and outside', 'Pinté interiores y exteriores'],
-      ['Read plans and measured materials', 'Leí planos y medí materiales'],
-    ],
-  },
-  repair: {
-    t: ['Maintenance or repair worker', 'Mantenimiento o reparación'],
-    d: [
-      ['Fixed plumbing, electrical or heating problems', 'Arreglé plomería, electricidad o calefacción'],
-      ['Did regular maintenance on equipment', 'Di mantenimiento a equipos'],
-      ['Repaired cars, trucks or machines', 'Reparé autos, camiones o máquinas'],
-      ['Welded or cut metal', 'Soldé o corté metal'],
-      ['Answered repair calls', 'Atendí llamadas de reparación'],
-      ['Cleared snow and cared for grounds', 'Quité nieve y cuidé jardines'],
-    ],
-  },
-  driving: {
-    t: ['Driver', 'Chofer'],
-    d: [
-      ['Drove safely in all weather', 'Manejé con seguridad en todo clima'],
-      ['Delivered on time and got signatures', 'Entregué a tiempo y recabé firmas'],
-      ['Checked the vehicle before each trip', 'Revisé el vehículo antes de cada viaje'],
-      ['Planned routes', 'Planeé rutas'],
-      ['Kept driving and delivery records', 'Llevé registros de manejo y entregas'],
-      ['Helped passengers or customers', 'Ayudé a pasajeros o clientes'],
-    ],
-  },
-  store: {
-    t: ['Store or front desk worker', 'Tienda o recepción'],
-    d: [
-      ['Ran a cash register and handled money', 'Manejé caja y dinero'],
-      ['Helped customers find what they needed', 'Ayudé a clientes a encontrar lo que buscaban'],
-      ['Stocked shelves and set up displays', 'Surtí estantes y acomodé productos'],
-      ['Answered phones and scheduled appointments', 'Contesté teléfonos y agendé citas'],
-      ['Solved customer problems politely', 'Resolví problemas con cortesía'],
-      ['Trained new workers', 'Capacité a nuevos empleados'],
-    ],
-  },
-  office: {
-    t: ['Office worker', 'Trabajo de oficina'],
-    d: [
-      ['Entered data and kept records in order', 'Capturé datos y mantuve archivos'],
-      ['Wrote emails and documents', 'Escribí correos y documentos'],
-      ['Used spreadsheets', 'Usé hojas de cálculo'],
-      ['Planned meetings and calendars', 'Organicé reuniones y agendas'],
-      ['Handled bills, payments or orders', 'Manejé cuentas, pagos o pedidos'],
-      ['Interpreted between English and another language', 'Interpreté entre inglés y otro idioma'],
-    ],
-  },
-  health: {
-    t: ['Health care worker', 'Trabajo de salud'],
-    d: [
-      ['Took vital signs and updated charts', 'Tomé signos vitales y actualicé expedientes'],
-      ['Cared for patients on a busy unit', 'Atendí pacientes en un área ocupada'],
-      ['Gave medication and treatments within my license', 'Di medicinas y tratamientos según mi licencia'],
-      ['Prepared rooms and equipment', 'Preparé cuartos y equipo'],
-      ['Taught patients and families', 'Orienté a pacientes y familias'],
-      ['Trained or guided newer staff', 'Capacité a personal nuevo'],
-    ],
-  },
-  home: {
-    t: ['Ran a household', 'Me encargué del hogar'],
-    d: [
-      ['Managed a household budget', 'Administré el presupuesto del hogar'],
-      ['Cooked and cleaned for a family', 'Cociné y limpié para la familia'],
-      ['Cared for children or a sick relative', 'Cuidé niños o a un familiar enfermo'],
-      ['Organized school, medical and other appointments', 'Organicé citas escolares, médicas y otras'],
-      ['Volunteered at school, church or in the community', 'Fui voluntario en escuela, iglesia o comunidad'],
-    ],
-  },
-  other: {
-    t: ['Other work', 'Otro trabajo'],
-    d: [
-      ['Showed up on time and ready to work', 'Llegué a tiempo y listo para trabajar'],
-      ['Learned new tasks quickly', 'Aprendí tareas nuevas rápido'],
-      ['Worked well with a team', 'Trabajé bien en equipo'],
-      ['Worked without close supervision', 'Trabajé sin supervisión directa'],
-      ['Trained other people', 'Capacité a otras personas'],
-    ],
-  },
-};
-export const HAVE = {
-  driver: ['{state} driver’s license', 'Licencia de manejo de {state}'],
-  cdl: ['Commercial driver’s license', 'Licencia comercial de manejo'],
-  car: ['Reliable transportation', 'Transporte confiable'],
-  forklift: ['Forklift certification', 'Certificado de montacargas'],
-  foodcard: ['Food handler card', 'Tarjeta de manejo de alimentos'],
-  cpr: ['Life support or first aid card', 'Primeros auxilios'],
-  cna: ['Certified nurse aide', 'Asistente de enfermería certificado'],
-  rn: ['Registered nurse license', 'Licencia de enfermería (RN)'],
-  lpn: ['Practical nurse license', 'Licencia de enfermería práctica'],
-  md: ['Medical license', 'Licencia médica'],
-  teach: ['Teaching license', 'Licencia de enseñanza'],
-  tools: ['My own tools', 'Herramientas propias'],
-};
 export const WHEN = {
   day: ['Days', 'De día'],
   evening: ['Evenings', 'Por la tarde'],
@@ -898,7 +680,5 @@ if (settings.featuredTowns?.length) {
   T.fw_near = [area + ' area', 'Zona de ' + es];
 }
 fillAll(T);
-fillAll(HAVE);
 if (!settings.law?.payInPostings) T.a_nopay = T.a_nopay_ok;
-if (!settings.law?.noAgeQuestions) T.q_tip = T.q_tip_ok;
 if (!settings.unemploymentSite) T.log2 = T.log2_ok;
