@@ -2,11 +2,11 @@
 import { jobCards, whereSwitch } from '../cards.js';
 import { SITES } from '../community/help.js';
 import settings from '../community/settings.js';
-import { FIELD_KIND, inUse, narrow, order } from '../filters.js';
+import { FIELD_KIND, arrange, inUse, narrow } from '../filters.js';
 import { ask, search } from '../find.js';
 import { esc, langIndex, number, openFolds, outLink, section, t } from '../format.js';
 import { helpersForSearch } from '../people/listings.js';
-import { cityState } from '../places.js';
+import { cityState, town, TOWNS } from '../places.js';
 import { filterBox, howMany, sortNow, toolRow } from './filter-tools.js';
 import { app } from '../state.js';
 import { T } from '../words.js';
@@ -14,15 +14,41 @@ import { T } from '../words.js';
 export const kindWords = j =>
   [T['k_' + j.cat], FIELD_KIND[j.field] ? T['k_' + FIELD_KIND[j.field]] : null].flat().filter(Boolean).join(' ');
 
+// An explicit hospital name must never be spell-corrected to a general term such as "health".
+const hospitalFor = q => SITES.find(x => x.health && x.match?.test(q));
+
+// A town shortcut and a search for that town must return the same jobs, even for multi-city employers.
+const townNames = new Map(Object.keys(TOWNS).map(name => [name.toLowerCase(), name]));
+const exactTown = q => townNames.get(q.trim().toLowerCase());
+
+// The general keyword search ignores the main city's name. For a named hospital, apply
+// the town before ranking jobs so a role or facility name can't pull in another town.
+function hospitalQuery(q, site) {
+  const words = q.replace(site.match, '').trim();
+  const place = town(words);
+  const at = place ? words.toLowerCase().indexOf(place.toLowerCase()) : -1;
+  // A landmark can imply a town without naming it. Keep that term for normal keyword matching.
+  if (at < 0 || (place === 'Ward' && /\bward (?:clerk|secretary|manager|nurse)\b/i.test(words)))
+    return { words };
+  return { place, words: (words.slice(0, at) + words.slice(at + place.length)).trim() };
+}
+
 // Searching reads every job, so it's done once for each search and not again for each filter.
 const searched = () => {
   const { q } = app.filters;
-  if (app.searchCache?.q !== q || app.searchCache.jobs !== app.jobs)
+  if (app.searchCache?.q !== q || app.searchCache.jobs !== app.jobs) {
+    const site = hospitalFor(q);
+    const placeOnly = exactTown(q);
+    const { place, words } = site ? hospitalQuery(q, site) : { place: placeOnly, words: placeOnly ? '' : q };
+    let jobs = app.jobs;
+    if (site) jobs = jobs.filter(j => j.emp === site.name);
+    if (place) jobs = jobs.filter(j => j.town === place);
     app.searchCache = {
       q,
       jobs: app.jobs,
-      ...search(app.jobs, q, { vocab: app.vocabulary, names: app.names, kindWords }),
+      ...search(jobs, words, { vocab: app.vocabulary, names: app.names, kindWords }),
     };
+  }
   return app.searchCache;
 };
 
@@ -35,7 +61,7 @@ export function filterJobs() {
     app.filters,
     app.today,
   );
-  const jobs = results.list.sort(order(sortNow(app.filters), { town: app.filters.town, score: j => scores.get(j.id) }));
+  const jobs = arrange(results.list, sortNow(app.filters), { town: app.filters.town, score: j => scores.get(j.id) });
   const mentions = j => list.length > 0 && terms.length > 0 && scores.get(j.id) <= 1;
   return {
     ...results,
@@ -67,12 +93,15 @@ export const HOSPITAL_WORDS = {
 export const HOSPITAL_KINDS = { nursing: 'RN', cleaning: 'environmental services', food: 'food' };
 
 export const hospitalSearch = said => {
-  const a = ask(said ?? app.filters.q, app.vocabulary, app.names);
+  const query = said ?? app.filters.q;
+  const employer = hospitalFor(query);
+  const words = employer ? query.replace(employer.match, '').trim() : query;
+  const a = ask(words, app.vocabulary, app.names);
   const group = a.terms.find(x => x.group)?.group.id;
   return (
     HOSPITAL_WORDS[group] ??
-    (app.filters.q.trim() && app.screen === 'jobs'
-      ? (a.fixed ?? app.filters.q.trim())
+    (words.trim() && app.screen === 'jobs'
+      ? (a.fixed ?? words.trim())
       : (HOSPITAL_KINDS[app.filters.kind] ?? ''))
   );
 };
@@ -86,19 +115,28 @@ const inEnglish = () => {
 };
 
 export const siteLink = (site, said) => {
-  const words = site.hospitalWords ? hospitalSearch(said) : inEnglish();
+  const query = said ?? app.filters.q;
+  const placeOnly = exactTown(query);
+  const { place, words: role } = site.match?.test(query)
+    ? hospitalQuery(query, site)
+    : { place: placeOnly, words: placeOnly ? '' : query };
+  const words = site.hospitalWords ? hospitalSearch(role) : placeOnly ? '' : inEnglish();
   return site.url
     .replace('{words}', encodeURIComponent(words))
-    .replace('{town}', encodeURIComponent(cityState(app.filters.town || site.town || settings.city)));
+    .replace('{town}', encodeURIComponent(cityState(place || app.filters.town || site.town || settings.city)));
 };
 
 export const isHealthSearch = () =>
+  !!hospitalFor(app.filters.q) ||
   HEALTH_KINDS.has(app.filters.kind) ||
   ask(app.filters.q).terms.some(x => x.group && [...x.group.same, ...x.group.close].some(k => HEALTH_KINDS.has(k)));
 
-// Hospitals this site can't list get a row of links at the top of a health search.
+// Hospitals whose jobs aren't in our own list today. One searched for by name always gets its link.
+export const otherHospitals = () => SITES.filter(x => x.health && !(x.match && app.jobs.some(j => j.emp === x.name)));
+
 export const hospitalLine = said => {
-  const l = SITES.filter(x => x.health);
+  const employer = hospitalFor(said ?? app.filters.q);
+  const l = employer ? [employer] : otherHospitals();
   return l.length
     ? /* HTML */ `<div class="also1">
         <p>${esc(t('look'))}</p>
@@ -112,13 +150,15 @@ export const kindsInMind = () =>
   new Set([app.filters.kind, ...ask(app.filters.q).terms.flatMap(x => x.group?.same ?? [])].filter(Boolean));
 
 export const otherSites = open => {
-  const what = app.filters.q || (app.filters.kind ? T['k_' + app.filters.kind][0] : '');
-  const where = cityState(app.filters.town);
+  const place = exactTown(app.filters.q);
+  const what = place ? '' : app.filters.q || (app.filters.kind ? T['k_' + app.filters.kind][0] : '');
+  const where = cityState(place || town(app.filters.q) || app.filters.town);
   const e = encodeURIComponent;
   const about = kindsInMind();
-  const sites = SITES.filter(x =>
-    isHealthSearch() ? !x.kinds && !x.health : x.kinds ? x.kinds.some(k => about.has(k)) : !x.health || !about.size,
-  );
+  const sites = SITES.filter(x => {
+    if (x.local) return x.local === (place || town(app.filters.q) || app.filters.town);
+    return isHealthSearch() ? !x.kinds && !x.health : x.kinds ? x.kinds.some(k => about.has(k)) : !x.health || !about.size;
+  });
   const l = [
     ['Google', `https://www.google.com/search?q=${e(`${what} jobs near ${where}`.trim())}`],
     ['Indeed', `https://www.indeed.com/jobs?q=${e(what)}&l=${e(where)}`],
@@ -161,7 +201,7 @@ const resultsList = f => {
     <div class="row">
       ${r.length > app.shown ? /* HTML */ `<button class="btn" data-a="more">${esc(t('more'))}</button>` : ''}${!r.length && narrowed.length ? /* HTML */ `<button class="btn" data-a="clear">${esc(t('clear'))}</button>` : ''}
     </div>
-    ${otherSites(!hits.length)}`;
+    ${otherSites(!hits.length || !!exactTown(said))}`;
 };
 
 export function searchScreen() {

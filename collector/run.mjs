@@ -12,6 +12,7 @@ import { lever } from './sources/lever.mjs';
 import { ashby } from './sources/ashby.mjs';
 import { oracle } from './sources/oracle.mjs';
 import { bamboohr } from './sources/bamboohr.mjs';
+import { hospitalJobs } from './sources/hospitals.mjs';
 import { published } from './sources/published.mjs';
 import { courts } from './sources/courts.mjs';
 import { usajobs } from './sources/usajobs.mjs';
@@ -44,15 +45,17 @@ const last = src => status.sources?.find(s => s.src === src);
 const oldBy = src => before.filter(job => job.src === src);
 
 /**
- * Reads one source and notes how it went. If it fails, its earlier jobs stay up for three days (a week if it was only busy).
+ * Reads one source and notes how it went. If it fails, its earlier jobs stay up for three days, or two weeks if it was
+ * only out of reach. The site says when they were last seen.
  *   again: read it on every run, not once a day
+ *   once: even after a failure, wait until tomorrow to try again
  *   quiet: don't report a failure, because this one was only a guess
  */
-async function step(src, name, read, { again = false, quiet = false, keepName = false } = {}) {
+async function step(src, name, read, { again = false, once = false, quiet = false, keepName = false } = {}) {
   const was = last(src);
-  if (!again && was?.day === today && !was.problem && !was.left) {
+  if ((once && was?.attempted === today) || (!again && was?.day === today && !was.problem && !was.left)) {
     collected.push(...oldBy(src));
-    good.add(src);
+    if (!was.problem) good.add(src);
     report.push(was);
     return;
   }
@@ -71,10 +74,17 @@ async function step(src, name, read, { again = false, quiet = false, keepName = 
     });
   } catch (error) {
     const day = was?.day ?? null;
-    const keep = day && daysBetween(day, today) <= (error.later ? 7 : 3) ? oldBy(src) : [];
+    const keep = day && daysBetween(day, today) <= (error.later ? 14 : 3) ? oldBy(src) : [];
     collected.push(...keep);
     if (!quiet || keep.length)
-      report.push({ src, name, jobs: keep.length, day, problem: String(error.message ?? error) });
+      report.push({
+        src,
+        name,
+        jobs: keep.length,
+        day,
+        attempted: once ? today : undefined,
+        problem: String(error.message ?? error),
+      });
     console.warn(`! ${name}: ${error.message}`);
   }
 }
@@ -95,8 +105,22 @@ const daily = [
   each(employers.lever, 'lv', lever),
   each(employers.ashby, 'ab', ashby),
   each(employers.bamboohr, 'bb', (e, old) => bamboohr(e, old, { stop })),
+  // Both systems share Waypoint's request limit, so read them in sequence once per local day.
+  each(
+    employers.waypoint,
+    'wp',
+    e => hospitalJobs(e, { stop }),
+    () => ({ once: true }),
+  ),
   // Each of these is a different company's website, so they can be read side by side.
-  ...(employers.published ?? []).map(e => each([e], 'pl', (e, old) => published(e, old, { stop, places }))),
+  ...(employers.published ?? []).map(e =>
+    each(
+      [e],
+      'pl',
+      (employer, old) => published(employer, old, { stop, places }),
+      () => ({ once: e.once }),
+    ),
+  ),
   each(
     employers.oracle,
     'or',

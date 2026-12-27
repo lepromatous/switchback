@@ -31,8 +31,7 @@
     {"key": "adamscountyco"},
     {"key": "douglascounty"},
     {"key": "douglascountyco"},
-    {"key": "bouldercounty"},
-    {"key": "bouldercolorado"},
+    {"key": "boulder", "name": "Boulder County", "town": "Boulder", "confirmed": true},
     {"key": "longmont"},
     {"key": "wheatridge"},
     {"key": "lonetree"},
@@ -44,6 +43,11 @@
     {"key": "coloradolegalservices", "name": "Colorado Legal Services", "town": "Denver", "field": "legal"}
   ],
   "workday": [
+    {"id": "bouldercity", "name": "City of Boulder", "host": "bouldercolorado.wd1.myworkdayjobs.com", "sites": ["External"], "town": "Boulder"},
+    {"id": "wholefoods", "name": "Whole Foods Market", "host": "wholefoods.wd5.myworkdayjobs.com", "sites": ["wholefoods"], "many": true},
+    {"id": "tjx", "name": "TJX (T.J. Maxx, Marshalls, HomeGoods)", "host": "tjx.wd1.myworkdayjobs.com", "sites": ["TJX_EXTERNAL"], "many": true},
+    {"id": "shakeshack", "name": "Shake Shack", "host": "shakeshack.wd5.myworkdayjobs.com", "sites": ["external"], "many": true},
+    {"id": "lifestance", "name": "LifeStance Health", "host": "lifestance.wd5.myworkdayjobs.com", "sites": ["Careers"], "many": true},
     {"id": "denver", "name": "City and County of Denver", "host": "denver.wd1.myworkdayjobs.com", "sites": ["CCD-denver-denvergov-CSC_Jobs-Civil_service_jobs-Police_Jobs-Fire_Jobs", "CCD-denver-department-of-safety"], "town": "Denver", "contact": {"phone": "720-913-5627", "email": "jobs@denvergov.org"}},
     {"id": "dhealth", "name": "Denver Health", "host": "denverhealth.wd1.myworkdayjobs.com", "sites": ["DHHA-Main", "DHHA-Nursing"], "town": "Denver"},
     {"id": "jeffco", "name": "Jefferson County", "host": "jefferson.wd5.myworkdayjobs.com", "sites": ["External"], "town": "Golden", "contact": {"phone": "303-271-8400", "email": "CareerTalent@jeffco.us"}},
@@ -102,6 +106,15 @@
     {"id": "or-mortenson", "name": "Mortenson", "host": "fa-esgu-saasfaprod1.fa.ocs.oraclecloud.com", "site": "CX_1", "where": 300000005237006}
   ],
   "greenhouse": [
+    {"key": "tpcengineeringholdingsllc", "name": "Trexon"},
+    {"key": "lush", "name": "Lush Handmade Cosmetics"},
+    {"key": "altaresourcetechnologiesinc", "name": "Alta Resource Technologies"},
+    {"key": "westernveterinarypartnersllc", "name": "Western Veterinary Partners"},
+    {"key": "sandstonecare", "name": "Sandstone Care"},
+    {"key": "electrasteel", "name": "Electra"},
+    {"key": "guidepostmontessori", "name": "Guidepost Montessori"},
+    {"key": "oraurpt", "name": "Orthopedic Rehabilitation Associates"},
+    {"key": "wellthy-care-network", "name": "Wellthy Care Network"},
     {"key": "guild", "name": "Guild", "field": "tech"},
     {"key": "checkr", "name": "Checkr", "field": "tech"},
     {"key": "gusto", "name": "Gusto", "field": "tech"},
@@ -123,6 +136,11 @@
     {"key": "anthropic", "name": "Anthropic", "field": "tech"}
   ],
   "lever": [
+    {"key": "cscgeneration-2", "name": "CSC Generation (Sur La Table, Backcountry)"},
+    {"key": "solidcore", "name": "Solidcore"},
+    {"key": "arcteryx.com", "name": "Arc’teryx"},
+    {"key": "travertine", "name": "Travertine"},
+    {"key": "lifeforce", "name": "Lifeforce"},
     {"key": "atomcomputing", "name": "Atom Computing", "field": "tech"},
     {"key": "enveda", "name": "Enveda", "field": "bio"},
     {"key": "jumpcloud", "name": "JumpCloud", "field": "tech"},
@@ -133,6 +151,9 @@
     {"key": "Ridwell", "name": "Ridwell"}
   ],
   "ashby": [
+    {"key": "nabihealth", "name": "Nabi"},
+    {"key": "halter", "name": "Halter"},
+    {"key": "industrious", "name": "Industrious"},
     {"key": "Crusoe", "name": "Crusoe", "field": "tech"},
     {"key": "blissway", "name": "Blissway", "field": "tech"},
     {"key": "thinkorbital", "name": "ThinkOrbital", "field": "space"},
@@ -142,7 +163,13 @@
     {"key": "ibotta", "name": "Ibotta", "field": "tech"},
     {"key": "branchlab", "name": "BranchLab"}
   ],
+  "waypoint": [
+    {"key": "hca", "name": "HCA Healthcare (HealthONE)", "system": "HCA Healthcare", "host": "careers.hcahealthcare.com"},
+    {"key": "uchealth", "name": "UCHealth", "system": "UCHealth", "host": "careers.uchealth.org"}
+  ],
   "published": [
+    {"key": "cuboulder", "name": "University of Colorado Boulder", "search": "https://jobs.colorado.edu/jobs/SearchJobs", "format": "campus", "town": "Boulder", "once": true},
+    {"key": "google", "name": "Google", "search": "https://www.google.com/about/careers/applications/jobs/results/?location=Boulder%2C%20CO%2C%20USA", "format": "google", "town": "Boulder", "once": true},
     {"key": "ball", "name": "Ball", "list": "https://jobs.ball.com/sitemap.xml"},
     {"key": "comcast", "name": "Comcast", "list": "https://jobs.comcast.com/sitemap.xml"},
     {"key": "spectrum", "name": "Spectrum", "list": "https://jobs.spectrum.com/sitemap.xml"},

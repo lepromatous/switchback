@@ -8,6 +8,9 @@ export default {
 
   // The main city. Pages say "around" and then this name. It must match the one in towns.js.
   city: 'Denver',
+  // Other cities in the site title and Workday searches. Shortcuts add one-tap searches on the home page.
+  featuredTowns: ['Boulder'],
+  townShortcuts: ['Denver', 'Boulder', 'Longmont'],
 
   // The state it's in. If your area crosses a state line, list both, main one first.
   states: [{ code: 'CO', name: 'Colorado' }],

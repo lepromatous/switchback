@@ -56,6 +56,7 @@ const guessDevice = () => {
 // Everything the pages share. `saved` is kept in the browser; the rest lasts until the page closes.
 export const app = {
   saved: readSaved(),
+  saveFailed: false,
 
   jobs: [], // today's list
   status: {}, // when it was collected, and from where
@@ -81,12 +82,17 @@ export const app = {
   confirmErase: 0,
 };
 
+// Some edits (like typing a résumé) save without redrawing the page.
+export const storageStatus = new EventTarget();
 export const save = () => {
+  const failed = app.saveFailed;
   try {
     localStorage.setItem(STORE, JSON.stringify(app.saved));
+    app.saveFailed = false;
   } catch {
-    // Full, or a private window.
+    app.saveFailed = true;
   }
+  if (failed !== app.saveFailed) storageStatus.dispatchEvent(new Event('change'));
 };
 
 export const emptyFilters = () => ({

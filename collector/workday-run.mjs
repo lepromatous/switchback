@@ -3,7 +3,8 @@
 // Workday counts requests from GitHub's shared computers together, so one run rarely reaches everyone. The order matters:
 //   1. List employers, starting with whoever has waited longest and the local ones (the city, the counties, the schools).
 //   2. Read postings, nearby ones first, taking one from each employer in turn.
-// Whatever is left when time runs out waits for the next run. An employer that says "too many" is left alone for a while.
+// Whatever is left when time runs out waits for the next run. An employer that says "too many" is left alone for a while,
+// and one whose site asks for a person is left alone until the next run.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { daysBetween, sleep, manners, UA } from './lib.mjs';
 import { planWorkday, readWorkday, finishWorkday, due } from './sources/workday.mjs';
@@ -153,7 +154,7 @@ export async function allWorkday({ employers, lastRead, oldBy, places, step, sto
   const listed = [...plans.values()].filter(p => p.todo).length;
   console.log(
     `Workday: listed ${listed} of ${employers.length} employers and read ${done} postings in ${polite.asked} requests; ` +
-      `${postings.length} left for later; "too many" ${polite.busy} times`,
+      `${postings.length} left for later; turned away ${polite.busy} times`,
   );
   for (const e of employers)
     await step(e.id, e.name, async () => {

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <!-- community head: written by "npm run page" from community/settings.js -->
 <title>Springfield Jobs: jobs around Springfield</title>
-<meta name="description" content="Jobs around Springfield, from custodians to nurses. Add your resume, pick jobs, and a free app fills out the applications. In English and Spanish.">
+<meta name="description" content="Find work in the Springfield area. Search by job, employer or town in English or Spanish. Save jobs for free without an account or résumé.">
 <link rel="canonical" href="https://example.org/">
 <meta property="og:title" content="Springfield Jobs: jobs around Springfield">
-<meta property="og:description" content="Add your resume, pick the jobs you like, and a free app fills out the forms. Free, in English and Spanish.">
+<meta property="og:description" content="Find work near you. Browse local and remote jobs, save your favorites and apply on your own terms. Free to search, no account or résumé needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://example.org/">
 <!-- end community head -->
@@ -20,8 +20,11 @@
 </head>
 <body>
 <noscript><p style="padding:20px">This site needs JavaScript. Este sitio necesita JavaScript.</p></noscript>
+<div class="site-head">
 <header class="top"><a class="logo" href="#home" id="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27h19L8 19.500l15-6.500-9-8"/></svg><span>Springfield Jobs</span></a>
 <nav id="nav" aria-label="Main"></nav><button id="lang" class="lang" data-a="lang">Español</button></header>
+<div id="save-warning" role="alert" hidden></div>
+</div>
 <section class="hero" id="hero">
 <!-- community picture: written by "npm run page" from community/picture.svg -->
 <svg class="scene" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -33,8 +36,9 @@
 <circle class="dot" cx="762" cy="314" r="8"/>
 </svg>
 <!-- end community picture -->
-<div class="wrap herotext"><h1 id="h1">Let AI apply for you</h1><p id="h2"></p><div id="cta"></div>
-<form id="find" role="search"><label class="sr" for="q" id="ql">Search</label><input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search"><button id="qgo">Search</button></form></div>
+<div class="wrap herotext"><h1 id="h1">Find work near you.</h1><p id="h2"></p><p class="tip" id="trust">Free to search. No account or résumé needed.</p>
+<form id="find" role="search"><label class="sr" for="q" id="ql">Search</label><input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search"><button id="qgo">Search</button></form>
+<p class="tip" id="fitlink"><a href="#history">See jobs that fit my resume</a></p></div>
 </section>
 <main id="main" tabindex="-1"><div class="wrap"><p class="loading">Loading jobs… Cargando trabajos…</p></div></main>
 <div id="bar" role="status" hidden></div>

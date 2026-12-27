@@ -81,14 +81,27 @@ const exchange = employer =>
 //   short: a shorter name for that row of links
 //   hospitalWords: true swaps everyday words for the ones hospitals use ("janitor" becomes "environmental services")
 export const SITES = [
+  { name: 'City of Longmont', local: 'Longmont', url: 'https://longmontcolorado.gov/careers/' },
+  { name: 'St. Vrain Valley Schools', local: 'Longmont', url: 'https://jobs.svvsd.org/' },
+  { name: 'Downtown Boulder', local: 'Boulder', url: 'https://boulderdowntown.com/business/job-board' },
+  { name: 'Boulder Chamber', local: 'Boulder', url: 'https://business.boulderchamber.com/jobs' },
+  { name: 'Boulder Valley School District', local: 'Boulder', url: 'https://www.bvsd.org/careers' },
+  { name: 'Boulder Community Health', local: 'Boulder', url: 'https://pm.healthcaresource.com/CS/bch/' },
+  { name: 'City of Boulder', local: 'Boulder', url: 'https://bouldercolorado.wd1.myworkdayjobs.com/External' },
   { name: 'National Labor Exchange', es: 'Bolsa nacional de trabajo', url: exchange() },
   {
     name: 'Colorado state job board',
     es: 'Bolsa de trabajo estatal',
     url: 'https://jobs.connectingcolorado.gov/careerhub/explore/jobs?query={words}',
   },
-  { name: 'UCHealth', url: exchange('uchealth'), health: true, hospitalWords: true },
-  { name: 'HCA HealthONE', url: exchange('hca-healthcare'), health: true, hospitalWords: true },
+  { name: 'UCHealth', match: /\buc\s*health\b/i, url: exchange('uchealth'), health: true, hospitalWords: true },
+  {
+    name: 'HCA Healthcare (HealthONE)',
+    match: /\b(?:hca(?:\s+health\s*care|\s+healthone)?|healthone)\b(?:\s*\(healthone\))?/i,
+    url: exchange('hca-healthcare'),
+    health: true,
+    hospitalWords: true,
+  },
   {
     name: 'Children’s Hospital Colorado',
     short: 'Children’s',

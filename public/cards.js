@@ -89,7 +89,7 @@ export const whereSwitch = (on, all, near, home) =>
       .join('')}
   </div>`;
 
-// ---- Applying to several jobs with the person's own AI helper
+// Jobs saved to My list
 export const picked = () =>
   Object.entries(app.saved.jobs)
     .filter(([, x]) => x.pick)
@@ -99,7 +99,7 @@ export const picked = () =>
 export const pickButton = (j, big) => {
   const on = !!app.saved.jobs[j.id]?.pick;
   return /* HTML */ `<button
-    class="${big ? 'btn gold ' : ''}forme"
+    class="${big ? 'btn line ' : ''}forme"
     data-a="pick"
     data-id="${esc(j.id)}"
     aria-pressed="${on}"

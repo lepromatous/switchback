@@ -101,3 +101,22 @@ test('filters in use', () => {
     'soon',
   ]);
 });
+test('equally good results take turns by employer, dated or not', async () => {
+  const { arrange, dateJobs } = await import('../public/filters.js');
+  const jobs = [
+    ...[1, 2, 3].map(n => ({ id: 'a' + n, emp: 'A', src: 'a', posted: '2026-12-2' + n, first: '2026-12-24' })),
+    ...[1, 2].map(n => ({ id: 'h' + n, emp: 'H', src: 'h', posted: null, first: '2026-12-26' })),
+    { id: 'h3', emp: 'H', src: 'h', posted: null, first: '2026-12-28' },
+    { id: 'z', emp: 'Z', src: 'z', posted: '2026-12-01', first: '2026-12-24' },
+  ];
+  dateJobs(jobs);
+  const ids = (sort, more) => arrange(jobs, sort, more).map(j => j.id);
+  assert.deepEqual(ids('new').slice(0, 4), ['h3', 'a3', 'a2', 'a1'], 'a new arrival counts as new; the first batch doesn’t');
+  assert.deepEqual(
+    ids('mix')
+      .slice(0, 3)
+      .map(x => x[0]),
+    ['h', 'a', 'z'],
+  );
+  assert.equal(ids('best', { score: j => (j.id === 'z' ? 9 : 1) })[0], 'z', 'a better match still comes first');
+});

@@ -3,6 +3,7 @@ import { fillAll } from './words.js';
 import { actions } from './actions.js';
 import { batches } from './apply.js';
 import { picked } from './cards.js';
+import { dateJobs } from './filters.js';
 import { plain, wordsIn } from './find.js';
 import { byId, esc, openFolds, section, t, toast } from './format.js';
 import { HELPERS } from './helpers.js';
@@ -192,6 +193,7 @@ export async function loadJobs() {
       one.set(k, j);
       return true;
     });
+    dateJobs(app.jobs);
     app.vocabulary = wordsIn(app.jobs);
     app.names = [...new Set([...app.jobs.map(j => plain(j.emp)), ...Object.keys(PLACES).map(plain)])];
     if (!keepForm()) show();

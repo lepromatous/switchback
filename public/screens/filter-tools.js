@@ -5,9 +5,9 @@ import { esc, number, t } from '../format.js';
 import { TOWNS as PLACES } from '../places.js';
 import { app } from '../state.js';
 
-// "Best match" means nothing without a search or a resume, so then it's the newest.
+// "Best match" means nothing without a search or a resume, so then employers take turns.
 const hasBest = filters => filters === app.fitFilters || !!filters.q;
-export const sortNow = filters => (filters.sort === 'best' && !hasBest(filters) ? 'new' : filters.sort);
+export const sortNow = filters => (filters.sort === 'best' && !hasBest(filters) ? 'mix' : filters.sort);
 
 /** "55 jobs", and a note when a filter leaves out postings that don't say. */
 export const howMany = (n, filters, more = '') => {
@@ -128,7 +128,7 @@ export const filterBox = (filters, results, shown) => {
 /** Sort and Filters, always in view above the results, then a button to take off each filter in use. */
 export const toolRow = filters => {
   const used = inUse(filters);
-  const sorts = ['best', 'new', 'pay', 'close', 'near'].filter(x => x !== 'best' || hasBest(filters));
+  const sorts = [hasBest(filters) ? 'best' : 'mix', 'new', 'pay', 'close', 'near'];
   return /* HTML */ `<div class="tools" id="tools">
       <button class="chip" data-a="filters" aria-expanded="${filters.open}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4" /></svg

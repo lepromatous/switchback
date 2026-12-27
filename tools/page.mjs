@@ -4,24 +4,27 @@ import settings from '../public/community/settings.js';
 import { load, save, exists, PLACE } from './files.mjs';
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const title = `${settings.name}: jobs around ${settings.city}`;
-const long = `Jobs around ${settings.city}, from custodians to nurses. Add your resume, pick jobs, and a free app fills out the applications. In English and Spanish.`;
-const short =
-  'Add your resume, pick the jobs you like, and a free app fills out the forms. Free, in English and Spanish.';
+const area = [settings.city, ...(settings.featuredTowns ?? [])].join('/');
+const title = settings.featuredTowns?.length
+  ? `${settings.name} · ${area} Area Jobs`
+  : `${settings.name}: jobs around ${settings.city}`;
+const long = `Find work in the ${area} area. Search by job, employer or town in English or Spanish. Save jobs for free without an account or résumé.`;
+const short = 'Find work near you. Browse local and remote jobs, save your favorites and apply on your own terms. Free to search, no account or résumé needed.';
 
 const head = [
   `<title>${esc(title)}</title>`,
   `<meta name="description" content="${esc(long)}">`,
   `<link rel="canonical" href="${esc(settings.address)}">`,
   `<meta property="og:title" content="${esc(title)}">`,
-  `<meta property="og:description" content="${short}">`,
+  `<meta property="og:description" content="${esc(short)}">`,
   '<meta property="og:type" content="website">',
   `<meta property="og:url" content="${esc(settings.address)}">`,
 ];
 // A picture for link previews, 1200 by 630, is optional.
 if (exists(`${PLACE}share.png`))
   head.push(
-    `<meta property="og:image" content="${esc(settings.address)}community/share.png">`,
+    `<meta property="og:image" content="${esc(settings.address)}community/share.png?v=2">`,
+    `<meta property="og:image:alt" content="${esc(settings.name)} · Find work near you. ${esc(area)} Area Jobs">`,
     '<meta name="twitter:card" content="summary_large_image">',
   );
 

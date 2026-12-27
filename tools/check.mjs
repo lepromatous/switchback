@@ -95,7 +95,7 @@ if (help) {
 }
 
 if (employers) {
-  const systems = ['governmentjobs', 'workday', 'oracle', 'bamboohr', 'greenhouse', 'lever', 'ashby', 'published'];
+  const systems = ['governmentjobs', 'workday', 'oracle', 'bamboohr', 'greenhouse', 'lever', 'ashby', 'published', 'waypoint'];
   const all = systems.flatMap(system => employers[system] ?? []);
   for (const name of Object.keys(employers))
     say(
@@ -123,6 +123,12 @@ if (employers) {
       `employers.json: ${e.name ?? e.id ?? 'one entry'} needs an id, a name and a host.`,
     );
 }
+for (const e of employers?.waypoint ?? [])
+  say(
+    e.key && e.name && e.system && /^[a-z0-9.-]+$/i.test(e.host ?? ''),
+    wrong,
+    `employers.json: "${e.name ?? e.key ?? 'one entry'}" needs a key, a name, a Waypoint system and a careers host.`,
+  );
 for (const e of employers?.published ?? [])
   say(
     e.key && e.name && isLink(e.list ?? e.search),

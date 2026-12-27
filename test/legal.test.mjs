@@ -48,7 +48,7 @@ test('federal courts: reads page after page and stops at the end', async () => {
   asked.length = 0;
   await courts(jobs, { wait: 0, ask });
   assert.ok(!asked.some(u => /openings/.test(u)), 'a job’s own page is read only once');
-  await assert.rejects(courts([], { wait: 0, ask: async () => '<p>new design</p>' }), /table has changed/);
+  await assert.rejects(courts([], { wait: 0, ask: async () => '<p>new design</p>' }), e => e.later && /empty or has changed/.test(e.message));
 });
 
 test('BambooHR: nearby jobs only, internal ones left out', async () => {

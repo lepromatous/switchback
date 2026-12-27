@@ -6,6 +6,16 @@ import { peopleOpen } from '../people/state.js';
 import { gap } from '../score.js';
 import { app } from '../state.js';
 
+export const backupControls = () => /* HTML */ `
+  <p>${esc(t('saveLimits'))}</p>
+  <p>${esc(t('saveTransfer'))}</p>
+  <div class="row">
+    <button class="btn line" data-a="backup">${esc(t('dataSave'))}</button>
+    <label class="btn line" for="restore">${esc(t('dataOpen'))}</label>
+    <input class="sr" type="file" id="restore" accept="application/json,.json" />
+  </div>
+`;
+
 export const plainClimb = () => ({
   start: 0,
   marks: [
@@ -167,13 +177,12 @@ export function progressScreen() {
     ) +
     section(
       /* HTML */ `<h2>${esc(t('dataT'))}</h2>
-        <p class="lead">${esc(t('data2'))}</p>
+        ${app.saveFailed ? '' : `<p class="lead">${esc(t('data2'))}</p>`}
+        ${backupControls()}
         ${peopleOpen() ? /* HTML */ `<p class="lead">${esc(t('pp_data'))}</p>` : ''}
         <p class="lead">${esc(t('shared'))}</p>
         <div class="row">
-          <button class="btn line" data-a="backup">${esc(t('dataSave'))}</button
-          ><label class="btn line" for="restore">${esc(t('dataOpen'))}</label
-          ><input class="sr" type="file" id="restore" accept="application/json,.json" /><button
+          <button
             class="btn red"
             data-a="wipe"
           >

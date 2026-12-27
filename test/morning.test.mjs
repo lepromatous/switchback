@@ -26,6 +26,7 @@ test('two mornings, one with sources down', { timeout: 120000 }, () => {
   E.oracle = [];
   E.bamboohr = [];
   E.published = [];
+  E.waypoint = []; // The two-day hospital feed and outage fixture lives in hospitals.test.mjs.
   E.federalCourts = false;
   E.greenhouse = [{ key: 'umojabiopharma', name: 'Umoja Biopharma' }];
   E.lever = [{ key: 'fetchpackage', name: 'Fetch' }];

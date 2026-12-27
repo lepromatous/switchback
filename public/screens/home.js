@@ -1,9 +1,10 @@
 // The front page, and the jobs that fit someone's resume.
-import { jobCards, kindNames, picked, whereSwitch } from '../cards.js';
+import { jobCards, kindNames, whereSwitch } from '../cards.js';
 import { inKind, inUse, narrow, order } from '../filters.js';
 import { fit, know } from '../fit.js';
 import { esc, formatDate, langIndex, number, section, t } from '../format.js';
 import { remote } from '../places.js';
+import settings from '../community/settings.js';
 import { gap } from '../score.js';
 import { filterBox, howMany, sortNow, toolRow } from './filter-tools.js';
 import { hasResume, resumeCard } from './resume.js';
@@ -79,12 +80,13 @@ export const browseSection = () => {
   const c = kindNames()
     .map(k => [k, app.jobs.filter(j => inKind(j, k)).length])
     .filter(x => x[1]);
+  const towns = (settings.townShortcuts ?? []).map(name => [name, app.jobs.filter(j => j.town === name).length]);
   const top = app.allKinds ? c : c.slice(0, 10);
-  const a = (go, w, x) => /* HTML */ `<a href="#jobs" data-a="go" data-go="${go}">${esc(w)} <i>${number(x)}</i></a>`;
+  const a = (go, w, x) => /* HTML */ `<a href="#jobs" data-a="go" data-go="${esc(go)}">${esc(w)} <i>${number(x)}</i></a>`;
   return section(
     /* HTML */ `<h2>${esc(t('kinds'))}</h2>
       <div class="kinds">
-        ${a('all', t('all'), app.jobs.length)}${a('home', t('fw_home'), app.jobs.filter(remote).length)}${top.map(([k, x]) => a('k:' + k, t('k_' + k), x)).join('')}<button
+        ${a('all', t('all'), app.jobs.length)}${a('home', t('fw_home'), app.jobs.filter(remote).length)}${towns.map(([name, n]) => a('town:' + name, name, n)).join('')}${top.map(([k, x]) => a('k:' + k, t('k_' + k), x)).join('')}<button
           class="chip more"
           data-a="kinds"
           aria-expanded="${app.allKinds}"
@@ -104,13 +106,6 @@ export function homeScreen() {
     browseSection()
   );
 }
-
-export const heroButtons = () => {
-  const k = picked().length;
-  return /* HTML */ ` <div class="row">
-    ${k ? /* HTML */ `<a class="btn gold" href="#apply">${esc(k === 1 ? t('he_go1') : t('he_go', { n: number(k) }))}</a>` : hasResume() ? '' : /* HTML */ `<button class="btn gold" data-a="upload">${esc(t('he_up'))}</button><a class="btn line" href="#history">${esc(t('he_no'))}</a>`}
-  </div>`;
-};
 
 export const matchedEmployers = () =>
   matches()

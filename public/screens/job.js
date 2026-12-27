@@ -109,6 +109,14 @@ export function tailorPrompt(j) {
   return `You are helping me tailor my resume for one real job. Follow these rules exactly.\n1. Use only facts from MY HISTORY. Never add a job, employer, number, skill, license or date that isn't there.\n2. If the job asks for something I haven't shown, list it at the end under "Ask me about" instead of putting it in the resume.\n3. Put what matters most for this job first, use the job's own words where they are true for me, and start each line with a plain verb.\n4. One page, no tables or columns. Leave out my age and graduation years.\n\nTHE JOB\n${j.title}, ${j.emp}, ${j.town}\n${j.url}\n${j.sum}\n(Paste the full posting from the link here.)\n\nMY HISTORY\n${myHistory()}`;
 }
 
+// When an employer's list couldn't be reached for a few days, its jobs stay up with the day they were last seen.
+const oldNews = j => {
+  const from = app.status.sources?.find(x => x.src === j.src);
+  return from?.problem && from.day && gap(from.day, app.today) > 1
+    ? /* HTML */ `<p class="note">${esc(t('lastSeen', { d: formatDate(from.day) }))}</p>`
+    : '';
+};
+
 export function jobScreen(id) {
   const j =
     app.jobs.find(x => slug(x.id) === id) ??
@@ -196,14 +204,14 @@ export function jobScreen(id) {
   const write = /* HTML */ `<h3>${esc(t(k.applied ? 'followT' : 'noteT'))}</h3>
     ${copyBox('note', k.applied ? followUpNote(j) : applicationNote(j))}${
       DESK_KINDS.includes(j.cat)
-        ? /* HTML */ `<h3>${esc(t('packT'))}</h3>
+        ? /* HTML */ `<details class="see"><summary>${esc(t('packT'))}</summary>
             <p>${esc(t('pack2'))}</p>
             <div class="row">
               <button class="btn line" data-a="pack" data-id="${esc(j.id)}">${esc(t('packCopy'))}</button>
             </div>
             <label for="draft" style="margin-top:16px">${esc(t('packPaste'))}</label><textarea id="draft"></textarea>
             <div class="row"><button class="btn line" data-a="check">${esc(t('packCheck'))}</button></div>
-            <div id="checked">${app.checkResult}</div>`
+            <div id="checked">${app.checkResult}</div></details>`
         : ''
     }`;
   const center = w
@@ -235,11 +243,11 @@ export function jobScreen(id) {
     </p>
     ${k.applied ? /* HTML */ `<p class="note"><b>${esc(t('ta_done', { d: formatDate(k.applied) }))}</b></p>` : ''}
     <div class="go2">
-      ${k.applied ? '' : pickButton(j, true)}<a class="btn line" href="${webLink(j.url)}" target="_blank" rel="noopener"
-        >${esc(j.via ? t('goVia', { x: j.via }) : t('apply'))}</a
-      >
+      <a class="btn gold" href="${webLink(j.url)}" target="_blank" rel="noopener"
+        >${esc(j.via ? t('goVia', { x: j.via }) : t('apply'))}</a>
+      ${k.applied ? '' : pickButton(j, true)}
     </div>
-    ${j.via ? /* HTML */ `<p class="small" style="margin-top:12px">${esc(t(j.via === 'Himalayas' ? 'viaH' : 'viaJ'))}</p>` : ''}${c.phone || c.email ? /* HTML */ `<p class="ques">${esc(t('quest'))} ${[c.phone && /* HTML */ `<a href="tel:${esc(c.phone.replace(/\D/g, ''))}">${esc(c.phone)}</a>`, c.email && /* HTML */ `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`].filter(Boolean).join(', ')}</p>` : ''}
+    ${oldNews(j)}${j.via ? /* HTML */ `<p class="small" style="margin-top:12px">${esc(t(j.via === 'Himalayas' ? 'viaH' : 'viaJ'))}</p>` : ''}${c.phone || c.email ? /* HTML */ `<p class="ques">${esc(t('quest'))} ${[c.phone && /* HTML */ `<a href="tel:${esc(c.phone.replace(/\D/g, ''))}">${esc(c.phone)}</a>`, c.email && /* HTML */ `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`].filter(Boolean).join(', ')}</p>` : ''}
     ${helpersForJob(j)}${r.level === 'ask' ? /* HTML */ `<p class="note"><b>${esc(t('r_ask'))}.</b> ${esc(r.ask.map(x => t('a_' + x).replace(/\.$/, '')).join('. '))}.</p>` : ''}
     <section>
       <h2>${esc(t('aboutJob'))}</h2>

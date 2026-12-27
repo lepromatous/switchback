@@ -34,7 +34,13 @@ export const actions = {
       delete x.state;
       delete x.why;
       if (x.auto && !Object.keys(FEET).some(k => k !== 'saved' && x[k])) delete app.saved.jobs[d.id];
-    } else addToList(d.id);
+    } else {
+      const isFirst = !picked().length;
+      addToList(d.id);
+      save();
+      if (isFirst && !app.saveFailed) toast(t('saveTip'), 7000);
+      return;
+    }
     save();
   },
   where(d) {
@@ -167,7 +173,10 @@ export const actions = {
     app.shown = 25;
     const g = d.go;
     byId('q').value = '';
-    if (g === 'home') app.filters.where = 'home';
+    if (g.startsWith('town:')) {
+      app.filters.q = app.filters.town = g.slice(5);
+      byId('q').value = app.filters.q;
+    } else if (g === 'home') app.filters.where = 'home';
     else if (g.startsWith('k:')) app.filters.kind = g.slice(2);
     return 'link';
   },
@@ -288,6 +297,7 @@ export const actions = {
     app.fitFilters = emptyFilters();
     try {
       localStorage.removeItem(STORE);
+      app.saveFailed = false;
     } catch {
       /* nothing stored */
     }

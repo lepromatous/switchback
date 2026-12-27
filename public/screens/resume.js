@@ -305,7 +305,7 @@ export async function readUploadedResume(f) {
   if (list && app.screen === 'home') byId('toast').classList.remove('on');
   else toast(list === 1 ? t('cv_n1') : list ? t('cv_n', { n: number(list) }) : t('ap_read'), 3500);
   app.matchesShown = 6;
-  if (!['home', 'apply', 'history'].includes(app.screen)) {
+  if (!['home', 'assistant', 'history'].includes(app.screen)) {
     location.hash = '#home';
     return;
   }

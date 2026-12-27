@@ -85,7 +85,8 @@ export async function courts(old, { stop = Infinity, wait = 1000, ask = get } = 
     if (rows.size === before) break; // past the last page
     await sleep(wait);
   }
-  if (!rows.size) throw new Error('the table has changed: no jobs read');
+  // Their search is sometimes empty for everyone for days (December 2026), so what we had stays up for a while.
+  if (!rows.size) throw Object.assign(new Error('their table is empty or has changed: no jobs read'), { later: true });
   const jobs = [];
   for (const row of rows.values()) {
     const job = fromCourtRow(row);

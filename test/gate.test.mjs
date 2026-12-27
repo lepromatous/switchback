@@ -63,3 +63,12 @@ test('a Denver posting whose page has not been read yet is still listed, from it
     ],
   );
 });
+test('a site that asks for a person is tried once and left alone for the rest of the run', async () => {
+  const g = manners({ gap: 0, hostGap: 0, ...clock() });
+  let asked = 0;
+  const check = async () => (asked++, R(429, { 'cf-mitigated': 'challenge' }));
+  await a.rejects(g.get('https://a.co/1', check), e => e.later && /asks for a person/.test(e.message));
+  a.equal(g.free('https://a.co/2'), Infinity);
+  await a.rejects(g.get('https://a.co/2', check), /left alone/);
+  a.equal(asked, 1);
+});

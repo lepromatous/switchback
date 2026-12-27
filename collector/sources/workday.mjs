@@ -112,7 +112,9 @@ async function searchWorkday(emp, site, ask, robots) {
   const url = `https://${emp.host}/wday/cxs/${tenant}/${site}/jobs`;
   const found = new Map();
   if (!robotsAllows(robots, new URL(url).pathname)) return found;
-  for (const searchText of [settings.city, ...settings.states.map(s => s.name)]) {
+  // A statewide search stops at 120 results, so smaller cities need their own search too.
+  const terms = [settings.city, ...settings.states.map(s => s.name), ...(settings.featuredTowns ?? [])];
+  for (const searchText of new Set(terms)) {
     let total = 0;
     for (let offset = 0; offset < 120; offset += 20) {
       const r = await ask(url, { appliedFacets: {}, limit: 20, offset, searchText });

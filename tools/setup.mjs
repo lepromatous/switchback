@@ -146,6 +146,8 @@ save(
     .replace(/name: 'Switchback'/, () => `name: ${quote(name)}`)
     .replace(/address: '[^']*'/, () => `address: '${address}'`)
     .replace(/city: '[^']*'/, () => `city: ${quote(middle.name)}`)
+    .replace(/townShortcuts: \[.*\]/, 'townShortcuts: []')
+    .replace(/featuredTowns: \[.*\]/, 'featuredTowns: []')
     .replace(/states: \[.*\]/, () => `states: [${stateList}]`)
     .replace(/timeZone: '[^']*'/, () => `timeZone: '${timeZone}'`)
     .replace(/mailFrom: '[^']*'/, "mailFrom: ''")

@@ -4,40 +4,56 @@ import settings from './community/settings.js';
 import { byId, esc, formatDate, number, openFolds, t } from './format.js';
 import { isPeopleScreen, peopleScreen } from './people/pages.js';
 import { leavePeople, peopleOpen, waitingCount } from './people/state.js';
-import { heroButtons, homeScreen, matches } from './screens/home.js';
-import { helpScreen, privacyScreen } from './screens/info.js';
+import { homeScreen, matches } from './screens/home.js';
+import { applyingScreen, helpScreen, privacyScreen } from './screens/info.js';
 import { jobScreen } from './screens/job.js';
 import { QUESTIONS, listBar, listScreen } from './screens/my-list.js';
 import { progressScreen } from './screens/progress.js';
 import { hasResume, resumeScreen } from './screens/resume.js';
 import { searchScreen } from './screens/search.js';
-import { app } from './state.js';
+import { app, storageStatus } from './state.js';
 
 export const ICONS = {
   people:
     'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500',
   home: 'M4 8h16v12H4zM9 8V5h6v3M4 13h16',
-  apply: 'M21 3 3 10l7 3 3 7zM21 3 10 13',
+  apply: 'M5 4h14v17l-7-4-7 4z',
+  applying: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17v.1',
   climb: 'M3 20 12 5l9 15zM9 20l5-4-4-3 3-3',
   history: 'M6 3h9l4 4v14H6zM9 11h7M9 15h7',
   help: 'M4 21V8l8-5 8 5v13M9 21v-6h6v6',
 };
 
+function drawSaveStatus() {
+  const warning = byId('save-warning');
+  warning.hidden = !app.saveFailed;
+  if (app.saveFailed) {
+    warning.innerHTML = /* HTML */ `${esc(t('saveError'))} <button data-a="backup">${esc(t('dataSave'))}</button>`;
+  }
+}
+
+storageStatus.addEventListener('change', () => {
+  drawSaveStatus();
+  listBar(app.screen);
+});
+
 export function drawFrame(v) {
   document.documentElement.lang = app.saved.lang;
   byId('lang').textContent = t('lang');
   byId('lang').lang = app.saved.lang === 'es' ? 'en' : 'es';
-  byId('nav').innerHTML = [['home', 'n_jobs'], ['apply', 'n_apply'], ...(peopleOpen() ? [['people', 'n_ppl']] : [])]
+  byId('nav').setAttribute('aria-label', t('n_main'));
+  byId('nav').innerHTML = [['home', 'n_jobs'], ['apply', 'n_apply'], ['applying', 'n_applying'], ...(peopleOpen() ? [['people', 'n_ppl']] : [])]
     .map(
       ([k, l]) =>
         /* HTML */ `<a
-          href="#${k}"
-          ${v === k || (k === 'home' && ['jobs', 'job'].includes(v)) || (k === 'apply' && ['climb', 'history'].includes(v)) ? ' aria-current="page"' : ''}
+          href="#${k}" ${k === 'applying' ? `aria-label="${esc(t(l))}"` : ''}
+          ${v === k || (k === 'home' && ['jobs', 'job'].includes(v)) || (k === 'apply' && v === 'climb') || (k === 'applying' && ['history', 'help', 'assistant'].includes(v)) ? ' aria-current="page"' : ''}
           ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}" /></svg
-          >${esc(t(l))}${k === 'apply' && picked().length ? /* HTML */ `<b class="num1">${number(picked().length)}</b>` : ''}${k === 'people' && waitingCount() ? /* HTML */ `<b class="num1">${number(waitingCount())}</b>` : ''}</a
+          >${k === 'applying' ? `<span class="full-label">${esc(t(l))}</span><span class="short-label">${esc(t('n_short'))}</span>` : esc(t(l))}${k === 'apply' && picked().length ? /* HTML */ `<b class="num1">${number(picked().length)}</b>` : ''}${k === 'people' && waitingCount() ? /* HTML */ `<b class="num1">${number(waitingCount())}</b>` : ''}</a
         >`,
     )
     .join('');
+  drawSaveStatus();
   listBar(v);
   const got = v === 'home' && app.jobs.length && hasResume() ? matches().list.length : 0;
   byId('hero').hidden = !['home', 'jobs'].includes(v);
@@ -45,13 +61,17 @@ export function drawFrame(v) {
   byId('hero').classList.toggle('bare', v === 'jobs');
   byId('h1').textContent = got ? (got === 1 ? t('fi_h1') : t('fi_h', { n: number(got) })) : t('he_T');
   byId('h2').textContent = got ? t('ho_2') : app.jobs.length ? t('he_1', { n: number(app.jobs.length) }) : '';
-  byId('cta').innerHTML = v === 'home' ? heroButtons() : '';
+  byId('trust').textContent = t('trust');
+  byId('trust').hidden = !!got;
+  byId('fitlink').hidden = hasResume();
+  byId('fitlink').innerHTML = /* HTML */ `<a href="#history">${esc(t('fitLink'))}</a>`;
   byId('q').placeholder = t('search');
   byId('ql').textContent = byId('qgo').textContent = t('searchGo');
   byId('foot').innerHTML = /* HTML */ `<div class="wrap">
     <p>${esc(t('about2'))}</p>
     <p class="links">
       ${[
+        ['applying', 'n_applying'],
         ['history', 'n_hist'],
         ['climb', 'pr_T'],
         ['help', 'helpT'],
@@ -92,7 +112,7 @@ export function show(top) {
       : 'people'
     : v.startsWith('job-')
       ? 'job'
-      : ['jobs', 'climb', 'history', 'help', 'apply', 'privacy'].includes(v)
+      : ['jobs', 'climb', 'history', 'help', 'apply', 'applying', 'assistant', 'privacy'].includes(v)
         ? v
         : 'home';
   if (v !== app.screen) {
@@ -101,7 +121,7 @@ export function show(top) {
     leavePeople(v);
     app.checkResult = app.listMessage = '';
     app.resumeOpen = false;
-    if (v === 'apply') app.question = app.saved.asked ? QUESTIONS.length : 0;
+    if (v === 'assistant') app.question = app.saved.asked ? QUESTIONS.length : 0;
   }
   app.matchCache = null;
   drawFrame(view);
@@ -117,6 +137,8 @@ export function show(top) {
             history: resumeScreen,
             help: helpScreen,
             apply: listScreen,
+            applying: applyingScreen,
+            assistant: () => listScreen(true),
             privacy: privacyScreen,
           }[view]();
   const head = v === 'home' ? '' : mainArea.querySelector('h1, h2')?.textContent;

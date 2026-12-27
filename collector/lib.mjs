@@ -113,10 +113,12 @@ export function manners({
       const r = await fetchOnce(url);
       if (r.status !== 429 && r.status !== 503) return r;
       busy++;
-      h.no++;
+      // A "prove you're a person" check isn't ours to pass, and asking again won't change it. Try once more next run.
+      const check = r.headers?.get?.('cf-mitigated') === 'challenge';
+      h.no = check ? most : h.no + 1;
       const ask = +(r.headers?.get?.('retry-after') ?? 0) * 1000;
       h.at = now() + Math.max(ask, rest);
-      if (h.no === 1 || h.no === most)
+      if (!check && (h.no === 1 || h.no === most))
         log(
           `${r.status} from ${new URL(url).host} (answer ${h.no}, server ${r.headers?.get?.('server') ?? '?'}, retry-after ${ask / 1000 || 'none'}): ${String(
             (await r.text?.().catch(() => '')) ?? '',
@@ -125,7 +127,10 @@ export function manners({
             .trim()
             .slice(0, 120)}`,
         );
-      throw Object.assign(new Error(`too busy (${r.status})`), { status: r.status, later: true });
+      throw Object.assign(new Error(check ? 'asks for a person' : `too busy (${r.status})`), {
+        status: r.status,
+        later: true,
+      });
     },
   };
 }

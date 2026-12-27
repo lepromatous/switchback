@@ -59,13 +59,42 @@ export function narrow(jobs, filters, today) {
   };
 }
 
+// Some feeds don't say when a job was posted. `since` is the day we first saw it, set by dateJobs() below.
+const dayOf = job => job.posted ?? job.since;
+
+/** Gives undated jobs the day they first appeared here, except those that were already open when we found their source. */
+export function dateJobs(jobs) {
+  const began = {};
+  for (const { src, first } of jobs) if (first && !(began[src] <= first)) began[src] = first;
+  for (const job of jobs) if (!job.posted && job.first > began[job.src]) job.since = job.first;
+}
+
+/**
+ * Puts results in order. In "best" and "mix", equally good results take turns by employer, so one with hundreds of
+ * jobs, or one that doesn't give dates, neither fills the first page nor disappears behind the others.
+ */
+export function arrange(jobs, sort, options = {}) {
+  const list = [...jobs].sort(order(sort, options));
+  if (sort !== 'best' && sort !== 'mix') return list;
+  const score = sort === 'best' ? (options.score ?? (() => 0)) : () => 0;
+  const counts = new Map();
+  const turns = new Map();
+  for (const job of list) {
+    const key = `${score(job)}|${job.via ?? job.emp}`;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+    turns.set(job, counts.get(key));
+  }
+  return list.sort((a, b) => score(b) - score(a) || turns.get(a) - turns.get(b)); // equal ones keep their order
+}
+
 /** A comparison for Array.sort. `score` says how well each job matches the search. Jobs that don't say come last. */
 export function order(sort, { town, score = () => 0 } = {}) {
   const newest = (a, b) =>
-    (b.posted ?? '').localeCompare(a.posted ?? '') || !!b.pay - !!a.pay || !!b.closes - !!a.closes;
+    (dayOf(b) ?? '').localeCompare(dayOf(a) ?? '') || !!b.pay - !!a.pay || !!b.closes - !!a.closes;
   const far = job => (TOWNS[town] && TOWNS[job.town] ? miles(TOWNS[town], TOWNS[job.town]) : 9999);
   const first = {
     best: (a, b) => score(b) - score(a),
+    mix: () => 0,
     new: () => 0,
     pay: (a, b) => (hourly(b.pay) ?? 0) - (hourly(a.pay) ?? 0),
     close: (a, b) => (a.closes ?? '9').localeCompare(b.closes ?? '9'),

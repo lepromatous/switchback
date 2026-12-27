@@ -1,22 +1,23 @@
-// "My list": the steps for handing chosen jobs to an AI app. The site itself never applies to anything.
-import { SITES } from '../community/help.js';
+// My list opens postings directly. The optional assistant is a separate route under Help applying.
 import { BATCH, batches, order, packet, worth } from '../apply.js';
 import { deadline, picked, placeOf } from '../cards.js';
-import { byId, chosenHelper, esc, langIndex, number, section, slug, t, webLink } from '../format.js';
+import { byId, chosenHelper, esc, fold, langIndex, number, section, slug, t, webLink } from '../format.js';
 import { HELPERS } from '../helpers.js';
 import { cityState } from '../places.js';
 import { showFromTop } from '../router.js';
 import { builtResumeText, hasBuiltResume, hasResume, myResumeText, resumeFileName } from './resume.js';
+import { otherHospitals } from './search.js';
 import { app, save } from '../state.js';
+import { backupControls } from './progress.js';
 
 export const listBar = v => {
   const k = picked().length;
   const b = byId('bar');
-  b.hidden = !k || v === 'apply';
+  b.hidden = !k || ['apply', 'applying', 'assistant'].includes(v);
   b.innerHTML = b.hidden
     ? ''
     : /* HTML */ `<div class="wrap">
-        <p><b>${esc(k === 1 ? t('ap_bar1') : t('ap_bar', { n: number(k) }))}</b><br />${esc(t('ap_bar2'))}</p>
+        <p><b>${esc(k === 1 ? t('ap_bar1') : t('ap_bar', { n: number(k) }))}</b><br />${esc(t(app.saveFailed ? 'tabOnly' : 'ap_bar2'))}</p>
         <a class="btn gold" href="#apply">${esc(t('ap_go'))}</a>
       </div>`;
 };
@@ -44,8 +45,8 @@ export const aboutHelpers = open =>
     </ul>
   </details>`;
 
-// Hospitals this site can't collect from. The person's own AI app can still look there for them.
-const lookToo = () => SITES.filter(x => x.health);
+// Additional hospital searches, only when requested in the assistant.
+const lookToo = () => otherHospitals();
 const near = () => cityState(app.saved.me.town);
 
 export const instructionsFor = (list, last = true) =>
@@ -90,7 +91,7 @@ export const applySteps = () => [
   'done',
 ];
 
-export function listScreen() {
+export function listScreen(assisted = false) {
   const list = order(picked());
   const saved = Object.entries(app.saved.jobs).filter(
     ([id, x]) => x.saved && !x.pick && !x.applied && !x.no && app.jobs.some(j => j.id === id),
@@ -103,19 +104,74 @@ export function listScreen() {
         ${esc(saved === 1 ? t('ap_all1') : t('ap_all', { n: number(saved) }))}
       </button>`
     : '';
+  const saving = assisted ? '' : /* HTML */ `
+    ${app.saveFailed ? '' : `<p>${esc(t('data2'))}</p>`}
+    ${fold('saving', t('saveDetails'), backupControls())}
+  `;
   const prog = Object.keys(app.saved.jobs).length
     ? section(/* HTML */ `<p><a href="#climb">${esc(t('pr_go'))}</a></p>`)
     : '';
   if (!list.length)
     return (
       section(
-        /* HTML */ `<h2>${esc(t('n_apply'))}</h2>
+        /* HTML */ `<h2>${esc(t(assisted ? 'optForms' : 'n_apply'))}</h2>
           ${app.listMessage}
-          <p class="lead">${esc(t('ap_none'))}</p>
+          <p class="lead">${esc(t(assisted && !app.listMessage ? 'chooseJobs' : 'ap_none'))}</p>
+          ${saving}
           <div class="row"><a class="btn" href="#home">${esc(t('find'))}</a>${addAll}</div>
-          ${aboutHelpers(false)}`,
+          <p class="lead"><a href="#applying">${esc(t('n_applying'))}</a></p>`,
       ) + prog
     );
+  const flags = j => {
+    const x = app.saved.jobs[j.id];
+    const f = worth(j, app.saved.me, app.today, list)
+      .filter(([k]) => k !== 'same')
+      .map(([k, v]) => t('w_' + k, { x: k === 'lic' ? t('l_' + v) : k === 'edu' ? t('e_' + v) : v }));
+    if (!app.jobs.some(y => y.id === j.id)) f.unshift(t('w_gone'));
+    if (x?.state === 'waiting') f.unshift(t('ap_wait', { x: x.why || '…' }));
+    if (x?.state === 'skipped') f.unshift(t('ap_skip', { x: x.why || '…' }));
+    return f.length
+      ? /* HTML */ `<ul class="flags">
+          ${f.map(y => /* HTML */ `<li>${esc(y)}</li>`).join('')}
+        </ul>`
+      : '';
+  };
+  const items = /* HTML */ `<ul class="follow applist">
+    ${list
+      .map(
+        j =>
+          /* HTML */ `<li>
+            <div>
+              <a href="#job-${slug(j.id)}">${esc(j.title)}</a>
+              <p class="emp">${esc(j.emp)}, ${esc(placeOf(j))}${j.closes ? '. ' + esc(deadline(j)) : ''}</p>
+              ${flags(j)}
+            </div>
+            ${assisted ? '' : /* HTML */ `<div class="list-actions">
+              <a class="btn" href="${webLink(j.url)}" target="_blank" rel="noopener">${esc(t('listLink'))}</a>
+              <button class="star" data-a="step" data-id="${esc(j.id)}" data-s="applied">${esc(t('st_apply'))}</button>
+            </div>`}
+            <button
+              class="star"
+              data-a="pick"
+              data-id="${esc(j.id)}"
+              aria-label="${esc(t('remove'))}: ${esc(j.title)}"
+            >
+              ${esc(t('remove'))}
+            </button>
+          </li>`,
+      )
+      .join('')}
+  </ul>`;
+  if (!assisted) {
+    return section(/* HTML */ `
+      <h2>${esc(t('n_apply'))}</h2>
+      <p class="lead">${esc(t('listIntro'))}</p>
+      ${saving}
+      <p class="links"><a href="#climb">${esc(t('pr_go'))}</a><a href="#applying">${esc(t('n_applying'))}</a></p>
+      ${items}
+      <div class="row"><a class="btn line" href="#home">${esc(t('find'))}</a>${addAll}</div>
+    `);
+  }
   const all = applySteps();
   if (!all.includes(app.saved.step)) app.saved.step = 'list';
   const i = all.indexOf(app.saved.step);
@@ -131,20 +187,6 @@ export function listScreen() {
       </div>
       <p class="stepn">${esc(t('ap_step', { i: i + 1, n: all.length }))}</p>
       <h2 id="steph" tabindex="-1">${esc(t(k))}</h2>`;
-  const flags = j => {
-    const x = app.saved.jobs[j.id];
-    const f = worth(j, app.saved.me, app.today, list)
-      .filter(([k]) => k !== 'same')
-      .map(([k, v]) => t('w_' + k, { x: k === 'lic' ? t('l_' + v) : k === 'edu' ? t('e_' + v) : v }));
-    if (!app.jobs.some(y => y.id === j.id)) f.unshift(t('w_gone'));
-    if (x?.state === 'waiting') f.unshift(t('ap_wait', { x: x.why || '…' }));
-    if (x?.state === 'skipped') f.unshift(t('ap_skip', { x: x.why || '…' }));
-    return f.length
-      ? /* HTML */ `<ul class="flags">
-          ${f.map(y => /* HTML */ `<li>${esc(y)}</li>`).join('')}
-        </ul>`
-      : '';
-  };
   const many = [...new Set(list.map(j => j.emp))]
     .map(e => [e, list.filter(j => j.emp === e).length])
     .filter(x => x[1] > 3);
@@ -162,28 +204,7 @@ export function listScreen() {
       /* HTML */ `${head('ap_1T')}
         <p class="lead">${esc(t('ap_1'))}</p>
         ${many.map(([e, k]) => /* HTML */ `<p class="note">${esc(t('w_same', { x: k, e }))}</p>`).join('')}
-        <ul class="follow applist">
-          ${list
-            .map(
-              j =>
-                /* HTML */ `<li>
-                  <div>
-                    <a href="#job-${slug(j.id)}">${esc(j.title)}</a>
-                    <p class="emp">${esc(j.emp)}, ${esc(placeOf(j))}${j.closes ? '. ' + esc(deadline(j)) : ''}</p>
-                    ${flags(j)}
-                  </div>
-                  <button
-                    class="star"
-                    data-a="pick"
-                    data-id="${esc(j.id)}"
-                    aria-label="${esc(t('remove'))}: ${esc(j.title)}"
-                  >
-                    ${esc(t('remove'))}
-                  </button>
-                </li>`,
-            )
-            .join('')}
-        </ul>
+        ${items}
         ${addAll ? /* HTML */ `<div class="row">${addAll}</div>` : ''}
         ${
           lookToo().length
@@ -350,30 +371,13 @@ export function listScreen() {
         </div>`,
   };
   return (
-    section(/* HTML */ `<div class="step">${one[app.saved.step]()}</div>`) +
-    section(
-      /* HTML */ `<details class="see">
-        <summary>${esc(t('ow_T'))}</summary>
-        <p class="lead">${esc(t('ow_1'))}</p>
-        <ul class="follow">
-          ${list
-            .map(
-              j =>
-                /* HTML */ `<li>
-                  <div>
-                    <a href="${webLink(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
-                    <p class="emp">${esc(j.emp)}</p>
-                  </div>
-                  <button class="star" data-a="step" data-id="${esc(j.id)}" data-s="applied">
-                    ${esc(t('st_apply'))}
-                  </button>
-                </li>`,
-            )
-            .join('')}
-        </ul>
-      </details>`,
-    ) +
-    prog
+    section(/* HTML */ `<div class="step">
+      <p><a href="#applying">← ${esc(t('n_applying'))}</a> · ${esc(t('aiOption'))}</p>
+      <p class="lead">${esc(t('aiIntro'))}</p>
+      <p class="lead"><a href="#apply">${esc(t('ow_T'))}</a> · ${esc(t('ow_1'))}</p>
+      ${one[app.saved.step]()}
+      ${aboutHelpers(false)}
+    </div>`) + prog
   );
 }
 

@@ -13,7 +13,7 @@ export const T = {
     'The last update was {d}. Check the employer’s page before you apply.',
     'La última actualización fue el {d}. Revise la página del empleador antes de aplicar.',
   ],
-  search: ['Job, employer or town', 'Trabajo o empleador'],
+  search: ['Job, employer or town', 'Trabajo, empleador o ciudad'],
   searchGo: ['Search', 'Buscar'],
   w_close: ['Closing soon', 'Cierran pronto'],
 
@@ -101,6 +101,8 @@ export const T = {
   f_show0: ['No jobs match', 'Ningún trabajo coincide'],
   f_remove: ['Remove', 'Quitar'],
   s_new: ['Newest first', 'Más nuevos'],
+  s_mix: ['Mix of employers', 'Varios empleadores'],
+  fitLink: ['See jobs that fit my resume', 'Ver trabajos según mi currículum'],
   s_close: ['Closing first', 'Cierran primero'],
   s_pay: ['Highest pay', 'Mejor pago'],
   s_near: ['Closest first', 'Más cercanos'],
@@ -155,9 +157,13 @@ export const T = {
   b_tuition: ['Help paying for school', 'Ayuda para estudios'],
   b_leave: ['Paid time off', 'Días libres pagados'],
   b_forgive: ['Student loan forgiveness', 'Perdón de préstamos estudiantiles'],
+  lastSeen: [
+    'We last confirmed this job on {d}. It may be filled, so check it’s still open first.',
+    'Confirmamos este trabajo por última vez el {d}. Puede que ya esté cubierto: revise primero si sigue abierto.',
+  ],
   notYet: [
-    'We haven’t read this one closely yet. The employer’s page has the full list.',
-    'Todavía no hemos leído este a fondo. La lista completa está en la página del empleador.',
+    'See the employer’s page for pay, requirements and details.',
+    'Vea el pago, los requisitos y los detalles en la página del empleador.',
   ],
   unsure: [
     'The posting doesn’t say how much schooling. If you can do the work, ask.',
@@ -181,7 +187,7 @@ export const T = {
   ],
   a_nopay: ['No pay is listed, and {state} requires it', 'No indica el pago, y {state} lo exige'],
   a_nopay_ok: ['No pay is listed', 'No indica el pago'],
-  apply: ['Apply myself', 'Aplicar yo mismo'],
+  apply: ['Apply on employer’s site', 'Postularme en el sitio del empleador'],
   save: ['Save for later', 'Guardar para después'],
   saved: ['Saved', 'Guardado'],
   bus: ['Bus and train directions', 'Cómo llegar en autobús o tren'],
@@ -238,11 +244,8 @@ export const T = {
   followT: ['Follow-up message', 'Mensaje de seguimiento'],
   noteT: ['Short note to go with your application', 'Nota breve para su solicitud'],
   ready: ['Write a note or tailor my resume', 'Escribir una nota o adaptar mi currículum'],
-  packT: ['Tailor my resume with an assistant', 'Adaptar mi currículum con un asistente'],
-  pack2: [
-    'Copy this into the free version of Claude, ChatGPT or Gemini. Then paste the answer back and we’ll check it for anything you didn’t say.',
-    'Copie esto en la versión gratis de Claude, ChatGPT o Gemini. Luego pegue la respuesta aquí y revisaremos si agregó algo que usted no dijo.',
-  ],
+  packT: ['Optional AI résumé review', 'Revisión opcional del currículum con IA'],
+  pack2: ['The instructions include your work history. Review them before sharing them with an AI app. Keep your own voice and check every edit.', 'Las instrucciones incluyen su experiencia laboral. Revíselas antes de compartirlas con una aplicación de IA. Conserve su estilo y compruebe cada cambio.'],
   packCopy: ['Copy the instructions', 'Copiar las instrucciones'],
   packPaste: ['Paste the new resume here', 'Pegue aquí el nuevo currículum'],
   packCheck: ['Check it', 'Revisar'],
@@ -345,9 +348,23 @@ export const T = {
   logDown: ['Download for a spreadsheet', 'Descargar para hoja de cálculo'],
   dataT: ['Your information', 'Su información'],
   data2: [
-    'Everything you type stays in this browser. We never see it. To move to another phone or computer, save a copy and open it there.',
-    'Todo lo que escribe se queda en este navegador. Nunca lo vemos. Para pasarlo a otro teléfono o computadora, guarde una copia y ábrala allá.',
+    'Your list, résumé text and progress stay in this browser on this device. In private or incognito mode, your work disappears when you close the last private window. Clearing this site’s data also erases your work.',
+    'Su lista, el texto de su currículum y su progreso se guardan en este navegador y dispositivo. En modo privado o de incógnito, perderá su trabajo al cerrar la última ventana privada. Borrar los datos del sitio también elimina su trabajo.',
   ],
+  saveDetails: ['How saving works and how to back up', 'Cómo guardar y hacer una copia'],
+  saveLimits: [
+    'You can close a regular tab and come back later. If you clear your browsing history, check whether that also deletes cookies and site data. Your list doesn’t sync across browsers or devices.',
+    'Puede cerrar una pestaña normal y volver después. Si borra el historial de navegación, compruebe si también se borrarán las cookies y los datos del sitio. Su lista no se sincroniza entre navegadores ni dispositivos.',
+  ],
+  saveTransfer: [
+    'Choose “Save a copy” before switching devices. Keep the file private. On the new device, go to My list and choose “Open a saved copy”. It replaces the list, résumé and progress in that browser.',
+    'Antes de cambiar de dispositivo, elija “Guardar una copia”. Proteja el archivo. En el nuevo dispositivo, vaya a Mi lista y elija “Abrir una copia”. Se reemplazarán la lista, el currículum y el progreso de ese navegador.',
+  ],
+  saveError: [
+    'This browser couldn’t save your changes. Download a copy before you leave or reload.',
+    'Este navegador no pudo guardar sus cambios. Descargue una copia antes de salir o recargar la página.',
+  ],
+  tabOnly: ['Only in this tab', 'Solo en esta pestaña'],
   dataSave: ['Save a copy', 'Guardar una copia'],
   dataOpen: ['Open a saved copy', 'Abrir una copia'],
   dataWipe: ['Erase everything on this device', 'Borrar todo en este dispositivo'],
@@ -378,20 +395,17 @@ export const T = {
   srcT: ['Where these jobs come from', 'De dónde vienen estos trabajos'],
   srcBad: ['as of {d}', 'al {d}'],
   about2: [
-    'Free, with no ads and no accounts. Not run by the city, the state or any employer. Check details on the employer’s page.',
-    'Gratis, sin anuncios ni cuentas. No es de la ciudad, del estado ni de ningún empleador. Confirme los datos en la página del empleador.',
+    'Local jobs. Real employers. No fees. {site} is independent. Check each posting for current details.',
+    'Empleos locales. Empleadores reales. Sin costo. {site} es independiente. Consulte los detalles en cada oferta.',
   ],
   // Applying to several jobs with the person's own AI helper
   ap_pick: ['Add to list', 'A mi lista'],
   ap_picked: ['On list', 'En mi lista'],
   ap_bar1: ['1 job on your list', '1 trabajo en su lista'],
   ap_bar: ['{n} jobs on your list', '{n} trabajos en su lista'],
-  ap_go: ['Let AI apply', 'Aplicar con IA'],
+  ap_go: ['View my list', 'Ver mi lista'],
 
-  ap_none: [
-    'Your list is empty. Add the jobs you like, then an AI app can apply to all of them at once.',
-    'Su lista está vacía. Agregue los trabajos que le gusten y una aplicación de IA puede solicitarlos todos a la vez.',
-  ],
+  ap_none: ['Choose “Add to list” on a job to keep it here.', 'Elija “A mi lista” en una oferta para guardarla aquí.'],
   ap_all1: ['Add my 1 saved job', 'Agregar mi trabajo guardado'],
   ap_all: ['Add my {n} saved jobs', 'Agregar mis {n} trabajos guardados'],
   ap_1T: ['Check your list', 'Revise su lista'],
@@ -481,10 +495,7 @@ export const T = {
     'Va en grupos de 10 para que {m} no llegue a su límite a medias. Termine un grupo antes del siguiente.',
   ],
   ap_open: ['Open {m}', 'Abrir {m}'],
-  ap_priv: [
-    'Nothing leaves this device until you paste it. Then your resume, phone number and answers go to {b}.',
-    'Nada sale de este dispositivo hasta que usted lo pegue. Entonces su currículum, su teléfono y sus respuestas van a {b}.',
-  ],
+  ap_priv: ['If you upload a file or paste your list, you share that information with {b}. Review it first.', 'Si sube un archivo o pega su lista, comparte esos datos con {b}. Revíselos antes.'],
   ap_see: ['See exactly what you’re giving {m}', 'Ver exactamente lo que le da a {m}'],
   ap_need: ['Add your resume first', 'Primero agregue su currículum'],
   ap_6T: ['When {m} is done', 'Cuando {m} termine'],
@@ -534,21 +545,73 @@ export const T = {
     'It sends you messages as it works. If a site needs a password or asks you to prove you’re a person, open the browser picture in the chat, take over, and do that part yourself. If it can’t attach your resume to a form, open that job and apply yourself.',
     'Le manda mensajes mientras trabaja. Si un sitio pide contraseña o que demuestre que es una persona, abra la imagen del navegador en el chat, tome el control y haga esa parte. Si no puede adjuntar su currículum, abra ese trabajo y aplique usted.',
   ],
-  ow_T: ['Rather do it yourself?', '¿Prefiere hacerlo usted?'],
-  ow_1: [
-    'You don’t need an AI app. Open each job, apply on the employer’s page, and mark it here.',
-    'No necesita una aplicación de IA. Abra cada trabajo, aplique en la página del empleador y márquelo aquí.',
+  ow_T: ['Apply directly', 'Postularme directamente'],
+  ow_1: ['Use the links in My list to open the postings and track your applications.', 'Abra las ofertas desde Mi lista y lleve un registro de sus solicitudes.'],
+  trust: ['Free to search. No account or résumé needed.', 'Busque gratis, sin cuenta ni currículum.'],
+  saveTip: [
+    'Saved in this browser, on this device. Private tabs forget it when you close them.',
+    'Guardado en este navegador, en este dispositivo. Las pestañas privadas lo olvidan al cerrarse.',
   ],
-  he_T: ['Let AI apply for you', 'Deje que la IA aplique por usted'],
-  he_1: [
-    'Add your resume, pick from {n} jobs, and a free app fills out the forms.',
-    'Agregue su currículum, elija entre {n} trabajos y una aplicación gratis llena las solicitudes.',
+  n_applying: ['Help applying', 'Ayuda para postularse'],
+  n_short: ['Help', 'Ayuda'],
+  n_main: ['Main', 'Principal'],
+  listIntro: [
+    'Open a posting to apply. After you submit, mark it here to move it to My progress.',
+    'Abra una oferta para postularse. Después de enviar su solicitud, márquela aquí para pasarla a Mi progreso.',
   ],
-  he_up: ['Upload my resume', 'Subir mi currículum'],
-  he_no: ['I don’t have one', 'No tengo'],
+  listLink: ['Open posting', 'Ver oferta'],
+  helpIntro: [
+    'You can apply directly from a job posting. If you want a hand, start with any of these steps.',
+    'Puede postularse directamente desde una oferta. Si necesita ayuda, empiece por cualquiera de estos pasos.',
+  ],
+  buildT: ['Build a résumé', 'Prepare su currículum'],
+  buildTip: [
+    'Start with a blank page or use an existing résumé. Switchback reads it in this browser and can show you jobs that fit.',
+    'Empiece desde cero o use su currículum. Switchback lo lee en este navegador y puede mostrarle empleos que coincidan con su experiencia.',
+  ],
+  tailorT: ['Make it specific', 'Adapte su solicitud'],
+  tailorTip: [
+    'Pick one thing the employer needs and give a real example. Instead of “good with people,” try “I trained three new cashiers on our busiest shift” if that’s what you did.',
+    'Elija un requisito y dé un ejemplo real. En vez de “trato bien a la gente”, escriba “Capacité a tres cajeros en el turno de mayor actividad” si eso fue lo que hizo.',
+  ],
+  interviewT: ['Practice for an interview', 'Practique para la entrevista'],
+  interviewTip: [
+    'Think of a time something went wrong at work. What happened, what did you do, and what changed? Practice telling that story out loud in a minute.',
+    'Recuerde una ocasión en que algo salió mal en el trabajo. ¿Qué pasó, qué hizo y qué cambió? Practique contar esa historia en voz alta en un minuto.',
+  ],
+  followTipT: ['Follow up', 'Haga seguimiento'],
+  followTip: [
+    'Check the hiring timeline. If the date has passed, send a short note naming the role, thanking the person and asking about next steps.',
+    'Revise los plazos de contratación. Si ya pasó la fecha, envíe una nota breve con el nombre del puesto, un agradecimiento y una pregunta sobre los próximos pasos.',
+  ],
+  humanHelp: ['Find free help in person', 'Buscar ayuda gratuita en persona'],
+  aiOption: ['Optional AI help', 'Ayuda opcional con IA'],
+  aiIntro: [
+    'Switchback doesn’t send your information to an AI service. If you choose to paste text or upload a file to another app, that service gets what you share.',
+    'Switchback no envía sus datos a servicios de IA. Si decide pegar texto o subir un archivo a otra aplicación, ese servicio recibirá lo que comparta.',
+  ],
+  coachT: ['Practice in your own words', 'Practique con sus propias palabras'],
+  coachTip: [
+    'Copy this prompt into a chat app if you like. It contains no personal information.',
+    'Si quiere, copie estas instrucciones en una aplicación de chat. No contienen datos personales.',
+  ],
+  coach: [
+    'Help me practice for an interview. Ask what job I want, then ask one question at a time. Wait for my answer. Ask me for a real example and point out where I could be clearer. Keep my own words and never invent experience.',
+    'Ayúdame a practicar para una entrevista. Pregúntame qué puesto busco y luego hazme una pregunta a la vez. Espera mi respuesta. Pídeme un ejemplo real y dime dónde podría expresarme con más claridad. Respeta mis palabras y no inventes experiencia.',
+  ],
+  optForms: ['Get help with forms', 'Reciba ayuda con los formularios'],
+  formIntro: [
+    'An external AI app can help fill out applications for jobs on your list. Review each answer before submitting. You can always apply on your own from My list.',
+    'Una aplicación externa de IA puede ayudarle a llenar solicitudes para los empleos de su lista. Revise cada respuesta antes de enviarla. Siempre puede postularse por su cuenta desde Mi lista.',
+  ],
+  chooseJobs: [
+    'Add a job to My list first. Then return to Help applying and choose the optional AI tools.',
+    'Primero agregue un empleo a Mi lista. Luego vuelva a Ayuda para postularse y elija la opción de IA.',
+  ],
+  startAI: ['Use AI for forms', 'Usar IA para los formularios'],
+  he_T: ['Find work near you.', 'Encuentre trabajo cerca de usted.'],
+  he_1: ['Explore {n} local and remote jobs.', 'Explore {n} empleos locales y a distancia.'],
   he_fit: ['See jobs that fit me', 'Ver trabajos para mí'],
-  he_go1: ['Apply to the job on my list', 'Aplicar al trabajo de mi lista'],
-  he_go: ['Apply to the {n} jobs on my list', 'Aplicar a los {n} trabajos de mi lista'],
   ho_T: ['How it works', 'Cómo funciona'],
 
   ho_2: ['Add the ones you like to your list.', 'Agregue a su lista los que le gusten.'],
@@ -562,15 +625,12 @@ export const T = {
   fi_all: ['Add all {n} to my list', 'Agregar los {n} a mi lista'],
   fi_edit: ['Change my resume', 'Cambiar mi currículum'],
   ta_done: ['You applied {d}', 'Aplicó el {d}'],
-  ap_look: [
-    'Also look for me at hospitals this site can’t list',
-    'Buscar también en hospitales que este sitio no puede listar',
-  ],
-  ap_bar2: ['Nothing is sent yet', 'Aún no se envía nada'],
+  ap_look: ['Also check these sites for hospital openings', 'Buscar también vacantes en estos sitios de hospitales'],
+  ap_bar2: ['Saved in this browser', 'En este navegador'],
   ap_edit: ['Change the one I built here', 'Cambiar el que hice aquí'],
   n_apply: ['My list', 'Mi lista'],
   cv_drop: ['Or drop the file anywhere on this page.', 'O suelte el archivo en cualquier parte de esta página.'],
-  cv_T: ['Upload your resume and we’ll find your jobs', 'Suba su currículum y le buscamos trabajo'],
+  cv_T: ['Use a résumé you already have', 'Use un currículum que ya tenga'],
   cv_ok: ['We read {x}', 'Leímos {x}'],
   cv_okT: ['We read your resume', 'Leímos su currículum'],
   cv_n1: ['1 job fits you today', '1 trabajo es para usted hoy'],
@@ -602,7 +662,7 @@ export const T = {
     'Quitamos los anuncios que excluyen a {state}, pero revise la lista de estados antes de aplicar.',
   ],
   via: ['Listed on {x}', 'Publicado en {x}'],
-  goVia: ['Apply myself on {x}', 'Aplicar yo mismo en {x}'],
+  goVia: ['Apply on {x}', 'Postularme en {x}'],
   fw_all: ['All', 'Todos'],
   fw_near: ['Around {city}', 'Área de {city}'],
   fw_home: ['Remote', 'Remoto'],
@@ -628,7 +688,7 @@ export const T = {
   ap_qn: ['Question {i} of {n}', 'Pregunta {i} de {n}'],
   ap_qok: ['Your answers', 'Sus respuestas'],
   an_later: ['Ask me when it comes up', 'Pregúnteme cuando salga'],
-  ap_whoT: ['Choose the app that applies', 'Escoja la aplicación que aplica'],
+  ap_whoT: ['Choose an AI assistant', 'Elija un asistente de IA'],
   ap_who: [
     'Start with a free one. Use a paid one only if you already have it.',
     'Empiece con una gratis. Use una de pago solo si ya la tiene.',
@@ -643,15 +703,12 @@ export const T = {
     'Tener algo en común consigue más respuestas que una solicitud fría. Se abren en su propio LinkedIn.',
   ],
   li_noteT: ['What to write them', 'Qué escribirles'],
-  srcSay: [
-    'Straight from employers’ own job pages, plus two boards of remote jobs that let us show theirs. We check them every few hours.',
-    'Directo de las páginas de los empleadores, más dos bolsas de trabajo remoto que nos permiten mostrar las suyas. Las revisamos cada pocas horas.',
-  ],
+  srcSay: ['We check employer sites, public job boards and remote job feeds throughout the day. HCA Healthcare and UCHealth refresh daily through Waypoint.', 'Consultamos sitios de empleadores y bolsas de trabajo locales y a distancia durante el día. Actualizamos las vacantes de HCA Healthcare y UCHealth a diario mediante Waypoint.'],
   ap_never: [
     'Never put your Social Security number, birth date or bank details here.',
     'Nunca ponga aquí su número de Seguro Social, fecha de nacimiento ni datos del banco.',
   ],
-  n_jobs: ['Jobs', 'Trabajos'],
+  n_jobs: ['Find jobs', 'Buscar empleo'],
   n_hist: ['My resume', 'Mi currículum'],
   loadBad: [
     'The job list didn’t load. Check your connection and try again.',
@@ -828,6 +885,18 @@ export const fillAll = words => {
     if (Array.isArray(words[key])) words[key] = words[key].map(x => (typeof x === 'string' ? fill(x) : x));
   return words;
 };
+if (settings.featuredTowns?.length) {
+  const cities = [settings.city, ...settings.featuredTowns];
+  const area = cities.join('/');
+  const es = new Intl.ListFormat('es').format(cities);
+  T.kinds = [area + ' Area Jobs', 'Empleos en la zona de ' + es];
+  T.he_1 = [
+    `Explore {n} jobs around ${new Intl.ListFormat('en').format(cities)}, including remote work.`,
+    `Explore {n} empleos en la zona de ${es}, incluidos los de trabajo a distancia.`,
+  ];
+  T.title = T.kinds.map(label => settings.name + ' · ' + label);
+  T.fw_near = [area + ' area', 'Zona de ' + es];
+}
 fillAll(T);
 fillAll(HAVE);
 if (!settings.law?.payInPostings) T.a_nopay = T.a_nopay_ok;
