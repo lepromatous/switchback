@@ -3,9 +3,9 @@ import { readResume } from '../apply.js';
 import { byId, esc, fold, langIndex, number, t, toast } from '../format.js';
 import { groupsOf } from '../fit.js';
 import { GROUPS, rate } from '../find.js';
-import { advice, hasBlank } from '../resume/advice.js';
+import { ENDINGS, RESULTS, SENIOR_RESULTS, advice, hasBlank, isResult, isSenior } from '../resume/advice.js';
 import { LOOKS, hasWork, isStarted, outline, toText } from '../resume/model.js';
-import { dutyOf, findJobs, loadLibrary } from '../resume/library.js';
+import { dutyOf, findJobs, findTitles, loadJob, loadLibrary, loadTitles } from '../resume/library.js';
 import { lost } from '../resume/pdf.js';
 import { show } from '../router.js';
 import { mic } from '../speak.js';
@@ -103,23 +103,43 @@ export const readDate = (i, k) =>
 
 /** The kind of work whose ideas are shown for a job: the one they picked, or the best match for the title. */
 export const ideasFor = i => {
-  const w = me().work[i];
-  return app.library?.jobs.find(j => j.t[0] === app.ideas?.[i]) ?? findJobs(app.library, w?.title ?? '', 1)[0]?.job;
+  const title = me().work[i]?.title ?? '';
+  const picked = app.library?.jobs.find(j => j.t[0] === app.ideas?.[i]);
+  if (picked) return picked;
+  const [ours] = findJobs(app.library, title, 1);
+  const [theirs] = findTitles(app.titles, title, 1);
+  // Ours is written for resumes and comes in Spanish, so it wins unless the bigger list knows the exact title and it doesn't.
+  if (theirs && theirs.score >= 52 && !(ours?.score >= 50 && theirs.score < 100) && !(ours?.score >= 100)) {
+    const job = app.bigJobs[theirs.code];
+    if (job) return job;
+    if (job === undefined) {
+      app.bigJobs[theirs.code] = null; // on its way
+      loadJob(theirs.code).then(x => {
+        app.bigJobs[theirs.code] = x ?? undefined;
+        if (x && app.library) {
+          app.library.duties.push(...x.did);
+          app.library.seen = null;
+        }
+        if (x && app.screen === 'history' && !document.activeElement?.matches?.('main input, main textarea')) show();
+      });
+    }
+  }
+  return ours?.job;
 };
 
 /** Job titles to tap while typing one. Nothing shows once what they typed already names a job we know. */
 export function titleIdeas(path) {
   const typed = path.split('.').reduce((o, k) => o?.[k], me()) ?? '';
   const found = findJobs(app.library, typed, 4);
-  if (!found.length || (found[0].score >= 50 && found[0].score < 60) || (found[0].score >= 100 && !langIndex()))
-    return '';
-  const titles = found.flatMap(({ job }) =>
-    job.titles.map(x => ({
-      x,
-      words: langIndex() && job.titles.length === 1 && job.t[1] !== x ? `${job.t[1]} (${x})` : x,
-    })),
-  );
-  if (titles.some(y => y.x === typed.trim())) return '';
+  const sure = found[0]?.score ?? 0;
+  const known = (sure >= 50 && sure < 60) || (sure >= 100 && !langIndex());
+  const ours = known ? [] : found.filter(x => x.score >= 36).flatMap(({ job }) =>
+    job.titles.map(x => ({ x, words: langIndex() && job.titles.length === 1 && job.t[1] !== x ? `${job.t[1]} (${x})` : x })),
+  ); // prettier-ignore
+  const theirs = known ? [] : findTitles(app.titles, typed, 6).filter(x => x.score > 44 && x.score !== 52).map(x => ({ x: x.name, words: x.shown === x.name ? x.name : `${x.shown} (${x.name})` })); // prettier-ignore
+  const titles = [...ours, ...theirs.filter(y => !ours.some(z => z.x.toLowerCase() === y.x.toLowerCase()))];
+  if (!titles.length) return '';
+  if (titles.some(y => y.x.toLowerCase() === typed.trim().toLowerCase())) return '';
   return /* HTML */ `<div class="kinds">${titles.slice(0, 6).map(y => chip('rsTitle', y.x, false, path, y.words)).join('')}</div>`; // prettier-ignore
 }
 
@@ -150,6 +170,7 @@ const workStep = () =>
             <h3>${esc(w.title.trim() || t('rs_noTitle'))}</h3>
             <p>${esc([w.place, w.town].filter(Boolean).join(', '))}</p>
             <p class="small">${esc(spanText(w))}</p>
+            ${w.lines.length && !w.lines.some(isResult) ? /* HTML */ `<p class="small"><button type="button" class="textlink" data-a="rsEdit" data-i="${i}">${esc(t('rs_noResult'))}</button></p>` : ''}
             <div class="row">
               <button type="button" class="btn line" data-a="rsEdit" data-i="${i}">${esc(t('rs_edit'))}</button>
               ${i ? /* HTML */ `<button type="button" class="star" data-a="rsUp" data-i="${i}">${esc(t('rs_moveUp'))}</button>` : ''}
@@ -166,6 +187,15 @@ const workStep = () =>
       </button>
     </div>`;
 
+/** Asks what came of one line, by voice, typing or tapping. */
+const resultBox = (i, n) => /* HTML */ `<div class="res">
+  <label for="res">${esc(t('rs_resultAsk'))}</label>
+  <div class="box"><input type="text" id="res" placeholder="${esc(t('rs_resultPh'))}" enterkeyhint="done" />${mic('res')}<button type="button" class="btn" data-a="rsResultAdd" data-i="${i}" data-k="${n}">${esc(t('rs_add'))}</button></div>
+  <p class="small">${esc(t('rs_resultTap'))}</p>
+  <div class="kinds">${ENDINGS.map(x => /* HTML */ `<button type="button" class="chip" data-a="rsResultAdd" data-i="${i}" data-k="${n}" data-s="${esc(x[0])}">${esc(x[langIndex()].replaceAll('___', '…'))}</button>`).join('')}</div>
+  <button type="button" class="textlink" data-a="rsResult" data-i="${i}" data-k="">${esc(t('rs_close'))}</button>
+</div>`; // prettier-ignore
+
 /** One line of what they did. A line that still needs a number shows a small box where the number goes. */
 const lineBox = (i, line, n) => {
   const id = `r-work-${i}-lines-${n}`;
@@ -181,15 +211,14 @@ const lineBox = (i, line, n) => {
   </button>`;
   const es = langIndex() ? dutyOf(app.library, line)?.es : '';
   const under = es ? /* HTML */ `<p class="small" lang="es">${esc(es)}</p>` : '';
-  if (!hasBlank(line))
+  if (!hasBlank(line)) {
+    const open = app.resultFor === n;
+    const ask = !line.trim() || isResult(line) ? '' : open ? resultBox(i, n) : /* HTML */ `<button type="button" class="star more" data-a="rsResult" data-i="${i}" data-k="${n}">+ ${esc(t('rs_result'))}</button>`; // prettier-ignore
     return /* HTML */ `<li>
-      <div class="box">
-        <textarea id="${id}" rows="1" data-r="work.${i}.lines.${n}" aria-label="${esc(t('rs_line', { n: n + 1 }))}">
-${esc(line)}</textarea
-        >${drop}
-      </div>
-      ${under}
-    </li>`;
+      <div class="box"><textarea id="${id}" rows="1" data-r="work.${i}.lines.${n}" aria-label="${esc(t('rs_line', { n: n + 1 }))}">${esc(line)}</textarea>${drop}</div>
+      ${under}${ask}
+    </li>`; // prettier-ignore
+  }
   const bits = line.split('___');
   return /* HTML */ `<li class="gap">
     <div class="box">
@@ -206,8 +235,16 @@ ${esc(line)}</textarea
 function jobStep(i) {
   const w = me().work[i];
   const kind = ideasFor(i);
-  const has = new Set(w.lines.map(x => dutyOf(app.library, x)?.from));
-  const ideas = (kind?.did ?? []).filter(d => !has.has(d)).map(d => (w.now ? d.now : d.then));
+  const used = new Set(w.lines.map(x => dutyOf(app.library, x)?.from));
+  const free = (kind?.did ?? []).filter(d => !used.has(d) && !w.lines.includes(d.now) && !w.lines.includes(d.then));
+  const senior = isSenior(w.title) || kind?.zone > 3;
+  const extra = (senior ? [...SENIOR_RESULTS, ...RESULTS] : RESULTS).map(([then, es]) => ({ then, es }));
+  const wins = [...free.filter(d => isResult(d.then)), ...extra.filter(d => !w.lines.includes(d.then))].slice(
+    0,
+    senior ? 6 : 4,
+  );
+  const duties = free.filter(d => !isResult(d.then));
+  const idea = (d, x) => chip('rsDuty', x, false, i, ((langIndex() && d.es) || x).replaceAll('___', '…'));
   const pick = /* HTML */ `<select id="kind" data-kind="${i}" aria-label="${esc(t('rs_choose'))}">
     <option value="">${esc(t('rs_choose'))}</option>
     ${(app.library?.fields ?? [])
@@ -236,7 +273,7 @@ function jobStep(i) {
       ><input type="checkbox" id="now" data-now="${i}" ${w.now ? 'checked' : ''} /> ${esc(t('rs_now'))}</label
     >
     <h2>${esc(t('rs_didT'))}</h2>
-    <p>${esc(t('rs_didTip'))}</p>
+    <p>${esc(t(senior ? 'rs_didSenior' : 'rs_didTip'))}</p>
     ${
       w.lines.length
         ? /* HTML */ `<ul class="did">
@@ -253,12 +290,19 @@ function jobStep(i) {
         ? kind
           ? /* HTML */ `<h3>${esc(t('rs_ideas'))}</h3>
               <p class="small">${esc(t('rs_ideasFor', { x: kind.t[langIndex()] }))}</p>
+              <p class="label">${esc(t('rs_ideasRes'))}</p>
+              <div class="ideas">${wins.map(d => idea(d, d.then)).join('')}</div>
+              <p class="label">${esc(t('rs_ideasDo'))}</p>
               <div class="ideas">
-                ${ideas.map(x => chip('rsDuty', x, false, i, (spanish(x) || x).replaceAll('___', '…'))).join('')}
+                ${(app.moreIdeas ? duties : duties.slice(0, 6)).map(d => idea(d, w.now ? d.now : d.then)).join('')}
               </div>
+              ${duties.length > 6 && !app.moreIdeas ? /* HTML */ `<button type="button" class="star" data-a="rsMore">${esc(t('rs_moreIdeas'))}</button>` : ''}
+              ${kind.code ? /* HTML */ `<p class="small">${esc(t('rs_labor'))}</p>` : ''}
               <p class="small">${esc(t('rs_ideasNot'))}</p>
               ${pick}`
-          : /* HTML */ `<h3>${esc(t('rs_ideasPick'))}</h3>
+          : /* HTML */ `<p class="label">${esc(t('rs_ideasRes'))}</p>
+              <div class="ideas">${wins.map(d => idea(d, d.then)).join('')}</div>
+              <h3>${esc(t('rs_ideasPick'))}</h3>
               ${pick}`
         : ''
     }
@@ -274,10 +318,8 @@ const removeButton = (k, i) =>
 
 /** Skills or cards that go with the jobs they've listed, and the job they want. */
 const suggested = key => {
-  const titles = [me().head, ...me().work.map(w => w.title)].filter(x => x.trim());
-  const jobs = titles.flatMap((x, i) => [i && app.ideas?.[i - 1] ? ideasFor(i - 1) : findJobs(app.library, x, 1)[0]?.job]).filter(Boolean); // prettier-ignore
-  const all = jobs.length ? jobs.flatMap(j => j[key]) : [];
-  return [...new Set(all)];
+  const jobs = [findJobs(app.library, me().head, 1)[0]?.job, ...me().work.map((_, i) => ideasFor(i))];
+  return [...new Set(jobs.filter(Boolean).flatMap(j => j[key]))];
 };
 
 const schoolStep = () => {
@@ -450,7 +492,7 @@ function finishStep() {
             <p><b>${esc(t('rs_adT'))}</b></p>
             <ul>
               ${fix
-                .slice(0, 4)
+                .slice(0, 6)
                 .map(
                   x =>
                     /* HTML */ `<li>
@@ -544,6 +586,10 @@ export function resumeScreen() {
       app.library = x;
       if (app.screen === 'history' && !document.activeElement?.matches?.('main input, main textarea')) show();
     });
+  if (app.titlesFor !== langIndex()) {
+    app.titlesFor = langIndex();
+    loadTitles(!!langIndex()).then(x => (app.titles = x));
+  }
   if (me().building) return builder();
   const built = hasBuiltResume();
   if (me().resume.trim())

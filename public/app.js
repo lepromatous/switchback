@@ -216,6 +216,10 @@ export async function loadJobs() {
 
 // Typing a past job, and dropping a file anywhere on the page
 document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'res') {
+    e.preventDefault();
+    document.querySelector('.res .btn[data-a="rsResultAdd"]').click();
+  }
   if (e.key === 'Enter' && e.target.matches?.('.bigq input')) {
     e.preventDefault();
     nextQuestion();

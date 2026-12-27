@@ -2,19 +2,16 @@
 import { plain } from '../find.js';
 import { withoutBlanks } from './advice.js';
 
+// prettier-ignore
 const IRREGULAR = {
-  be: 'was', break: 'broke', bring: 'brought', build: 'built', choose: 'chose', cut: 'cut', dig: 'dug', do: 'did', draw: 'drew', drive: 'drove', feed: 'fed',
-  fight: 'fought', find: 'found', fit: 'fitted', get: 'got', give: 'gave', go: 'went', grind: 'ground', grow: 'grew',
-  hang: 'hung', hit: 'hit', hold: 'held', keep: 'kept', lead: 'led', make: 'made', meet: 'met', pay: 'paid', proofread: 'proofread', put: 'put',
-  read: 'read', ring: 'rang', run: 'ran', see: 'saw', sell: 'sold', send: 'sent', set: 'set', shoot: 'shot', show: 'showed',
-  speak: 'spoke', spread: 'spread', stay: 'stayed', sweep: 'swept', take: 'took', teach: 'taught', tell: 'told', troubleshoot: 'troubleshot', win: 'won',
-  write: 'wrote',
-}; // prettier-ignore
-const doubles = verb =>
-  /^(control|patrol)$/.test(verb) ||
-  (/[^aeiou][aeiou][bdgmnprt]$/.test(verb) &&
-    (verb.length < 5 || verb === 'submit') &&
-    !/^(open|edit|order|enter|cover|color|visit)$/.test(verb));
+  be: 'was', bend: 'bent', bind: 'bound', break: 'broke', bring: 'brought', broadcast: 'broadcast', build: 'built', buy: 'bought', cast: 'cast', catch: 'caught', choose: 'chose', cut: 'cut', deal: 'dealt', dig: 'dug', do: 'did', draw: 'drew', drive: 'drove', feed: 'fed', feel: 'felt', fight: 'fought', find: 'found', fly: 'flew', forecast: 'forecast', freeze: 'froze', get: 'got', give: 'gave', go: 'went', grind: 'ground', grow: 'grew', hang: 'hung', hear: 'heard', hit: 'hit', hold: 'held', keep: 'kept', lay: 'laid', lead: 'led', leave: 'left', lend: 'lent', let: 'let', lie: 'lay', light: 'lit', make: 'made', meet: 'met', mislead: 'misled', oversee: 'oversaw', pay: 'paid', precast: 'precast', proofread: 'proofread', put: 'put', read: 'read', rebuild: 'rebuilt', regrind: 'reground', reset: 'reset', retell: 'retold', rewind: 'rewound', rewrite: 'rewrote', ride: 'rode', ring: 'rang', run: 'ran', see: 'saw', seek: 'sought', sell: 'sold', send: 'sent', set: 'set', shoot: 'shot', show: 'showed', shrink: 'shrank', shut: 'shut', 'sight-read': 'sight-read', sing: 'sang', slide: 'slid', slit: 'slit', speak: 'spoke', spend: 'spent', spin: 'spun', split: 'split', spread: 'spread', stand: 'stood', strike: 'struck', string: 'strung', swear: 'swore', sweep: 'swept', take: 'took', teach: 'taught', tear: 'tore', tell: 'told', troubleshoot: 'troubleshot', typeset: 'typeset', undergo: 'underwent', understand: 'understood', unwind: 'unwound', wear: 'wore', win: 'won', withdraw: 'withdrew', write: 'wrote',
+};
+// Longer verbs said with the weight at the end double their last letter: "refer", "referred".
+const HEAVY =
+  /^(admit|commit|compel|confer|control|debug|defer|dispel|embed|equip|expel|incur|infer|kidnap|occur|patrol|permit|prefer|program|propel|recap|refer|remit|retrofit|submit|transfer|transmit|unplug|rewrap|unclog)$/;
+const doubles = v =>
+  HEAVY.test(v) ||
+  (/^[^aeiou]*(?:qu)?[aeiou][bdgklmnprt]$/.test(v) && !/^(?:[^aeiou]*)[aeiou]{2}/.test(v.replace('qu', '')));
 
 /** "Clean" becomes "Cleaned". Knows the verbs in jobs.txt; a test checks each one. */
 export function past(verb) {
@@ -82,7 +79,13 @@ export function readLibrary(jobsText, skillsText = '') {
 }
 
 /** Finds the library's duty behind a line, even once its numbers are filled in or left out: { now, then, es }. */
-export function dutyOf(library, line) {
+export function dutyOf(library, whole) {
+  // what came of it, if they said so, stays the same whatever the tense
+  const [line, ...rest] = whole.split(/(?=, (?:which|leading to) )/);
+  const found = findDuty(library, line);
+  return found && rest.length ? { ...found, now: found.now + rest.join(''), then: found.then + rest.join('') } : found;
+}
+function findDuty(library, line) {
   if (!library || line.length < 8) return null;
   const seen = (library.seen ??= new Map());
   if (seen.has(line)) return seen.get(line);
@@ -144,6 +147,71 @@ export function findJobs(library, title, most = 6) {
     .filter(x => x.score >= 14)
     .sort((a, b) => b.score - a.score)
     .slice(0, most);
+}
+
+// ---- The bigger list, from the U.S. Department of Labor: about 900 more kinds of work. See national/LICENSE.txt.
+
+/** Reads "code|title;title" lines. A Spanish title comes with its English twin: "Cocinero=Cook". */
+export const readTitles = text =>
+  text
+    .split('\n')
+    .filter(Boolean)
+    .flatMap(line => {
+      const [code, names] = line.split('|');
+      return names.split(';').map(name => {
+        const [shown, english = shown] = name.split('=');
+        return { code, name: english, shown, key: plain(shown) };
+      });
+    });
+
+/** Titles in the bigger list that match, best first: [{ code, name, shown, score }]. */
+export function findTitles(titles, typed, most = 6) {
+  const said = plain(typed).replace(/[^a-z0-9&+/ -]+/g, ' ').replace(/\s+/g, ' ').trim(); // prettier-ignore
+  if (!titles?.length || said.length < 3) return [];
+  // "Senior Regulatory Affairs Manager II" is tried whole, then without its first or last word, and so on
+  const words = said.split(' ');
+  const shorter = [];
+  for (let n = words.length - 1; n > 1; n--) for (let i = 0; i + n <= words.length; i++) shorter.push(words.slice(i, i + n).join(' ')); // prettier-ignore
+  if (words.length === 2) shorter.push(words[1]);
+  const found = new Map();
+  const keep = (x, score) => {
+    const id = x.name.toLowerCase();
+    if (!found.has(id) || found.get(id).score < score) found.set(id, { ...x, score });
+  };
+  for (const x of titles) {
+    if (x.key === said) keep(x, 100);
+    else if (x.key.startsWith(said)) keep(x, 60);
+    else if (x.key.includes(' ' + said)) keep(x, 45);
+  }
+  if (!found.size) {
+    for (const part of shorter) {
+      if (part.length < 4 || RANK.has(part) || /^(director|officer|president|owner|engineer|analyst|scientist)$/.test(part)) continue; // prettier-ignore
+      for (const x of titles) if (x.key === part) keep(x, 52);
+      if (found.size) break;
+    }
+  }
+  return [...found.values()].sort((a, b) => b.score - a.score || a.name.length - b.name.length).slice(0, most);
+}
+
+const get = (name, how) => fetch(new URL('national/' + name, import.meta.url)).then(r => (r.ok ? r[how]() : Promise.reject(r.status))); // prettier-ignore
+const asked = new Map();
+const once = (name, how) => {
+  if (!asked.has(name))
+    asked.set(
+      name,
+      get(name, how).catch(() => (asked.delete(name), null)),
+    ); // a miss is tried again later
+  return asked.get(name);
+};
+/** The titles worth having for someone using the site in this language. */
+export const loadTitles = async spanish =>
+  (await Promise.all(['titles.txt', spanish ? 'titles-es.txt' : 'titles-more.txt'].map(x => once(x, 'text')))).flatMap(x => (x ? readTitles(x) : [])); // prettier-ignore
+
+/** One job from the bigger list, in the same shape as ours. Its duties are in English only. */
+export async function loadJob(code) {
+  const job = (await once(code.slice(0, 2) + '.json', 'json'))?.[code];
+  if (!job) return null;
+  return { code, t: job.t, titles: [], also: [], cards: [], skills: job.skills, zone: job.zone, did: job.did.map(([now, then = now]) => ({ now, then, es: '' })) }; // prettier-ignore
 }
 
 let loading;

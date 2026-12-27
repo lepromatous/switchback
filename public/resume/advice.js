@@ -7,8 +7,10 @@ export const hasBlank = s => s.includes(BLANK);
 /** The same line without its empty numbers, or '' if it doesn't make sense without them. */
 export function withoutBlanks(s) {
   if (!hasBlank(s)) return s;
+  const [duty, ...rest] = s.split(/(?=, (?:which|leading to) )/); // a result that isn't filled in yet stays off
+  if (rest.length) return withoutBlanks(duty) + (hasBlank(rest.join('')) ? '' : rest.join(''));
   if (
-    /a shift of ___|with sales of|___ (square feet|inch|miles|years|pounds|hours|minutes|days|parts)|(up|building) ___ percent/.test(
+    /a shift of ___|with sales of|___ (square feet|inch|miles|years|pounds|hours|minutes|days|months|parts)|(up|building) ___ percent/.test(
       s,
     )
   )
@@ -27,10 +29,61 @@ export function withoutBlanks(s) {
     .replace(/ of ___ (?=buildings|aircraft|people|volunteers)/g, ' of ')
     .replace(/\b(up to|about) ___ /g, '')
     .replace(/(^|\s)___ (?=\p{Ll}{4,})/gu, '$1');
-  return /___|\$|\b(a|an) \p{L}+s\b/u.test(x) || /\b(than|company|under|up to|in grade|goal of|times)$/.test(x)
+  return /___|\$|\b(a|an) \p{L}+s\b/u.test(x) ||
+    /\b(than|company|under|up to|in grade|goal of|times|by|to|for|from|of|with|on|after|and)$/.test(x)
     ? ''
     : x;
 }
+
+/** Does this line say what came of the work, not just what the work was? */
+export const isResult = s =>
+  /\bpercent\b|\d ?%|, which |leading to|\bno (?:preventable )?(?:accidents|injuries|errors|falls)\b/i.test(s) ||
+  // "Cut costs" is a result. "Rotated food to cut waste" and "Cut and filed parts" are duties.
+  /(?<!to )\b(?:cut (?!and\b|food|hair|materials?|parts|meat)|reduced?|saved?|raised?|increased?|improved?|grew (?!and\b|crops|plants)|doubled|tripled|won|earned?|awards?|awarded|was promoted|promotion|exceeded|beat|sped up|recovered|launched?|published?|fewer|faster|savings|under budget|brought in|now used by)\b/i.test(s); // prettier-ignore
+
+const PAST =
+  /^(\w+ed|cut|set|won|built|grew|led|made|brought|kept|sped|got|beat|gave|took|let|put|ran|held|met|became|went|sold|taught|wrote|found|freed)\b/i;
+/** Joins what someone did with what came of it: "Rewrote the schedule" and "it cut overtime". */
+export function withResult(line, words) {
+  const result = words
+    .trim()
+    .replace(/[.!]+$/, '')
+    .replace(/^(and |so |then )*(it |this |that |which |we |i |they )*/i, '');
+  if (!result) return line;
+  const low = /^[A-Z][a-z]/.test(result) ? result[0].toLowerCase() + result.slice(1) : result;
+  if (/^got promoted\b/.test(low))
+    return `${line.trim().replace(/[.,;]+$/, '')}, leading to a promotion${low.slice(12)}`;
+  return `${line.trim().replace(/[.,;]+$/, '')}, ${PAST.test(low) ? 'which' : 'leading to'} ${low}`;
+}
+
+/** Endings to tap, with blanks to fill in: [English, Spanish]. */
+export const ENDINGS = [
+  ['cut ___ by ___ percent', 'redujo ___ en ___ por ciento'],
+  ['saved ___ hours a week', 'ahorró ___ horas por semana'],
+  ['saved about $___ a year', 'ahorró unos $___ al año'],
+  ['raised ___ from ___ to ___', 'subió ___ de ___ a ___'],
+  ['helped ___ more people', 'ayudó a ___ personas más'],
+  ['changed a decision on ___', 'cambió una decisión sobre ___'],
+];
+
+/** Whole lines about results, for any job. They stay in the past tense: they're done. */
+export const RESULTS = [
+  ['Cut ___ by ___ percent by ___', 'Reducir ___ en ___ por ciento con ___'],
+  ['Saved about ___ hours a week by ___', 'Ahorrar unas ___ horas por semana con ___'],
+  ['Started ___, now used by ___ people', 'Empezar ___, que ahora usan ___ personas'],
+  ['Won ___ for ___', 'Ganar ___ por ___'],
+  ['Earned a promotion to ___ after ___ months', 'Lograr un ascenso a ___ después de ___ meses'],
+];
+export const SENIOR_RESULTS = [
+  ['Led ___ people to deliver ___', 'Dirigir a ___ personas para lograr ___'],
+  ['Brought in $___ in funding, sales or contracts', 'Conseguir $___ en fondos, ventas o contratos'],
+  ['Changed how ___ was done across ___ teams or sites', 'Cambiar cómo se hacía ___ en ___ equipos o sedes'],
+  ['Delivered ___ on time and $___ under budget', 'Entregar ___ a tiempo y $___ por debajo del presupuesto'],
+];
+/** Titles where people expect to see results, not only duties. */
+export const isSenior = title =>
+  /\b(chief|president|vp|director|head|manager|management|lead|leader|principal|senior|sr|supervisor|superintendent|foreman|owner|founder|partner|professor|scientist|engineer|analyst|physician|attorney|consultant|architect|epidemiologist|statistician|executive|administrator|officer)\b/i.test(title) &&
+  !/\b(security|police|corrections|loan) officer\b/i.test(title); // prettier-ignore
 
 const SPANISH =
   /\b(el|los|las|del|para|con|una?|y|en|de la|clientes?|trabaj[eéo]|limpi[eéo]|atend[ií]|ayud[eé]|hice|cocin[eé]|manej[eé]|cuid[eé])\b/gi;
@@ -59,7 +112,12 @@ export function advice(me) {
   if (undated) add('ad_dates', 'work', undated.title.trim());
   const es = lines(me).find(isSpanish) ?? (isSpanish(me.sum) ? me.sum : '');
   if (es) add('ad_es', 'work', es.slice(0, 60));
-  if (
+  // The newest job matters most. Someone senior needs more than one result there.
+  const newest = titled[0];
+  const results = newest?.lines.filter(x => isResult(x) && !hasBlank(x)).length ?? 0;
+  if (newest?.lines.some(x => x.trim()) && results < (isSenior(newest.title) ? 2 : 1))
+    add(results ? 'ad_result2' : isSenior(newest.title) ? 'ad_resultS' : 'ad_result', 'work', newest.title.trim());
+  else if (
     titled.length &&
     lines(me).filter(x => x.trim()).length > 2 &&
     !lines(me).some(x => /\d/.test(x.replaceAll(BLANK, '')))

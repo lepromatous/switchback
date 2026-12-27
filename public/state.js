@@ -100,6 +100,10 @@ export const app = {
   resumeOpen: false,
   library: null, // the jobs the resume builder knows, once loaded
   editJob: null, // which past job is being edited
+  titles: null, // job titles from the national list, in the person's language
+  titlesFor: null,
+  bigJobs: {}, // jobs opened from the national list, by their code
+  resultFor: null, // the line someone is adding a result to
   ideas: {}, // past job: the kind of work whose ideas they chose to see
   canShare: !!globalThis.navigator?.canShare?.({ files: [new File([''], 'x.pdf', { type: 'application/pdf' })] }),
   contacts: null, // a LinkedIn list they opened, never saved

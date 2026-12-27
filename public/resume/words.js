@@ -73,8 +73,28 @@ export const RESUME_WORDS = {
   rs_year: ['Year', 'Año'],
   rs_now: ['I still work here', 'Todavía trabajo aquí'],
   rs_today: ['now', 'hoy'],
-  rs_didT: ['What did you do there?', '¿Qué hacía ahí?'],
-  rs_didTip: ['3 to 6 lines is plenty. Lines with a number stand out.', 'Con 3 a 6 líneas basta. Las que tienen un número se notan más.'], // prettier-ignore
+  rs_didT: ['What did you do, and what got better?', '¿Qué hizo y qué mejoró?'],
+  rs_didTip: [
+    'Duties say what the job was. Results say how well you did it. Aim for 3 to 6 lines, with at least one result.',
+    'Las tareas dicen qué era el trabajo. Los resultados dicen qué tan bien lo hizo. Ponga de 3 a 6 líneas, con al menos un resultado.',
+  ],
+  rs_didSenior: [
+    'For a role like this, lead with results: what changed because of you, how much, and for whom. Two or three results say more than ten duties.',
+    'Para un puesto así, empiece por los resultados: qué cambió gracias a usted, cuánto y para quién. Dos o tres resultados dicen más que diez tareas.',
+  ],
+  rs_result: ['Add the result', 'Agregar el resultado'],
+  rs_resultAsk: ['What got better because of it?', '¿Qué mejoró gracias a eso?'],
+  rs_resultPh: ['fewer complaints', 'fewer complaints'],
+  rs_resultTap: ['Or tap one and fill in the blanks', 'O toque una y llene los espacios'],
+  rs_moreIdeas: ['More ideas', 'Más ideas'],
+  rs_close: ['Close', 'Cerrar'],
+  rs_ideasRes: ['Results stand out most', 'Los resultados se notan más'],
+  rs_ideasDo: ['Duties', 'Tareas'],
+  rs_noResult: ['No result yet. What got better because of you?', 'Falta un resultado. ¿Qué mejoró gracias a usted?'],
+  rs_labor: [
+    'Ideas from the U.S. Department of Labor, reworded for resumes.',
+    'Ideas del Departamento de Trabajo de EE. UU., en inglés y adaptadas para currículums.',
+  ],
   rs_say: ['Say something you did', 'Diga algo que hacía'],
   rs_type: ['Type a line', 'Escribir una línea'],
   rs_ideas: ['Tap what’s true for you', 'Toque lo que sea cierto'],
@@ -193,6 +213,9 @@ export const RESUME_WORDS = {
     'This line looks like Spanish. Most employers here read English: “{x}”',
     'Esta línea parece estar en español. La mayoría de los empleadores aquí lee en inglés: “{x}”',
   ],
+  ad_result: ['Add a result to {x}. What got better because of you?', 'Agregue un resultado a {x}. ¿Qué mejoró gracias a usted?'], // prettier-ignore
+  ad_resultS: ['{x} lists duties but no results. Say what changed because of you, and by how much.', '{x} tiene tareas pero no resultados. Diga qué cambió gracias a usted y cuánto.'], // prettier-ignore
+  ad_result2: ['Add one more result to {x}. People hiring at this level look for impact.', 'Agregue otro resultado a {x}. En este nivel buscan impacto.'], // prettier-ignore
   ad_number: ['Add a number to one line: how many people, orders, rooms or hours?', 'Agregue un número a una línea: ¿cuántas personas, pedidos, cuartos u horas?'], // prettier-ignore
   ad_long: ['Shorten this line: “{x}”', 'Acorte esta línea: “{x}”'],
   ad_skills: [
@@ -201,6 +224,10 @@ export const RESUME_WORDS = {
   ],
   ad_refs: ['Take out “references available.” They’ll ask if they want them.', 'Quite “referencias disponibles”. Si las quieren, las piden.'], // prettier-ignore
 
+  srcOnet: [
+    'The resume builder includes information from the O*NET 31.1 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. {site} has changed some of this information. USDOL/ETA has not approved, endorsed, or tested these changes.',
+    'El creador de currículums incluye información de la base de datos O*NET 31.1 del Departamento de Trabajo de EE. UU. (USDOL/ETA), con licencia CC BY 4.0. O*NET® es una marca de USDOL/ETA. {site} cambió parte de esta información. USDOL/ETA no ha aprobado, respaldado ni probado estos cambios.',
+  ],
   sp_go: ['Speak instead of typing', 'Hablar en vez de escribir'],
   sp_on: ['Listening…', 'Escuchando…'],
   sp_none: ['We didn’t hear anything. Tap the microphone and try again.', 'No oímos nada. Toque el micrófono e intente de nuevo.'], // prettier-ignore

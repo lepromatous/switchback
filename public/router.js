@@ -90,6 +90,7 @@ export function drawFrame(v) {
         ? /* HTML */ `<details>
             <summary>${esc(t('srcT'))}</summary>
             <p>${esc(t('srcSay'))}</p>
+            <p>${esc(t('srcOnet'))} <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
             <ul>
               ${(app.status.sources ?? [])
                 .filter(s => s.jobs)

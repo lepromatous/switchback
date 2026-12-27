@@ -166,3 +166,36 @@ test('a two-column resume: the name is found, and nothing is dropped without say
   a.equal(me.work[0].title, 'Warehouse Lead');
   a.deepEqual(left, ['Top performer award']);
 });
+
+const { ENDINGS, RESULTS, SENIOR_RESULTS, isResult, withResult } = await import('../public/resume/advice.js');
+test('what came of the work is joined on, and told apart from a duty', () => {
+  const line = 'Rewrote the night schedule';
+  a.equal(withResult(line, 'It cut overtime by 20 percent.'), 'Rewrote the night schedule, which cut overtime by 20 percent');
+  a.equal(withResult(line, 'fewer complaints'), 'Rewrote the night schedule, leading to fewer complaints');
+  a.equal(withResult(line, '  '), line);
+  a.ok(isResult('Cut costs by 5 percent') && isResult(withResult(line, 'fewer complaints')));
+  a.ok(!isResult(line) && !isResult('Cut and filed parts') && !isResult('Rotated food to cut waste'));
+  a.equal(dutyOf(library, 'Change linens, make beds and restock towels, which cut complaints').then, 'Changed linens, made beds and restocked towels, which cut complaints');
+}); // prettier-ignore
+
+test('a result with an empty blank never reaches the resume', () => {
+  for (const [x] of ENDINGS) a.equal(withoutBlanks('Taught classes, which ' + x), 'Taught classes');
+  for (const [x] of [...RESULTS, ...SENIOR_RESULTS]) a.equal(withoutBlanks(x), '');
+});
+
+test('people are asked for results, and more so in senior jobs', () => {
+  const ask = (title, ...lines) => advice({ ...ANA(), work: [{ title, place: 'X', town: '', from: '2020', to: '', now: true, lines }] }).map(x => x.k); // prettier-ignore
+  a.ok(ask('Line Cook', 'Cook meals').includes('ad_result'));
+  a.ok(!ask('Line Cook', 'Cook meals', 'Cut waste by 10 percent').some(x => /ad_result/.test(x)));
+  a.ok(ask('Senior Director', 'Led a team of 8').includes('ad_resultS'));
+  a.ok(ask('Senior Director', 'Cut costs by 10 percent').includes('ad_result2'));
+});
+
+test('titles outside our own library are found in the national list', async () => {
+  const { findTitles, readTitles } = await import('../public/resume/library.js');
+  const titles = readTitles(text('national/titles.txt'));
+  a.equal(findTitles(titles, 'Flight Attendant')[0].name, 'Flight Attendant');
+  a.equal(findTitles(titles, 'Lead Actuary')[0].name, 'Actuary');
+  a.equal(findTitles(titles, 'zz').length, 0);
+  a.equal(findTitles(readTitles(text('national/titles-es.txt')), 'auxiliar de vuelo')[0].name, 'Flight Attendant');
+});

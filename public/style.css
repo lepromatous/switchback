@@ -2420,3 +2420,24 @@ footer .links {
 .ask h3 {
   margin: 2px 0 6px;
 }
+
+.star.more {
+  margin-top: 8px;
+}
+.res {
+  margin-top: 8px;
+  padding: 12px 14px 8px;
+  border-radius: 12px;
+  background: var(--tint);
+}
+.res .box .btn {
+  min-height: 52px;
+}
+.res .mic {
+  background: var(--card);
+}
+.did .gap input {
+  field-sizing: content;
+  min-width: 5.5em;
+  max-width: 100%;
+}

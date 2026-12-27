@@ -5,7 +5,7 @@ import { show, showFromTop } from '../router.js';
 import { builtName, compareView, ideasFor, readDate, resumePage, titleIdeas } from '../screens/resume.js';
 import { duty, listen, written } from '../speak.js';
 import { app, save } from '../state.js';
-import { compare, draftSummary, withoutBlanks } from './advice.js';
+import { compare, draftSummary, isResult, withResult, withoutBlanks } from './advice.js';
 import { dutyOf } from './library.js';
 import { emptyCard, emptyJob, emptyMore, emptySchool, licenses, outline, toText } from './model.js';
 import { toPdf } from './pdf.js';
@@ -95,7 +95,7 @@ export const resumeActions = {
   },
   rsStep(d) {
     if (d.s) app.moved = false;
-    app.editJob = null;
+    app.editJob = app.resultFor = null;
     me().step = d.k;
     app.readBack = app.compared = null;
     openFolds.delete('rssee');
@@ -104,6 +104,8 @@ export const resumeActions = {
     return 1;
   },
   rsEdit(d) {
+    app.resultFor = null;
+    app.moreIdeas = false;
     app.editJob = d.i === '' ? null : +d.i;
     if (d.i === '') me().work = me().work.filter(w => w.title.trim() || w.place.trim() || w.lines.length);
     keep();
@@ -155,7 +157,31 @@ export const resumeActions = {
     focus(`r-work-${d.i}-lines-${lines.length - 1}`);
     return 1;
   },
+  // Opens the "what got better?" box under a line, or closes it.
+  rsResult(d) {
+    app.resultFor = d.k === '' ? null : +d.k;
+    const y = scrollY;
+    show();
+    scrollTo(0, y);
+    byId('res')?.focus({ preventScroll: true });
+    return 1;
+  },
+  rsMore() {
+    app.moreIdeas = true;
+  },
+  rsResultAdd(d) {
+    const words = d.s ?? byId('res').value;
+    if (!words.trim()) {
+      byId('res').focus();
+      return 1;
+    }
+    const { lines } = me().work[d.i];
+    lines[d.k] = withResult(lines[d.k], words);
+    app.resultFor = null;
+    keep();
+  },
   rsLineDrop(d) {
+    app.resultFor = null;
     me().work[d.i].lines.splice(+d.k, 1);
     keep();
   },
@@ -263,7 +289,11 @@ export function chosen(box) {
     w.now = box.checked;
     if (w.now) w.to = '';
     // "Cook orders" becomes "Cooked orders" once the job is over
-    w.lines = w.lines.map(x => dutyOf(app.library, x)?.[w.now ? 'now' : 'then'] || x);
+    // results stay in the past: they're done
+    w.lines = w.lines.map(x => {
+      const duty = dutyOf(app.library, x);
+      return (duty && (!w.now || !isResult(duty.from.then)) && duty[w.now ? 'now' : 'then']) || x;
+    });
     keep();
     return true;
   } else if (kind) {
