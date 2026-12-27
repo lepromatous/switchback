@@ -43,8 +43,8 @@ export const PEOPLE_WORDS = {
     'Personas es distinto. Los anuncios y mensajes de ahí se guardan en nuestro servidor. Un anuncio se queda hasta que usted lo borre. Los mensajes y reportes se borran a los 30 días.',
   ],
   pv_1: [
-    'Your resume, your answers and your job list stay in your browser. We never see them.',
-    'Su currículum, sus respuestas y su lista de trabajos se quedan en su navegador. Nunca los vemos.',
+    'We don’t save your searches, job list, resume or answers. Anything saved is in your own browser, on this device only. We never see it, and clearing your browser erases it.',
+    'No guardamos sus búsquedas, su lista, su currículum ni sus respuestas. Lo que se guarda está solo en su navegador, en este dispositivo. Nunca lo vemos, y si borra los datos del navegador se borra.',
   ],
   pv_T: ['Privacy', 'Privacidad'],
   pr2_site: ['Sent from the site', 'Enviado desde el sitio'],

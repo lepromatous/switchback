@@ -72,6 +72,7 @@ export function drawFrame(v) {
   byId('q').placeholder = t('search');
   byId('ql').textContent = byId('qgo').textContent = t('searchGo');
   byId('foot').innerHTML = /* HTML */ `<div class="wrap">
+    <p><b>${esc(t('nosave'))}</b></p>
     <p>${esc(t('about2'))}</p>
     <p class="links">
       ${[

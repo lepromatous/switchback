@@ -142,6 +142,7 @@ export const HELP_WORDS = {
   ],
   hp_q: ['Question {n} of {a}', 'Pregunta {n} de {a}'],
   hp_mine: ['Your answer', 'Su respuesta'],
+  hp_mineTip: ['We don’t save your answers. They stay in your browser only.', 'No guardamos sus respuestas. Se quedan solo en su navegador.'],
   hp_nextQ: ['Next question', 'Siguiente pregunta'],
   hp_qs: [
     [

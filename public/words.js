@@ -309,8 +309,8 @@ export const T = {
   logDown: ['Download for a spreadsheet', 'Descargar para hoja de cálculo'],
   dataT: ['Your information', 'Su información'],
   data2: [
-    'Your list, résumé text and progress stay in this browser on this device. In private or incognito mode, your work disappears when you close the last private window. Clearing this site’s data also erases your work.',
-    'Su lista, el texto de su currículum y su progreso se guardan en este navegador y dispositivo. En modo privado o de incógnito, perderá su trabajo al cerrar la última ventana privada. Borrar los datos del sitio también elimina su trabajo.',
+    'We don’t save any of this. Your list, résumé text and progress stay in this browser on this device. In private or incognito mode, your work disappears when you close the last private window. Clearing this site’s data also erases your work.',
+    'No guardamos nada de esto. Su lista, el texto de su currículum y su progreso se quedan en este navegador y dispositivo. En modo privado o de incógnito, perderá su trabajo al cerrar la última ventana privada. Borrar los datos del sitio también elimina su trabajo.',
   ],
   saveDetails: ['How saving works and how to back up', 'Cómo guardar y hacer una copia'],
   saveLimits: [
@@ -508,7 +508,14 @@ export const T = {
   ],
   ow_T: ['Apply directly', 'Postularme directamente'],
   ow_1: ['Use the links in My list to open the postings and track your applications.', 'Abra las ofertas desde Mi lista y lleve un registro de sus solicitudes.'],
-  trust: ['Free to search. No account or résumé needed.', 'Busque gratis, sin cuenta ni currículum.'],
+  trust: [
+    'Free. No account. We don’t save your searches, list or resume. They stay in your browser only.',
+    'Gratis y sin cuenta. No guardamos sus búsquedas, su lista ni su currículum. Se quedan solo en su navegador.',
+  ],
+  nosave: [
+    '{site} doesn’t save your searches, job list, resume or answers. Anything saved is in your own browser, on this device only. The one exception is People: what you choose to post or send there is stored so others can read it.',
+    '{site} no guarda sus búsquedas, su lista, su currículum ni sus respuestas. Lo que se guarda está solo en su navegador, en este dispositivo. La única excepción es Personas: lo que usted decide publicar o enviar ahí se guarda para que otros lo lean.',
+  ],
   saveTip: [
     'Saved in this browser, on this device. Private tabs forget it when you close them.',
     'Guardado en este navegador, en este dispositivo. Las pestañas privadas lo olvidan al cerrarse.',

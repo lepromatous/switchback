@@ -10,7 +10,10 @@ export const RESUME_WORDS = {
   rs_newTip: ['About 10 minutes. No experience needed.', 'Unos 10 minutos. No necesita experiencia.'],
   rs_up: ['Upload one I have', 'Subir el que tengo'],
   rs_upTip: ['Word, PDF or text. We’ll fix the format.', 'Word, PDF o texto. Arreglamos el formato.'],
-  rs_private: ['It stays on this device. We never see it.', 'Se queda en este dispositivo. Nosotros nunca lo vemos.'],
+  rs_private: [
+    'We don’t save your resume. It stays in your browser, on this device only. Clearing your browser erases it, so download a copy.',
+    'No guardamos su currículum. Se queda solo en su navegador, en este dispositivo. Si borra los datos del navegador se pierde, así que baje una copia.',
+  ],
   rs_fixT: ['Will hiring software read it right?', '¿Lo leerá bien el programa del empleador?'],
   rs_fix: [
     'Fancy layouts often lose information. We can move yours into a clean format, and you check it.',

@@ -42,6 +42,7 @@ const practice = () => {
         >${mic(`r-answers-${i}`)}
       </div>
     </div>
+    <p class="small">${esc(t('hp_mineTip'))}</p>
     <div class="row"><button type="button" class="btn" data-a="nextAsk">${esc(t('hp_nextQ'))}</button></div>
   </div>`;
 };

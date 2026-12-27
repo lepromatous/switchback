@@ -567,6 +567,7 @@ function builder() {
             </div>`
           : ''
       }
+      <p class="small">${esc(t('rs_private'))}</p>
     </div>
     ${step === 'finish' ? '' : /* HTML */ `<aside><div class="paper look-${me().look}" id="paper" lang="en">${resumePage() || `<p>${esc(t('outEmpty'))}</p>`}</div></aside>`}
   </div>`;

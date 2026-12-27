@@ -2441,3 +2441,15 @@ footer .links {
   min-width: 5.5em;
   max-width: 100%;
 }
+@media (max-width: 480px) {
+  #find input {
+    padding: 0 0 0 10px;
+    font-size: 16.5px;
+  }
+  #find #qgo {
+    padding: 0 14px;
+  }
+  #qmic .mic {
+    width: 40px;
+  }
+}
