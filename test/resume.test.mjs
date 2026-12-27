@@ -197,5 +197,7 @@ test('titles outside our own library are found in the national list', async () =
   a.equal(findTitles(titles, 'Flight Attendant')[0].name, 'Flight Attendant');
   a.equal(findTitles(titles, 'Lead Actuary')[0].name, 'Actuary');
   a.equal(findTitles(titles, 'zz').length, 0);
+  const rare = { code: '1', name: 'Flight Man', shown: 'Flight Man', key: 'flight man' };
+  a.notEqual(findTitles([rare, ...titles.map(x => ({ ...x, common: true }))], 'flight')[0].name, 'Flight Man');
   a.equal(findTitles(readTitles(text('national/titles-es.txt')), 'auxiliar de vuelo')[0].name, 'Flight Attendant');
 });

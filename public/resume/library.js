@@ -190,7 +190,7 @@ export function findTitles(titles, typed, most = 6) {
       if (found.size) break;
     }
   }
-  return [...found.values()].sort((a, b) => b.score - a.score || a.name.length - b.name.length).slice(0, most);
+  return [...found.values()].sort((a, b) => b.score - a.score || !!b.common - !!a.common || a.name.length - b.name.length).slice(0, most);
 }
 
 const get = (name, how) => fetch(new URL('national/' + name, import.meta.url)).then(r => (r.ok ? r[how]() : Promise.reject(r.status))); // prettier-ignore
@@ -204,8 +204,13 @@ const once = (name, how) => {
   return asked.get(name);
 };
 /** The titles worth having for someone using the site in this language. */
-export const loadTitles = async spanish =>
-  (await Promise.all(['titles.txt', spanish ? 'titles-es.txt' : 'titles-more.txt'].map(x => once(x, 'text')))).flatMap(x => (x ? readTitles(x) : [])); // prettier-ignore
+export const loadTitles = async spanish => {
+  const [common, more] = await Promise.all(
+    ['titles.txt', spanish ? 'titles-es.txt' : 'titles-more.txt'].map(x => once(x, 'text')),
+  );
+  // the first file holds the titles people in each job most often report
+  return [...readTitles(common ?? '').map(x => ({ ...x, common: true })), ...readTitles(more ?? '')];
+};
 
 /** One job from the bigger list, in the same shape as ours. Its duties are in English only. */
 export async function loadJob(code) {
